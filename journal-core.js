@@ -500,6 +500,15 @@
     if (opts.blank) url = withParam(url, 'blank', '1');
     return url;
   }
+  function isSrailRecord(rec) {
+    if (!rec) return false;
+    if (rec.type === 'srail') return true;
+    if (rec.type === 'armstrong' || rec.type === 'grilyato') return false;
+    var rows = Array.isArray(rec.rows) ? rec.rows : [];
+    if (rows.some(function (r) { return r && /^sr\./.test(String(r.role || '')); })) return true;
+    var rooms = Array.isArray(rec.rooms) ? rec.rooms : [];
+    return rooms.some(function (r) { return r && (r.design === 's' || r.design === 'ao' || r.design === 'ac'); });
+  }
   function calcUrlForRecord(rec) {
     var s = loadSettings();
     // Если запись из Армстронга, ведем в его калькулятор
@@ -507,7 +516,7 @@
       var grUrl = (s.urls && s.urls.grilyato) || 'https://6471811-source.github.io/Cubica-grilyato/';
       return withParam(grUrl, 'jid', rec.id);
     }
-    if (rec && rec.type === 'srail') {
+    if (isSrailRecord(rec)) {
       var srUrl = (s.urls && s.urls.srail) || 'https://6471811-source.github.io/Cubica-srail/';
       return withParam(srUrl, 'jid', rec.id);
     }
@@ -1159,7 +1168,7 @@
     nextNumber: nextNumber, formatNumber: formatNumber, parseSeq: parseSeq,
     rowQty: rowQty, qtyRound: qtyRound, rowSum: rowSum, computeTotals: computeTotals,
     buildClientPayload: buildClientPayload, sendKpToClient: sendKpToClient, fetchOpens: fetchOpens,
-    i5UrlForRecord: i5UrlForRecord, calcUrlForRecord: calcUrlForRecord, kpUrlForToken: kpUrlForToken,
+    i5UrlForRecord: i5UrlForRecord, calcUrlForRecord: calcUrlForRecord, isSrailRecord: isSrailRecord, kpUrlForToken: kpUrlForToken,
     withParam: withParam,
     addComment: addComment, addHistory: addHistory,
     exportJSON: exportJSON, importJSON: importJSON, summary: summary,
