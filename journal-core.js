@@ -507,6 +507,10 @@
       var grUrl = (s.urls && s.urls.grilyato) || 'https://6471811-source.github.io/Cubica-grilyato/';
       return withParam(grUrl, 'jid', rec.id);
     }
+    if (rec && rec.type === 'srail') {
+      var srUrl = (s.urls && s.urls.srail) || 'https://6471811-source.github.io/Cubica-srail/';
+      return withParam(srUrl, 'jid', rec.id);
+    }
     if (rec && rec.type === 'armstrong') {
       // Берем базовый URL из настроек (по умолчанию это URL Кубота)
       // Но подменяем его на URL Армстронга
@@ -998,6 +1002,53 @@
   }
   ROLE_DEFS.grilyato = { title: 'Грильято', roles: buildGrilyatoRoles(), shared: 'armstrong' };
 
+  // ---- Реечный потолок S-дизайн / немецкий: роли = вид × размер × цвет × длина ----
+  var SR_COLORS = [
+    { key: '9003', name: 'RAL 9003 белый' }, { key: '9006', name: 'RAL 9006 серебро' }, { key: '7004', name: 'RAL 7004 серый' },
+    { key: '7024', name: 'RAL 7024 графит' }, { key: '9005', name: 'RAL 9005 чёрный' },
+    { key: 'denver', name: 'Denver' }, { key: 'wellington', name: 'Wellington' }, { key: 'tokyo', name: 'Tokyo' }, { key: 'toronto', name: 'Toronto' },
+    { key: 'vancouver', name: 'Vancouver' }, { key: 'rio', name: 'Rio' }, { key: 'stockholm', name: 'Stockholm' }, { key: 'sydney', name: 'Sydney' }
+  ];
+  var SR_DESIGNS = [
+    { key: 's',  name: 'S-дизайн 100 мм',   code: 'S100',   w: 100 }, { key: 's150', name: 'S-дизайн 150 мм', code: 'S150', w: 150 },
+    { key: 'a85',  name: 'AN85A (открытый 85+15)',  code: 'AN85A',  w: 85 },  { key: 'a135', name: 'AN135A (открытый 135+15)', code: 'AN135A', w: 135 },
+    { key: 'c85',  name: 'AN85AC (закрытый 100)',  code: 'AN85AC', w: 100 }, { key: 'c135', name: 'AN135AC (закрытый 150)', code: 'AN135AC', w: 150 }
+  ];
+  function buildSrailRoles() {
+    var out = [];
+    SR_DESIGNS.forEach(function (d) {
+      SR_COLORS.forEach(function (col) {
+        [3000, 4000].forEach(function (len) {
+          out.push({ key: 'sr.rail.' + d.key + '.' + col.key + '.' + len, grp: d.key, color: col.key, calcUnit: 'шт', lenM: len / 1000,
+            label: 'Рейка ' + d.name + ' · ' + col.name + ' · ' + len, def: 'Рейка ' + d.code + ' ' + col.name + ' ' + len + ' мм' });
+        });
+      });
+      out.push({ key: 'sr.str.' + d.key, grp: d.key, calcUnit: 'шт', lenM: 4,
+        label: 'Стрингер ' + d.name + ' · 4000', def: 'Стрингер ' + d.code + ' 4000 мм' });
+    });
+    out.push({ key: 'sr.conn.s',    grp: 's',    calcUnit: 'шт', label: 'Соединитель рейки S-дизайн 100', def: 'Соединитель рейки S-дизайн 100 мм' });
+    out.push({ key: 'sr.conn.s150', grp: 's150', calcUnit: 'шт', label: 'Соединитель рейки S-дизайн 150', def: 'Соединитель рейки S-дизайн 150 мм' });
+    [15, 25].forEach(function (g) {
+      SR_COLORS.forEach(function (col) {
+        [3000, 4000].forEach(function (len) {
+          out.push({ key: 'sr.ins.' + g + '.' + col.key + '.' + len, grp: 'ins', color: col.key, calcUnit: 'шт', lenM: len / 1000,
+            label: 'Вставка ' + g + ' мм · ' + col.name + ' · ' + len, def: 'Вставка ' + g + ' мм ' + col.name + ' ' + len + ' мм' });
+        });
+      });
+    });
+    SR_COLORS.forEach(function (col) {
+      out.push({ key: 'sr.t24.' + col.key, grp: 'common', color: col.key, calcUnit: 'шт', lenM: 3.6,
+        label: 'Т24 профиль · ' + col.name + ' · 3600', def: 'Т24 профиль ' + col.name + ' 3600 мм' });
+      out.push({ key: 'sr.wallL.' + col.key, grp: 'common', color: col.key, calcUnit: 'шт', lenM: 3,
+        label: 'L-профиль · ' + col.name + ' · 3000', def: 'L-профиль ' + col.name + ' 3000 мм' });
+      out.push({ key: 'sr.wallP.' + col.key, grp: 'common', color: col.key, calcUnit: 'шт', lenM: 3,
+        label: 'П-профиль · ' + col.name + ' · 3000', def: 'П-профиль ' + col.name + ' 3000 мм' });
+    });
+    out.push({ key: 'sr.dowel', grp: 'common', calcUnit: 'шт', label: 'Дюбель-гвоздь 6х40', def: 'Дюбель-гвоздь 6х40' });
+    return out;
+  }
+  // подвесы и анкеры — общие с Армстронгом (arm.euro500, arm.hook*, arm.loop*, arm.spring, arm.anchor)
+  ROLE_DEFS.srail = { title: 'Реечный потолок', roles: buildSrailRoles(), shared: 'armstrong' };
   function roleDefs(calc) { return (ROLE_DEFS[calc] && ROLE_DEFS[calc].roles) || []; }
   var _roleKeyIdx = null;
   function roleDef(key) {
@@ -1094,7 +1145,7 @@
   }
 
   var CJ = {
-    version: '1.8.1',
+    version: '1.9.0',
     COMPANY: COMPANY,
     STATUSES: STATUSES,
     DEFAULTS: DEFAULTS,
@@ -1121,6 +1172,7 @@
     nomLoad: nomLoad, nomLoadText: nomLoadText, nomIndex: nomIndex, nomPath: nomPath, nomUrl: nomUrl,
     sizeM2: sizeM2,
     ROLE_DEFS: ROLE_DEFS, roleDefs: roleDefs, roleDef: roleDef, roleByLabel: roleByLabel,
+    SR: { colors: SR_COLORS, designs: SR_DESIGNS },
     GR: { cells: GR_CELLS, colors: GR_COLORS, heights: GR_HEIGHTS, perGrid: grPerGrid },
     rolesMap: rolesMap, rolesSave: rolesSave, roleRow: roleRow, convertQty: convertQty, unitKind: unitKind, m2For: m2For, pcsFor: pcsFor, unitOpt: unitOpt, autoPcsPerUnit: autoPcsPerUnit
   };
