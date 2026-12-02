@@ -900,9 +900,9 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
   }
 
   function actionOpenCalc(rec) {
-    if (rec.type === 'grilyato' || rec.type === 'srail') {
+    if (rec.type === 'grilyato' || (CJ.isSrailRecord && CJ.isSrailRecord(rec))) {
       window.open(CJ.calcUrlForRecord(rec), '_blank');
-      notify('Открываю калькулятор ' + (rec.type === 'srail' ? 'S-дизайн' : 'Грильято') + ' по записи ' + (rec.number || rec.id));
+      notify('Открываю калькулятор ' + (rec.type === 'grilyato' ? 'Грильято' : 'S-дизайн') + ' по записи ' + (rec.number || rec.id));
       return;
     }
     // Если запись создана Армстронгом — ведем в его репозиторий
