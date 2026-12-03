@@ -516,6 +516,10 @@
       var grUrl = (s.urls && s.urls.grilyato) || 'https://6471811-source.github.io/Cubica-grilyato/';
       return withParam(grUrl, 'jid', rec.id);
     }
+    if (rec && rec.type === 'facade') {
+      var fcUrl = (s.urls && s.urls.facade) || 'https://6471811-source.github.io/Cubica-facade/';
+      return withParam(fcUrl, 'jid', rec.id);
+    }
     if (isSrailRecord(rec)) {
       var srUrl = (s.urls && s.urls.srail) || 'https://6471811-source.github.io/Cubica-srail/';
       return withParam(srUrl, 'jid', rec.id);
