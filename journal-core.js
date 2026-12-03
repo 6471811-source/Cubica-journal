@@ -500,8 +500,16 @@
     if (opts.blank) url = withParam(url, 'blank', '1');
     return url;
   }
+  function isFacadeRecord(rec) {
+    if (!rec) return false;
+    if (rec.type === 'facade') return true;
+    if (rec.type === 'armstrong' || rec.type === 'grilyato' || rec.type === 'srail') return false;
+    var rooms = Array.isArray(rec.rooms) ? rec.rooms : [];
+    return rooms.length > 0 && rooms.every(function (r) { return r && r.geo && r.geo.facade; });
+  }
   function isSrailRecord(rec) {
     if (!rec) return false;
+    if (isFacadeRecord(rec)) return false;
     if (rec.type === 'srail') return true;
     if (rec.type === 'armstrong' || rec.type === 'grilyato') return false;
     var rows = Array.isArray(rec.rows) ? rec.rows : [];
@@ -516,7 +524,7 @@
       var grUrl = (s.urls && s.urls.grilyato) || 'https://6471811-source.github.io/Cubica-grilyato/';
       return withParam(grUrl, 'jid', rec.id);
     }
-    if (rec && rec.type === 'facade') {
+    if (isFacadeRecord(rec)) {
       var fcUrl = (s.urls && s.urls.facade) || 'https://6471811-source.github.io/Cubica-facade/';
       return withParam(fcUrl, 'jid', rec.id);
     }
@@ -1172,7 +1180,7 @@
     nextNumber: nextNumber, formatNumber: formatNumber, parseSeq: parseSeq,
     rowQty: rowQty, qtyRound: qtyRound, rowSum: rowSum, computeTotals: computeTotals,
     buildClientPayload: buildClientPayload, sendKpToClient: sendKpToClient, fetchOpens: fetchOpens,
-    i5UrlForRecord: i5UrlForRecord, calcUrlForRecord: calcUrlForRecord, isSrailRecord: isSrailRecord, kpUrlForToken: kpUrlForToken,
+    i5UrlForRecord: i5UrlForRecord, calcUrlForRecord: calcUrlForRecord, isFacadeRecord: isFacadeRecord, isSrailRecord: isSrailRecord, kpUrlForToken: kpUrlForToken,
     withParam: withParam,
     addComment: addComment, addHistory: addHistory,
     exportJSON: exportJSON, importJSON: importJSON, summary: summary,
