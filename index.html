@@ -901,9 +901,9 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
   }
 
   function actionOpenCalc(rec) {
-    if (rec.type === 'grilyato' || (CJ.isSrailRecord && CJ.isSrailRecord(rec))) {
+    if (rec.type === 'grilyato' || (CJ.isFacadeRecord && CJ.isFacadeRecord(rec)) || (CJ.isSrailRecord && CJ.isSrailRecord(rec))) {
       window.open(CJ.calcUrlForRecord(rec), '_blank');
-      notify('Открываю калькулятор ' + (rec.type === 'grilyato' ? 'Грильято' : 'S-дизайн') + ' по записи ' + (rec.number || rec.id));
+      notify('Открываю калькулятор ' + (rec.type === 'grilyato' ? 'Грильято' : (CJ.isFacadeRecord && CJ.isFacadeRecord(rec) ? 'фасадной рейки' : 'S-дизайн')) + ' по записи ' + (rec.number || rec.id));
       return;
     }
     // Если запись создана Армстронгом — ведем в его репозиторий
