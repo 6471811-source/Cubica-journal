@@ -192,6 +192,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
     <button type="button" class="btn green" id="btnNewArmstrong">🧱 Калькулятор Армстронга</button>
     <button type="button" class="btn green" id="btnNewGrilyato">▦ Калькулятор Грильято</button>
     <button type="button" class="btn green" id="btnNewSrail">☰ Калькулятор S-дизайн</button>
+    <button type="button" class="btn green" id="btnNewFacade">▥ Калькулятор фасадной рейки</button>
     <span class="spacer"></span>
     <button type="button" class="btn" id="btnExport">⬇ Экспорт JSON</button>
     <button type="button" class="btn" id="btnImport">⬆ Импорт JSON</button>
@@ -1271,6 +1272,11 @@ var armstrongUrl = 'https://6471811-source.github.io/Cubica-armstrong/';
     $('btnNewSrail').addEventListener('click', function () {
       var u = (CJ.loadSettings && CJ.loadSettings().urls && CJ.loadSettings().urls.srail) || 'https://6471811-source.github.io/Cubica-srail/';
       if (!confirm('Открыть калькулятор S-дизайн?\n\n' + u)) return;
+      window.open(u, '_blank');
+    });
+    $('btnNewFacade').addEventListener('click', function () {
+      var u = (CJ.loadSettings && CJ.loadSettings().urls && CJ.loadSettings().urls.facade) || 'https://6471811-source.github.io/Cubica-facade/';
+      if (!confirm('Открыть калькулятор фасадной рейки?\n\n' + u)) return;
       window.open(u, '_blank');
     });
     $('btnExport').addEventListener('click', exportJson);
