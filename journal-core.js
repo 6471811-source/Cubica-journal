@@ -674,7 +674,7 @@
   var K_CATALOG = 'cubica_catalog_v2';
   var K_NOM_CACHE = 'cubica_nomenclature_v2';
   var NOM_URL_DEFAULT = 'https://6471811-source.github.io/Cubica-nomenclature/nomenclature.xml';
-  var CAT_FIELDS = ['packMultiple', 'packQty', 'packUnit', 'm2PerPiece', 'pcsPerUnit', 'price', 'note']; // запас % задаётся в i5, не в справочнике
+  var CAT_FIELDS = ['packMultiple', 'packQty', 'packUnit', 'm2PerPiece', 'pcsPerUnit', 'price', 'note', 'weightKg', 'volumeM3', 'lengthMm', 'supplier']; /* вес/объём — на единицу 1С (для м.п. — на метр), длина — одной штуки, мм */ // запас % задаётся в i5, не в справочнике
   var NOM = null, NOM_INDEX = null, nomLoading = null;
 
   function nomUrl() { var s = loadSettings(); return (s.urls && s.urls.nomenclature) || NOM_URL_DEFAULT; }
@@ -796,6 +796,8 @@
     if (x.pcsPerUnit !== undefined && x.pcsPerUnit !== null && x.pcsPerUnit !== '' && num(x.pcsPerUnit, 0) > 0) o.pcsPerUnit = num(x.pcsPerUnit, 0);
     if (x.price !== undefined && x.price !== null && x.price !== '' && num(x.price, 0) > 0) o.price = num(x.price, 0);
     if (x.note) o.note = String(x.note);
+    ['weightKg', 'volumeM3', 'lengthMm'].forEach(function (f) { if (x[f] !== undefined && x[f] !== null && x[f] !== '' && num(x[f], 0) > 0) o[f] = num(x[f], 0); });
+    if (x.supplier) o.supplier = String(x.supplier);
     return o;
   }
   function settingIsEmpty(o) { if (o && isRoleCode(o.code)) return !o.nomCode; return !o || CAT_FIELDS.every(function (f) { return o[f] === undefined; }); }
@@ -905,7 +907,7 @@
       article: node ? (node.article || '') : '', isFolder: !!(node && node.type === 'folder'),
       packMultiple: eff.packMultiple === true, packQty: num(eff.packQty, 0), packUnit: eff.packUnit,
       m2PerPiece: num(eff.m2PerPiece, 0), pcsPerUnit: num(eff.pcsPerUnit, 0),
-      price: num(eff.price, 0), note: eff.note || '', from: from, own: map[code] || null
+      price: num(eff.price, 0), note: eff.note || '', weightKg: num(eff.weightKg, 0), volumeM3: num(eff.volumeM3, 0), lengthMm: num(eff.lengthMm, 0), supplier: eff.supplier || '', from: from, own: map[code] || null
     };
   }
   function catalogFind(idOrName) {
