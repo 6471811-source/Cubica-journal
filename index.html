@@ -199,6 +199,19 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 .lgempty{padding:40px;text-align:center;color:#9aa1ac;cursor:default}
 .lgfoot{text-align:right;margin-top:18px;padding-top:14px;border-top:1px solid #ececec}
 .msgr{padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;color:#fff;display:inline-flex}.msgr:hover{opacity:.88}.msgr.tg{background:#229ED9}.msgr.wa{background:#25D366}.msgr.vb{background:#7360F2}.msgr.em{background:#607D8B}
+
+.mi .sect{border-top:none;background:#f4f6fa;border-left:4px solid var(--c,#9aa1ac);padding:9px 14px;border-radius:6px;color:#1a1a2e;margin:24px 0 12px;font-size:12px}
+.lgpanels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.lgp{border:1px solid var(--c);border-top:5px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.lgp h5{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--c)}
+.lgp .lgst{min-height:24px}
+.lgp .lgnote{margin:0}
+.lgbtn{border:none;color:#fff;background:var(--c);padding:10px 14px;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.lgbtn:hover{filter:brightness(.9);transform:translateY(-1px)}
+.lgbtn.ghost{background:#fff;color:var(--c);border:1px solid var(--c);box-shadow:none}
+.lgp a{color:var(--c);font-weight:700}
+.cat-table:not(.roles-table){min-width:1560px}
+section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
 </style>
 </head>
 <body>
@@ -285,6 +298,8 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
           <th style="width:150px;text-align:right">Сумма с НДС</th>
           <th style="width:140px">Статус</th>
           <th style="width:150px">Доставка</th>
+          <th style="width:150px">Склад</th>
+          <th style="width:150px">Снабжение</th>
           <th style="width:120px">Менеджер</th>
           <th style="width:150px"></th>
         </tr>
@@ -468,7 +483,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
       <div class="fld"><label for="mManager">Менеджер</label><input type="text" id="mManager"></div>
     </div>
 
-    <div class="sect">Контрагент</div>
+    <div class="sect" style="--c:#1565c0">Контрагент</div>
     <div class="mrow">
       <div class="fld full"><label for="cName">Наименование</label><input type="text" id="cName" placeholder="ООО «Пример»"></div>
       <div class="fld full"><label for="cFull">Полное наименование</label><input type="text" id="cFull"></div>
@@ -484,7 +499,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
       <div class="fld"><label for="cEmail">E-mail</label><input type="text" id="cEmail"></div>
     </div>
 
-    <div class="sect">Условия сделки</div>
+    <div class="sect" style="--c:#e65100">Условия сделки</div>
     <div class="mrow">
       <div class="fld"><label for="dDelivery">Поставка</label>
         <select id="dDelivery"><option value="pickup">Самовывоз</option><option value="delivery">Доставка</option></select>
@@ -494,10 +509,10 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
       <div class="fld full"><label for="dAddress">Адрес доставки</label><input type="text" id="dAddress"></div>
     </div>
 
-    <div class="sect">Логистика</div>
+    <div class="sect" style="--c:#00838f">Логистика</div>
     <div id="lgCard"></div>
 
-    <div class="sect">Позиции</div>
+    <div class="sect" style="--c:#c00000">Позиции</div>
     <table class="rows">
       <thead>
         <tr>
@@ -521,7 +536,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
       <div class="l g">Итого с НДС:</div><div class="v g" id="tTotal">0,00</div>
     </div>
 
-    <div class="sect">Комментарии</div>
+    <div class="sect" style="--c:#6a1b9a">Комментарии</div>
     <div id="commentsList"></div>
     <div class="mrow" style="margin-top:8px">
       <div class="fld full"><input type="text" id="newComment" placeholder="Написать комментарий и нажать Enter…"></div>
@@ -531,7 +546,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
       <textarea id="mComment" rows="2" placeholder="Например: клиент просил пересчитать с монтажом"></textarea>
     </div>
 
-    <div class="sect">История</div>
+    <div class="sect" style="--c:#6b7785">История</div>
     <div id="historyList"></div>
 
     <div class="link" id="clientLinkWrap" style="display:none">
@@ -756,6 +771,8 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
         '<td class="num">' + money(recTotal(r)) + '</td>' +
         '<td>' + statusPill(r.status) + '</td>' +
         '<td>' + (window.CubLog ? window.CubLog.cell(r) : '') + '</td>' +
+        '<td>' + (window.CubLog ? window.CubLog.cellSh(r) : '') + '</td>' +
+        '<td>' + (window.CubLog ? window.CubLog.cellSup(r) : '') + '</td>' +
         '<td class="muted">' + esc(r.createdBy || '—') + '</td>' +
         '<td><div class="acts">' +
           '<button type="button" data-act="open" title="Открыть карточку">📂</button>' +
@@ -2502,10 +2519,17 @@ $('mStatus').addEventListener('change', function () {
     }).join('') : '<tr><td colspan="6" class="lgempty">Заявок поставщикам пока нет. Откройте карточку счёта и нажмите «Заявка поставщику».</td></tr>';
   }
   function cell(r) {
-    var l = recLG(r), d = l.del, parts = [];
-    if (d) parts.push(pill(DST[d.status], DCOL[d.status]) + (flagUpd(r) ? ' <span class="lgupd" title="Логист обновил заявку">обновлено</span>' : ''));
-    if (l.sheets.length) parts.push('<span class="lgmini">ОЛ: ' + l.sheets.map(function (h) { return SHST[h.status]; }).join(', ') + '</span>');
-    return parts.length ? parts.join('<br>') : '<span style="color:#c0c8d2">—</span>';
+    var l = recLG(r), d = l.del;
+    return d ? pill(DST[d.status], DCOL[d.status]) + (flagUpd(r) ? ' <span class="lgupd" title="Логист обновил заявку">обновлено</span>' : '') : '<span style="color:#c0c8d2">—</span>';
+  }
+  function cellSh(r) {
+    var l = recLG(r);
+    return l.sheets.length ? l.sheets.map(function (h) { return '<div style="margin-bottom:3px">' + pill(h.id + ': ' + SHST[h.status], h.status ? '#2e7d32' : '#b26a00') + '</div>'; }).join('') : '<span style="color:#c0c8d2">—</span>';
+  }
+  function cellSup(r) {
+    var l = recLG(r), w = l.sup.filter(function (x) { return x.status !== 4; }).length;
+    if (!l.sup.length) return '<span style="color:#c0c8d2">—</span>';
+    return w ? pill('ждём поставку: ' + w, '#b26a00') : pill('всё получено', '#2e7d32');
   }
 
   /* ---------- блок в карточке счёта ---------- */
@@ -2516,11 +2540,16 @@ $('mStatus').addEventListener('change', function () {
     var rec = cardId ? CJ.get(cardId) : null;
     if (!rec || rec.series === 'kp') { box.innerHTML = '<div class="lgnote">Логистика доступна для счетов.</div>'; return; }
     var l = recLG(rec), d = l.del, h = '';
-    h += '<div class="lgrow">' + (d ? '<button type="button" class="btn" data-card="del">Доставка: ' + esc(DST[d.status]) + '</button>' : '<button type="button" class="btn" data-card="newdel">Нужна доставка</button>') +
-      '<button type="button" class="btn" data-card="newsheet">Отгрузочный лист</button><button type="button" class="btn" data-card="newsup">Заявка поставщику</button></div>';
-    if (d && flagUpd(rec)) h += '<div class="lghint" style="margin-top:8px">Логист обновил заявку: ' + esc(d.upd) + '</div>';
-    if (l.sheets.length) h += '<div class="lgnote" style="margin-top:8px">Отгрузочные листы: ' + l.sheets.map(function (s, i) { return '<a href="#" data-card="sheet" data-i="' + i + '">' + esc(s.id) + '</a> (' + SHST[s.status] + ')'; }).join(', ') + '</div>';
-    if (l.sup.length) h += '<div class="lgnote">Заявки поставщикам: ' + l.sup.map(function (s, i) { return '<a href="#" data-card="sup" data-i="' + i + '">' + esc(s.id) + '</a> (' + SST[s.status] + ')'; }).join(', ') + '</div>';
+    var sheets = l.sheets.length ? l.sheets.map(function (x, i) { return '<div><a href="#" data-card="sheet" data-i="' + i + '">' + esc(x.id) + '</a> ' + pill(SHST[x.status], x.status ? '#2e7d32' : '#b26a00') + '</div>'; }).join('') : '<span class="lgnote">Листов нет</span>';
+    var sups = l.sup.length ? l.sup.map(function (x, i) { return '<div><a href="#" data-card="sup" data-i="' + i + '">' + esc(x.id) + '</a> ' + pill(SST[x.status], SCOL[x.status]) + '</div>'; }).join('') : '<span class="lgnote">Заявок нет</span>';
+    h += '<div class="lgpanels">' +
+      '<div class="lgp" style="--c:#1565c0;--bg:#f2f7fd"><h5>🚚 Доставка</h5><div class="lgst">' + (d ? pill(DST[d.status], DCOL[d.status]) : '<span class="lgnote">Не оформлена</span>') + '</div>' +
+      '<button type="button" class="lgbtn" data-card="' + (d ? 'del' : 'newdel') + '">' + (d ? 'Открыть доставку' : 'Нужна доставка') + '</button></div>' +
+      '<div class="lgp" style="--c:#2e7d32;--bg:#f2faf3"><h5>📦 Склад</h5><div class="lgst">' + sheets + '</div>' +
+      '<button type="button" class="lgbtn" data-card="newsheet">Отгрузочный лист</button></div>' +
+      '<div class="lgp" style="--c:#e65100;--bg:#fff7f0"><h5>📥 Снабжение</h5><div class="lgst">' + sups + '</div>' +
+      '<button type="button" class="lgbtn" data-card="newsup">Заявка поставщику</button></div></div>';
+    if (d && flagUpd(rec)) h += '<div class="lghint" style="margin-top:10px">Логист обновил заявку: ' + esc(d.upd) + '</div>';
     box.innerHTML = h;
   }
 
@@ -2656,7 +2685,7 @@ $('mStatus').addEventListener('change', function () {
     Object.keys(map).forEach(function (k) { $(map[k]).hidden = k !== name; });
     if (map[name]) renderTabs();
   }
-  window.CubLog = { onTab: onTab, cell: cell, onOpen: function (rec) { cardRender(rec.id); }, onClose: function () { cardId = null; }, refresh: refreshAll };
+  window.CubLog = {cellSh: cellSh, cellSup: cellSup,  onTab: onTab, cell: cell, onOpen: function (rec) { cardRender(rec.id); }, onClose: function () { cardId = null; }, refresh: refreshAll };
   function init() { bindAll(); renderTabs(); fillLists(); if (CJ.nomLoad) CJ.nomLoad().then(function () { refreshAll(); }).catch(function () {}); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
