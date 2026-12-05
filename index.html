@@ -167,6 +167,38 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 .cat-clr{width:24px;height:24px;border-radius:6px;border:1px solid #e6e6e6;background:#fff;color:#9aa1ac;cursor:pointer;font-size:11px;padding:0}
 .cat-clr:hover{border-color:#c00000;color:#c00000}
 .cat-help{font-size:12px;color:#7a8a99;line-height:1.6;margin-top:10px;padding:12px 14px;background:#fff;border:1px solid #ececec;border-radius:10px}
+
+/* ---- логистика ---- */
+.lgcard{border:1px solid #ececec;border-radius:10px;padding:14px;margin-bottom:12px;background:#fff}
+.lgrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lgtag{display:inline-block;font-size:10.5px;font-weight:700;color:#2e7d32;background:#e8f5e9;border-radius:6px;padding:2px 8px;margin-left:6px;text-transform:none;letter-spacing:0}
+.lgtag.man{color:#b26a00;background:#fff3e0}
+.lgnote{font-size:12px;color:#7a8a99;margin-top:6px}
+.lghint{background:#f0f7ff;border:1px solid #cfe3ff;color:#1e3a8a;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.lgsteps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.lgstep{padding:5px 11px;border-radius:20px;background:#eef2f7;color:#7a8a99;font-size:11.5px;font-weight:700}
+.lgstep.done{background:#e8f5e9;color:#2e7d32}.lgstep.cur{background:#1a1a2e;color:#fff}
+.lgkpi{border:1px solid #ececec;border-radius:10px;padding:10px 12px;background:#fafbfc;display:flex;flex-direction:column;gap:3px}
+.lgkpi span{font-size:10px;font-weight:800;color:#7a8a99;text-transform:uppercase;letter-spacing:.5px}.lgkpi b{font-size:15px;color:#1a1a2e}
+.btn.lgdanger{color:#c00000;border-color:#f0c0c0}.btn.lgdanger:hover{background:#fff5f5}
+.lgtbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.lgtbl th{background:#fafbfc;padding:7px 8px;font-size:10px;color:#7a8a99;text-transform:uppercase;letter-spacing:.5px;text-align:left;border-bottom:1px solid #ececec;font-weight:800}
+.lgtbl td{padding:6px 8px;border-bottom:1px solid #f2f2f2;vertical-align:middle}
+.lgtbl th.r,.lgtbl td.r{text-align:right;white-space:nowrap}
+.lgtbl tbody tr{cursor:default}.lgtbl tbody tr:hover{background:transparent}
+.lgq{width:84px;padding:5px 7px;border:1px solid #ddd;border-radius:6px;font:inherit;text-align:right}
+.lgx{padding:4px 9px;border:1px solid #f0c0c0;background:#fff;color:#c00000;border-radius:6px;cursor:pointer;font:inherit;font-size:11.5px}
+.lgdoc{border:1px solid #ccc;padding:26px;font-family:Georgia,serif;background:#fff;color:#000}
+.lgdoc h4{text-align:center;margin:14px 0;font-size:17px}
+.lgdoc table{width:100%;border-collapse:collapse}.lgdoc td,.lgdoc th{border:1px solid #999;padding:5px 7px;font-size:13px;text-align:left;vertical-align:top;color:#000;text-transform:none;letter-spacing:0}
+.lgdoc th{background:#f1f1f1}
+.lgchk{display:flex;flex-direction:row;gap:6px;align-items:center;font-size:12px;font-weight:400;color:#5a6b7a;text-transform:none;letter-spacing:0;margin-top:6px}
+.lgchk input{width:auto}
+.lgmini{font-size:11px;color:#7a8a99}
+.lgupd{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#e65100;border-radius:10px;padding:1px 7px}
+.lgempty{padding:40px;text-align:center;color:#9aa1ac;cursor:default}
+.lgfoot{text-align:right;margin-top:18px;padding-top:14px;border-top:1px solid #ececec}
+.msgr{padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;color:#fff;display:inline-flex}.msgr:hover{opacity:.88}.msgr.tg{background:#229ED9}.msgr.wa{background:#25D366}.msgr.vb{background:#7360F2}.msgr.em{background:#607D8B}
 </style>
 </head>
 <body>
@@ -182,6 +214,9 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 
   <nav class="tabs">
     <button type="button" class="tab active" data-tab="journal">📒 Журнал</button>
+    <button type="button" class="tab" data-tab="logist">🚚 Журнал логиста<span class="cnt" id="lgCntDel">0</span></button>
+    <button type="button" class="tab" data-tab="sheets">📦 Отгрузочные листы<span class="cnt" id="lgCntSh">0</span></button>
+    <button type="button" class="tab" data-tab="suppliers">📥 Заявки поставщикам<span class="cnt" id="lgCntSup">0</span></button>
     <button type="button" class="tab" data-tab="catalog">📚 Справочник<span class="cnt" id="catCount">…</span></button>
   </nav>
 
@@ -249,6 +284,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
           <th>Контрагент</th>
           <th style="width:150px;text-align:right">Сумма с НДС</th>
           <th style="width:140px">Статус</th>
+          <th style="width:150px">Доставка</th>
           <th style="width:120px">Менеджер</th>
           <th style="width:150px"></th>
         </tr>
@@ -261,6 +297,16 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
       Нажмите «＋ Новый счёт» или «🧮 Калькулятор Кубота», чтобы создать первую запись.
     </div>
   </section>
+</div>
+
+<div id="tabLogist" hidden>
+  <section class="tablewrap"><table><thead><tr><th>Счёт</th><th>Клиент</th><th>Адрес разгрузки</th><th>Дата</th><th>Время</th><th style="text-align:right">Вес, кг</th><th style="text-align:right">Макс. длина</th><th>Водитель</th><th>Статус</th></tr></thead><tbody id="lgDelBody"></tbody></table></section>
+</div>
+<div id="tabSheets" hidden>
+  <section class="tablewrap"><table><thead><tr><th>Лист</th><th>Счёт</th><th>Клиент</th><th>Дата отгрузки</th><th style="text-align:right">Позиций</th><th style="text-align:right">Вес, кг</th><th style="text-align:right">Объём, м³</th><th style="text-align:right">Макс. длина</th><th>Статус</th></tr></thead><tbody id="lgShBody"></tbody></table></section>
+</div>
+<div id="tabSup" hidden>
+  <section class="tablewrap"><table><thead><tr><th>Заявка</th><th>Поставщик</th><th>Счёт</th><th style="text-align:right">Позиций</th><th>Ожидаемая дата</th><th>Статус</th></tr></thead><tbody id="lgSupBody"></tbody></table></section>
 </div>
 
 <!-- ===================== СПРАВОЧНИК ===================== -->
@@ -354,6 +400,10 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
           <th style="width:92px">Кратно пачке</th>
           <th style="width:150px">В пачке</th>
           <th style="width:96px;text-align:right">Рек. цена</th>
+          <th style="width:80px;text-align:right" title="Вес единицы 1С, кг. Для позиций в м.п. — вес одного метра">Вес, кг</th>
+          <th style="width:84px;text-align:right" title="Объём единицы 1С, м³. Для позиций в м.п. — объём одного метра">Объём, м³</th>
+          <th style="width:80px;text-align:right" title="Длина одной штуки, мм. Для расчёта максимальной длины груза">Длина, мм</th>
+          <th style="width:120px" title="Поставщик — для заявок поставщикам">Поставщик</th>
           <th style="width:150px">Примечание</th>
           <th style="width:34px"></th>
         </tr>
@@ -392,6 +442,15 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 </div>
 </div>
 </div>
+
+<!-- ===================== ЛОГИСТИКА: ОКНА ===================== -->
+<div class="modal" id="lgM" style="z-index:2050"><div class="mi" style="max-width:980px"><div id="lgMb"></div><div class="lgfoot"><button type="button" class="btn" data-lgclose="lgM">Закрыть</button></div></div></div>
+<div class="modal" id="lgD" style="z-index:2100"><div class="mi" style="max-width:900px"><div id="lgDb"></div><div class="lgfoot"><button type="button" class="btn" data-lgclose="lgD">Закрыть</button></div></div></div>
+<div class="modal" id="lgG" style="z-index:2200"><div class="mi" style="max-width:520px"><h3 id="lgGt">Отправить</h3><p class="lgnote" id="lgGn"></p>
+  <div class="lgrow" style="justify-content:center;margin:14px 0"><span class="lgnote">Отправить:</span><a id="lgTg" target="_blank" rel="noopener" class="msgr tg">Telegram</a><a id="lgWa" target="_blank" rel="noopener" class="msgr wa">WhatsApp</a><a id="lgVb" target="_blank" rel="noopener" class="msgr vb">Viber</a><a id="lgEm" class="msgr em">E-mail</a></div>
+  <div class="lgfoot"><button type="button" class="btn" data-lgclose="lgG">Закрыть</button></div></div></div>
+<div class="toast" id="lgToast"></div>
+<datalist id="lgNames"></datalist>
 
 <!-- ===================== КАРТОЧКА ЗАПИСИ ===================== -->
 <div class="modal" id="recModal">
@@ -434,6 +493,9 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
       <div class="fld"><label for="dDays">Срок поставки, дней</label><input type="number" id="dDays" min="0" max="60"></div>
       <div class="fld full"><label for="dAddress">Адрес доставки</label><input type="text" id="dAddress"></div>
     </div>
+
+    <div class="sect">Логистика</div>
+    <div id="lgCard"></div>
 
     <div class="sect">Позиции</div>
     <table class="rows">
@@ -540,6 +602,8 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 <div class="toast" id="toast"></div>
 
 <script src="https://6471811-source.github.io/Cubica-journal/journal-core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 /* ============================================================
    CUBICA · Журнал — логика страницы
@@ -691,6 +755,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
         '<td>' + name + cmt + '</td>' +
         '<td class="num">' + money(recTotal(r)) + '</td>' +
         '<td>' + statusPill(r.status) + '</td>' +
+        '<td>' + (window.CubLog ? window.CubLog.cell(r) : '') + '</td>' +
         '<td class="muted">' + esc(r.createdBy || '—') + '</td>' +
         '<td><div class="acts">' +
           '<button type="button" data-act="open" title="Открыть карточку">📂</button>' +
@@ -750,6 +815,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
     curBase = comparable(cur);
 
     $('recModal').classList.add('open');
+    if (window.CubLog) window.CubLog.onOpen(cur);
   }
 
   var opensSeq = 0;
@@ -777,9 +843,11 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
     return forms[2];
   }
 
+  window.__lgSaveCurrent = function () { return saveCurrent(true); };
   function closeRecord() {
     $('recModal').classList.remove('open');
     cur = null;
+    if (window.CubLog) window.CubLog.onClose();
     render();
   }
 
@@ -859,6 +927,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
       CJ.addHistory(cur, 'edited');
       curBase = comparable(cur);
     }
+    var stored = CJ.get(cur.id); if (stored) { if (stored.logistics) cur.logistics = stored.logistics; else delete cur.logistics; }
     var saved = CJ.save(cur, { assignNumber: false });
     if (!silent && saved) notify('✓ Сохранено: ' + cur.number);
     return saved;
@@ -1479,7 +1548,7 @@ $('mStatus').addEventListener('change', function () {
   var catView = 'tree';
   var catExpanded = {};
   var catLimit = 300;
-  var CAT_F = ['packMultiple', 'packQty', 'packUnit', 'm2PerPiece', 'pcsPerUnit', 'price', 'note'];
+  var CAT_F = ['packMultiple', 'packQty', 'packUnit', 'm2PerPiece', 'pcsPerUnit', 'price', 'note', 'weightKg', 'volumeM3', 'lengthMm', 'supplier'];
 
   function coreHasCatalog() { return typeof CJ.catalogResolve === 'function' && typeof CJ.nomLoad === 'function'; }
   function catSnapshot() { var keys = Object.keys(catWork).sort(); var o = {}; keys.forEach(function (k) { if (!catEmptySet(catWork[k])) o[k] = catWork[k]; }); return JSON.stringify(o); }
@@ -1582,6 +1651,10 @@ $('mStatus').addEventListener('change', function () {
       '<td>' + pm + '</td>' +
       '<td>' + pq + '</td>' +
       '<td><input type="text" class="r" data-cf="price" value="' + fmtN(own.price, 2) + '" placeholder="' + fmtN(inh('price'), 2) + '"></td>' +
+      '<td><input type="text" class="r" data-cf="weightKg" value="' + fmtN(own.weightKg, 4) + '" placeholder="' + fmtN(inh('weightKg'), 4) + '"></td>' +
+      '<td><input type="text" class="r" data-cf="volumeM3" value="' + fmtN(own.volumeM3, 6) + '" placeholder="' + fmtN(inh('volumeM3'), 6) + '"></td>' +
+      '<td><input type="text" class="r" data-cf="lengthMm" value="' + fmtN(own.lengthMm, 0) + '" placeholder="' + fmtN(inh('lengthMm'), 0) + '"></td>' +
+      '<td><input type="text" data-cf="supplier" value="' + esc(own.supplier || '') + '" placeholder="' + esc(inh('supplier') || '') + '"></td>' +
       '<td><input type="text" data-cf="note" value="' + esc(own.note || '') + '" placeholder="' + esc(inh('note') || '') + '"></td>' +
       '<td>' + (!catEmptySet(own) ? '<button type="button" class="cat-clr" data-clr="1" title="Убрать собственные настройки">✕</button>' : '') + '</td>' +
     '</tr>';
@@ -1679,6 +1752,7 @@ $('mStatus').addEventListener('change', function () {
     if (f === 'packMultiple') { if (v === '') delete o.packMultiple; else o.packMultiple = v === '1'; }
     else if (f === 'packUnit') { o.packUnit = v; }
     else if (f === 'note') { if (v.trim()) o.note = v.trim(); else delete o.note; }
+    else if (f === 'supplier') { if (v.trim()) o.supplier = v.trim(); else delete o.supplier; }
     else {
       var t = String(v).trim();
       if (t === '') delete o[f]; else { var n = parseNum(t); if (isFinite(n) && n > 0) o[f] = n; else delete o[f]; }
@@ -1877,6 +1951,7 @@ $('mStatus').addEventListener('change', function () {
     document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === name); });
     $('tabJournal').hidden = name !== 'journal';
     $('tabCatalog').hidden = name !== 'catalog';
+    if (window.CubLog) window.CubLog.onTab(name);
     if (name === 'catalog') {
       if (!catLoaded) {
         catWork = CJ.catalogMap(); catBase = catSnapshot(); catLoaded = true;
@@ -1981,6 +2056,611 @@ $('mStatus').addEventListener('change', function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+</script>
+<script>
+/* ============================================================
+   CUBICA · Логистика в журнале: доставка, журнал логиста,
+   отгрузочные листы, заявки поставщикам.
+   Данные хранятся в записи: rec.logistics = { del, sheets[], sup[] }
+   ============================================================ */
+(function () {
+  'use strict';
+  var CJ = window.CubicaJournal;
+  if (!CJ) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var PW = '0975372';
+  var DST = ['Черновик', 'Заявка логисту', 'Водитель найден', 'Клиент уведомлён', 'Водитель уехал', 'Доставлено', 'Отменена'];
+  var DCOL = ['#8a97a6', '#b26a00', '#1565c0', '#6a1b9a', '#00838f', '#2e7d32', '#c00000'];
+  var SHST = ['В сборке', 'Отгружен'];
+  var SHCOL = ['#b26a00', '#2e7d32'];
+  var SST = ['Черновик', 'Отправлена', 'Подтверждена', 'Частично получена', 'Получена'];
+  var SCOL = ['#8a97a6', '#1565c0', '#6a1b9a', '#b26a00', '#2e7d32'];
+  var LOAD_ADDR = 'Минский р-н, аг. Колодищи, территория учебного парка';
+  var PAY_DEF = 'В течение 3 рабочих дней после получения оригиналов документов';
+  var STD_TERMS = [
+    'Принимая заявку на перевозку перевозчик подтверждает, что он и его водители имеют все необходимые разрешения и документы для осуществления данной перевозки. Перевозчик несет персональную ответственность за достоверность указанных сведений. Неверно указанные данные по автомобилю и водителю приравниваются к срыву загрузки. Все претензии по данной перевозке (доп. расходы, перегрузы и прочее) рассматриваются исключительно до разгрузки ТС.',
+    'Все дополнительные расходы во время движения а/м оплачиваются только после предварительного согласования с заказчиком.',
+    'Водитель обязан принимать груз по количеству, следить за качеством погрузки, креплением груза. Не принимать товар с поврежденной упаковкой.',
+    'Водитель несет ответственность за правильность погрузки, контролировать вес груза и распределение груза по осям. Ответственность за груз в случае его повреждения или утери возлагается на перевозчика с момента загрузки а/м.',
+    'Перевозчик уплачивает штраф за неподачу а/м к месту загрузки – 20% от суммы фрахта. Перевозчик уплачивает штраф за опоздание к месту загрузки/разгрузки за каждые начавшиеся сутки – 10% от суммы фрахта.',
+    'Заказчик уплачивает штраф за срыв загрузки – 20% от суммы фрахта. Заказчик уплачивает штраф за каждые начавшиеся сутки сверхнормативного простоя на погрузке/разгрузке – 10% от суммы фрахта.',
+    'Данная заявка, заверенная сторонами и переданная посредством факсимильной (электронной) связи, имеет полную юридическую силу. Не допускается внесение изменений перевозчиком в одностороннем порядке.'
+  ];
+
+  /* ---------- утилиты ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function n0(v) { v = Number(v); return isFinite(v) ? v : 0; }
+  function f1(n) { return (Math.round(n0(n) * 10) / 10).toLocaleString('ru-RU'); }
+  function f2(n) { return n0(n).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function f3(n) { return n0(n).toLocaleString('ru-RU', { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
+  function fd(x) { return x ? String(x).split('-').reverse().join('.') : '—'; }
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function nowTxt() { var n = new Date(); return n.toLocaleDateString('ru') + ' ' + n.toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }); }
+  function baseNum(rec) { return String(rec.number || '').replace(/^[^-]+-/, '') || '—'; }
+  function toast(msg, err) {
+    var t = $('lgToast'); if (!t) return;
+    t.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.className = 'toast'; }, 3200);
+  }
+  function askPw() {
+    var p = prompt('Для удаления введите пароль');
+    if (p === null) return false;
+    if (p !== PW) { toast('Неверный пароль', true); return false; }
+    return true;
+  }
+  function pill(text, color) { return '<span class="pill" style="background:' + color + '">' + esc(text) + '</span>'; }
+  function maskPh(el) {
+    var v = el.value.replace(/\D/g, ''); if (v.indexOf('375') === 0) v = v.slice(3); v = v.slice(0, 9);
+    var o = '+375'; if (v.length) o += ' ' + v.slice(0, 2); if (v.length > 2) o += ' ' + v.slice(2, 5);
+    if (v.length > 5) o += '-' + v.slice(5, 7); if (v.length > 7) o += '-' + v.slice(7, 9); el.value = o;
+  }
+  function maskTm(el) {
+    var v = el.value.replace(/\D/g, '').slice(0, 8), o = v.slice(0, 2);
+    if (v.length > 2) o += ':' + v.slice(2, 4); if (v.length > 4) o += '-' + v.slice(4, 6); if (v.length > 6) o += ':' + v.slice(6, 8); el.value = o;
+  }
+
+  /* ---------- данные ---------- */
+  function LG(rec) {
+    rec.logistics = rec.logistics || {};
+    var l = rec.logistics; l.sheets = l.sheets || []; l.sup = l.sup || []; if (l.del === undefined) l.del = null; return l;
+  }
+  function recLG(rec) { return (rec && rec.logistics) || { del: null, sheets: [], sup: [] }; }
+  function mutate(id, fn) {
+    var r = CJ.get(id); if (!r) return null;
+    r = JSON.parse(JSON.stringify(r));
+    fn(LG(r), r);
+    var saved = CJ.save(r, { assignNumber: false });
+    refreshAll();
+    return saved || r;
+  }
+  function getEff(nomId) { if (!nomId) return {}; try { return CJ.catalogResolve(nomId) || {}; } catch (e) { return {}; } }
+  function rowsInfo(rec) {
+    return (rec.rows || []).map(function (r) {
+      return { name: r.label || '', unit: r.unit || 'шт.', qty: CJ.rowQty(r), nomId: r.nomId || '' };
+    }).filter(function (x) { return x.qty > 0; });
+  }
+  function fmtQty(q, unit) {
+    q = n0(q);
+    if (/^шт/i.test(unit)) return String(Math.round(q));
+    if (/^тыс/i.test(unit)) return q.toFixed(3).replace('.', ',');
+    return (+q.toFixed(2)).toLocaleString('ru-RU');
+  }
+  function calcLoad(rec) {
+    var kg = 0, m3 = 0, len = 0, miss = 0;
+    rowsInfo(rec).forEach(function (x) {
+      var e = getEff(x.nomId);
+      if (e.weightKg > 0) kg += e.weightKg * x.qty; else miss++;
+      if (e.volumeM3 > 0) m3 += e.volumeM3 * x.qty;
+      if (e.lengthMm > 0) len = Math.max(len, e.lengthMm);
+    });
+    return { kg: Math.round(kg * 10) / 10, m3: Math.round(m3 * 1000) / 1000, len: len, miss: miss };
+  }
+  function itemsLoad(items) {
+    var kg = 0, m3 = 0, len = 0, miss = 0;
+    items.forEach(function (it) {
+      var e = getEff(it.nomId);
+      if (e.weightKg > 0) kg += e.weightKg * it.qty; else miss++;
+      if (e.volumeM3 > 0) m3 += e.volumeM3 * it.qty;
+      if (e.lengthMm > 0) len = Math.max(len, e.lengthMm);
+    });
+    return { kg: kg, m3: m3, len: len, miss: miss };
+  }
+  /* пачки и россыпь */
+  function pcsFactor(it, e) {
+    var k = CJ.unitKind(it.unit);
+    if (k === 'pcs') return 1;
+    if (k === 'm2' && e.m2PerPiece > 0) return 1 / e.m2PerPiece;
+    if (e.pcsPerUnit > 1 && k !== 'm2' && k !== 'mp') return e.pcsPerUnit;
+    return 0;
+  }
+  function split(it) {
+    var e = getEff(it.nomId), f = pcsFactor(it, e), pp = 0;
+    if (e.packQty > 0 && f) pp = e.packUnit === 'шт' ? e.packQty : e.packQty * f;
+    if (f && pp > 0) {
+      var pieces = Math.round(it.qty * f), packs = Math.floor(pieces / pp + 1e-9), loose = pieces - Math.round(packs * pp);
+      return { packs: packs, looseTxt: loose + ' шт', hasLoose: loose > 0 };
+    }
+    if (f) { var p2 = Math.round(it.qty * f); return { packs: 0, looseTxt: p2 + ' шт', hasLoose: true }; }
+    return { packs: 0, looseTxt: fmtQty(it.qty, it.unit) + ' ' + it.unit, hasLoose: true };
+  }
+  function cells(it) { var s = split(it); return { packs: s.packs ? String(s.packs) : '—', loose: (s.hasLoose || !s.packs) ? s.looseTxt : '—' }; }
+
+  function dd(rec) { return (rec.deal && rec.deal.deliveryData) || {}; }
+  function newDel(rec) {
+    var d = dd(rec), L = calcLoad(rec);
+    return {
+      status: 0, src: d.address ? 'i5' : 'manual', addr: d.address || '', phone: d.phone || '', time: d.time || '', date: d.date || '', comment: d.comment || '',
+      kg: d.weight > 0 ? d.weight : L.kg, m3: d.volume > 0 ? d.volume : L.m3, len: d.maxLen > 0 ? d.maxLen : L.len, man: {},
+      carrier: '', ctype: '', loadDate: '', loadAddr: LOAD_ADDR, term: '', freight: 0, frVat: false, pay: PAY_DEF, extra: '', extraSet: false,
+      driver: '', cphone: '', car: '', cp: 0, upd: '', seen: true
+    };
+  }
+  function syncDeal(r, d) {
+    r.deal = r.deal || {}; var x = r.deal.deliveryData = r.deal.deliveryData || {};
+    x.address = d.addr; x.phone = d.phone; x.time = d.time; x.date = d.date; x.comment = d.comment; x.weight = d.kg; x.volume = d.m3; x.maxLen = d.len;
+    r.deal.delivery = 'delivery';
+  }
+  function exTxt(d) { return d.extraSet ? d.extra : (d.comment || ''); }
+  function mrg(d) { return d.cp / 1.2 - (d.frVat ? d.freight / 1.2 : d.freight); }
+  function vehicleHint(kg, len) { if (len > 4200 || kg > 3000) return 'Длинномер или тент 10 т'; if (len > 3000 || kg > 1000) return 'Борт 3–5 т, кузов от 4,2 м'; return 'Фургон до 1,5 т'; }
+  function flagUpd(rec) { var d = recLG(rec).del; return d && d.upd && !d.seen && d.status >= 1 && d.status <= 4; }
+
+  /* ---------- списки: имена для подсказок ---------- */
+  function contractorNames() {
+    var out = [];
+    try { var p = JSON.parse(localStorage.getItem('cubica_contractors_v1') || 'null'); if (p && p.list) p.list.forEach(function (c) { if (c.name) out.push(c.name); }); } catch (e) {}
+    CJ.all().forEach(function (r) { var d = recLG(r).del; if (d && d.carrier) out.push(d.carrier); recLG(r).sup.forEach(function (s) { if (s.sup) out.push(s.sup); }); });
+    try { CJ.catalogAll().forEach(function (c) { if (c.supplier) out.push(c.supplier); }); } catch (e) {}
+    var seen = {}; return out.filter(function (n) { if (seen[n]) return false; seen[n] = 1; return true; });
+  }
+  function fillLists() {
+    var el = $('lgNames'); if (!el) return;
+    el.innerHTML = contractorNames().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('');
+  }
+
+  /* ---------- всплывающие окна ---------- */
+  var ctx = null;
+  function openM(id) { $(id).classList.add('open'); }
+  function closeM(id) { $(id).classList.remove('open'); if (id === 'lgM') ctx = null; }
+  function setM(html) { var m = $('lgM'), top = m.scrollTop; $('lgMb').innerHTML = html; openM('lgM'); m.scrollTop = top; }
+  function stepsHtml(d) {
+    return DST.slice(0, 5).map(function (n, i) { var c = d.status === 6 ? '' : i < d.status ? 'done' : i === d.status ? 'cur' : ''; return '<span class="lgstep ' + c + '">' + n + '</span>'; }).join('');
+  }
+  function fld(label, inner, full) { return '<div class="fld' + (full ? ' full' : '') + '"><label>' + label + '</label>' + inner + '</div>'; }
+  function inp(scope, key, val, o) {
+    o = o || {};
+    return '<input type="' + (o.type || 'text') + '" data-' + scope + '="' + key + '" value="' + esc(val) + '"' + (o.dis ? ' disabled' : '') + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') +
+      (o.mask ? ' data-mask="' + o.mask + '"' : '') + (o.list ? ' list="' + o.list + '"' : '') + (o.re ? ' data-re="1"' : '') + (o.step ? ' step="' + o.step + '"' : '') + '>';
+  }
+  function cancelBanner(d) { return d.status === 6 ? '<div class="lghint" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b">Доставка отменена</div>' : ''; }
+  function whereCard(d, ed) {
+    return '<div class="lgcard"><b>Где и когда</b>' + (d.src === 'i5' ? ' <span class="lgtag">данные из i5</span>' : '') + '<div class="mrow" style="margin-top:8px">' +
+      fld('Адрес доставки', inp('f', 'addr', d.addr, { dis: !ed }), true) +
+      fld('Контактный телефон', inp('f', 'phone', d.phone, { dis: !ed, mask: 'ph', ph: '+375 29 123-45-67' })) +
+      fld('Рекомендуемое время', inp('f', 'time', d.time, { dis: !ed, mask: 'tm', ph: 'например: 12001300' })) +
+      fld('Дата доставки', inp('f', 'date', d.date, { dis: !ed, type: 'date' })) +
+      fld('Комментарий к доставке', inp('f', 'comment', d.comment, { dis: !ed, ph: 'например: набрать за 1 час' }), true) + '</div></div>';
+  }
+  function loadCard(d, ed) {
+    var lab = { kg: 'Вес, кг', m3: 'Объём, м³', len: 'Макс. длина, мм' };
+    return '<div class="lgcard"><b>Груз</b><div class="mrow" style="margin-top:8px">' + ['kg', 'm3', 'len'].map(function (k) {
+      return fld(lab[k] + ' <span class="lgtag ' + (d.man[k] ? 'man' : '') + '">' + (d.man[k] ? 'изменено вручную' : 'по счёту / i5') + '</span>', inp('f', k, Math.round(n0(d[k]) * 1000) / 1000, { type: 'number', step: 'any', dis: !ed }));
+    }).join('') + '</div><div class="lgrow" style="margin-top:6px"><span class="lgtag">Подбор транспорта: ' + vehicleHint(d.kg, d.len) + '</span>' + (ed ? '<button type="button" class="btn" data-act="resetLoad">Пересчитать по счёту</button>' : '') + '</div></div>';
+  }
+
+  /* карточка менеджера */
+  function openMgr(id) {
+    var rec = CJ.get(id), d = recLG(rec).del; if (!rec || !d) return;
+    if (!d.seen) { mutate(id, function (lg) { lg.del.seen = true; }); rec = CJ.get(id); d = rec.logistics.del; }
+    ctx = { kind: 'mgr', id: id };
+    var ed = d.status <= 1, acts = '';
+    if (d.status === 0) acts = '<button type="button" class="btn primary" data-act="toLogist">Отправить логисту</button>';
+    else if (d.status === 1) acts = '<span class="lgtag">Заявка у логиста, ждём водителя</span>';
+    else if (d.status === 2) acts = '<button type="button" class="btn primary" data-act="sendClient">Отправить данные водителя клиенту</button>';
+    else if (d.status === 3) acts = '<button type="button" class="btn" data-act="sendClient">Отправить клиенту ещё раз</button>';
+    else if (d.status === 4) acts = '<span class="lgtag">Склад отгрузил, водитель уехал</span>';
+    if (d.status < 4) acts += '<button type="button" class="btn lgdanger" data-act="cancelDel">Отменить доставку</button>';
+    if (d.status === 0 || d.status === 6) acts += '<button type="button" class="btn lgdanger" data-act="delDel">Удалить доставку</button>';
+    var L = calcLoad(rec);
+    setM('<h3>Доставка · ' + esc(rec.number) + ' ' + pill(DST[d.status], DCOL[d.status]) + '</h3><div class="sub">' + esc((rec.contractor && rec.contractor.name) || '') + '</div><div class="lgsteps">' + stepsHtml(d) + '</div>' + cancelBanner(d) +
+      (d.upd && d.status >= 1 && d.status < 6 ? '<div class="lghint">Логист обновил заявку: ' + esc(d.upd) + '</div>' : '') +
+      (L.miss ? '<div class="lghint" style="background:#fff8e5;border-color:#f0d896;color:#8a5800">У ' + L.miss + ' поз. в справочнике не заполнен вес. Авторасчёт груза неполный.</div>' : '') +
+      '<div class="lgrow" style="margin-bottom:12px">' + acts + '</div>' + whereCard(d, ed) + loadCard(d, ed) +
+      '<div class="lgcard"><b>Перевозчик и водитель</b> <span class="lgtag">вносит логист</span><div class="mrow" style="margin-top:8px">' +
+      kpi('Перевозчик', d.carrier || '—') + kpi('Водитель', d.driver || '—') + kpi('Телефон водителя', d.cphone || '—') + kpi('Марка и гос. номер', d.car || '—') + '</div>' +
+      '<div class="mrow" style="margin-top:6px">' + kpi('Фрахт (стоимость перевозчика)', f2(d.freight) + ' BYN ' + (d.frVat ? 'с НДС' : 'без НДС')) +
+      fld('Стоимость для клиента, BYN с НДС', inp('f', 'cp', d.cp, { type: 'number', step: 'any', dis: d.status >= 4, re: true })) +
+      kpi('Маржа по доставке (без НДС)', '<span style="color:' + (mrg(d) < 0 ? '#c00000' : '#2e7d32') + '">' + f2(mrg(d)) + ' BYN</span>') + '</div></div>');
+  }
+  function kpi(l, v) { return '<div class="lgkpi"><span>' + l + '</span><b>' + (/<span/.test(v) ? v : esc(v)) + '</b></div>'; }
+
+  /* карточка логиста */
+  function openLog(id) {
+    var rec = CJ.get(id), d = recLG(rec).del; if (!rec || !d) return;
+    ctx = { kind: 'log', id: id };
+    var ed = d.status >= 1 && d.status < 4, dis = !ed, acts = '';
+    if (d.status < 6) acts += '<button type="button" class="btn" data-act="docReq">Заявка перевозчику: печать, PDF, отправка</button>';
+    acts += '<button type="button" class="btn" data-act="viewSheet">Посмотреть отгрузочный лист</button>';
+    if (d.status < 4) acts += '<button type="button" class="btn lgdanger" data-act="cancelLog">Отменить доставку</button>';
+    setM('<h3>Заявка на перевозку · ' + esc(rec.number) + ' ' + pill(DST[d.status], DCOL[d.status]) + '</h3><div class="sub">' + esc((rec.contractor && rec.contractor.name) || '') + '</div><div class="lgsteps">' + stepsHtml(d) + '</div>' + cancelBanner(d) +
+      '<div class="lgrow" style="margin-bottom:12px">' + acts + '</div>' + whereCard(d, false) + loadCard(d, false) +
+      '<div class="lgcard"><b>Заявка перевозчику</b> <span class="lgtag">заполняет логист</span><div class="mrow" style="margin-top:8px">' +
+      fld('Перевозчик', inp('f', 'carrier', d.carrier, { dis: dis, list: 'lgNames', ph: 'выберите из контрагентов или введите' })) +
+      fld('Тип и параметры автомобиля <span class="lgtag">подбор: ' + vehicleHint(d.kg, d.len) + '</span>', inp('f', 'ctype', d.ctype || 'Тент', { dis: dis })) +
+      fld('Дата загрузки', inp('f', 'loadDate', d.loadDate || d.date, { dis: dis, type: 'date' })) +
+      fld('Адрес загрузки', inp('f', 'loadAddr', d.loadAddr, { dis: dis }), true) +
+      fld('Срок доставки груза', inp('f', 'term', d.term || d.date, { dis: dis, type: 'date' })) +
+      fld('Сумма фрахта, BYN', inp('f', 'freight', d.freight, { dis: dis, type: 'number', step: 'any' }) +
+        '<label class="lgchk"><input type="checkbox" data-f="frVat" ' + (d.frVat ? 'checked' : '') + (dis ? ' disabled' : '') + '> фрахт с НДС (без галочки — без НДС)</label>') +
+      fld('Срок и условия оплаты', inp('f', 'pay', d.pay, { dis: dis }), true) +
+      fld('Дополнительные условия (по умолчанию — комментарий к доставке)', inp('f', 'extra', exTxt(d), { dis: dis }), true) + '</div>' +
+      '<p class="lgnote">Стандартные условия перевозки печатаются в заявке автоматически.</p></div>' +
+      '<div class="lgcard"><b>Данные водителя</b><div class="mrow" style="margin-top:8px">' +
+      fld('Водитель (ФИО)', inp('f', 'driver', d.driver, { dis: dis })) +
+      fld('Телефон водителя', inp('f', 'cphone', d.cphone, { dis: dis, mask: 'ph', ph: '+375 29 123-45-67' })) +
+      fld('Марка и гос. номер', inp('f', 'car', d.car, { dis: dis })) + '</div>' +
+      (ed ? '<div class="lgrow" style="margin-top:8px"><button type="button" class="btn primary" data-act="saveLog">Сохранить</button><span class="lgnote">После сохранения данных водителя статус станет «Водитель найден», менеджер увидит обновление</span></div>' : '') + '</div>');
+  }
+
+  /* ---------- документы: печать, PDF, мессенджеры ---------- */
+  function openDoc(html, name, onSend, title) {
+    $('lgDb').innerHTML = '<h3>' + esc(title || 'Печатная форма') + '</h3>' + html +
+      '<div class="lgrow" style="margin-top:14px"><button type="button" class="btn" data-act="print">Печать</button><button type="button" class="btn" data-act="pdf">Скачать PDF</button><button type="button" class="btn primary" data-act="sendpdf">Отправить PDF</button></div>';
+    lgDoc = { name: name, send: onSend };
+    openM('lgD');
+  }
+  var lgDoc = null;
+  function printEl() {
+    var el = $('lgDocEl'); if (!el) return;
+    var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+    var w = f.contentWindow; w.document.open();
+    w.document.write('<html><head><meta charset="utf-8"><title>Печать</title><style>body{font-family:Georgia,serif;margin:18mm;color:#000}table{width:100%;border-collapse:collapse}td,th{border:1px solid #666;padding:5px 7px;font-size:12.5px;vertical-align:top;text-align:left}th{background:#eee}h4{text-align:center;font-size:16px}p{margin:6px 0}</style></head><body>' + el.outerHTML + '</body></html>');
+    w.document.close();
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) { toast('Печать недоступна в этом окне', true); } setTimeout(function () { f.remove(); }, 2000); }, 300);
+  }
+  function pdfEl(send) {
+    var el = $('lgDocEl'), cfg = lgDoc; if (!el || !cfg) return;
+    function done() { if (send && cfg.send) cfg.send(); }
+    if (!window.html2pdf) { toast('PDF-библиотека не загрузилась, проверьте интернет', true); done(); return; }
+    window.html2pdf().set({ margin: 10, filename: cfg.name, image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(el).save().then(done).catch(function () { toast('Не удалось собрать PDF', true); done(); });
+  }
+  function openMsgr(title, note, text, subj, cb) {
+    var enc = encodeURIComponent;
+    $('lgGt').textContent = title; $('lgGn').textContent = note;
+    $('lgTg').href = 'https://t.me/share/url?url=&text=' + enc(text);
+    $('lgWa').href = 'https://wa.me/?text=' + enc(text);
+    $('lgVb').href = 'viber://forward?text=' + enc(text);
+    $('lgEm').href = 'mailto:?subject=' + enc(subj) + '&body=' + enc(text);
+    ['lgTg', 'lgWa', 'lgVb', 'lgEm'].forEach(function (k) { $(k).onclick = function () { if (cb) cb(); }; });
+    openM('lgG');
+  }
+  var QR_URL = 'yandexnavi://build_route_on_map?lat_to=53.945140&lon_to=27.741913';
+  function navQr() {
+    try {
+      if (typeof qrcode !== 'function') return '';
+      var q = qrcode(0, 'M'); q.addData(QR_URL); q.make();
+      var n = q.getModuleCount(), p = '';
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.isDark(y, x)) p += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" width="96" height="96" shape-rendering="crispEdges"><rect x="-2" y="-2" width="' + (n + 4) + '" height="' + (n + 4) + '" fill="#fff"/>' + p + '</svg>';
+    } catch (e) { return ''; }
+  }
+  function docReq(id) {
+    var rec = CJ.get(id), d = rec.logistics.del;
+    var row = function (a, b) { return '<tr><th style="width:34%;text-align:left">' + a + '</th><td>' + b + '</td></tr>'; };
+    var html = '<div class="lgdoc" id="lgDocEl"><div style="display:flex;justify-content:space-between;gap:14px;align-items:flex-start"><div style="font-size:13px;line-height:1.5"><b>Заказчик:</b> ООО «ВК ТЕРМ»<br>УНП 191202287<br>РБ, 223051, Минская обл., Минский р-н, аг. Колодищи, ул. Минская, д. 5, пом. 107-4<br>р/с BY79MTBK30120001093300125719<br>ЗАО «МТБанк», г. Минск, БИК MTBKBY22<br>Тел. +375 (44) 752-70-73<br>Директор Креминский И. Ю.<br><br><b>Перевозчик:</b> ' + (esc(d.carrier) || '__________') + '</div>' +
+      '<div style="text-align:center;font-size:10px;flex-shrink:0"><div style="width:96px;height:96px">' + navQr() + '</div>QR маршрута к складу<br>(Яндекс Навигатор)</div></div>' +
+      '<h4>ЗАЯВКА НА ПЕРЕВОЗКУ № ' + esc(rec.number) + '</h4><table>' +
+      row('Маршрут перевозки', esc(d.loadAddr) + ' → ' + esc(d.addr)) +
+      row('Тип, параметры автомобиля, дополнительные условия', esc(d.ctype || 'Тент') + (exTxt(d) ? '. ' + esc(exTxt(d)) : '')) +
+      row('Дата загрузки', fd(d.loadDate || d.date)) + row('Адрес загрузки', esc(d.loadAddr)) +
+      row('Адрес разгрузки', '<b>' + esc(d.addr) + '</b>') + row('Время разгрузки', '<b>' + (esc(d.time) || '—') + '</b>') +
+      row('Телефон клиента', '<b>' + (esc(d.phone) || '—') + '</b>') + row('Комментарий', '<b>' + (esc(d.comment) || '—') + '</b>') +
+      row('Род груза, вес брутто', 'Потолочные системы. Вес ' + f1(d.kg) + ' кг, объём ' + f3(d.m3) + ' м³, макс. длина ' + n0(d.len) + ' мм') +
+      row('Срок доставки груза', fd(d.term || d.date)) + row('Срок оплаты и условия оплаты', esc(d.pay)) +
+      row('Сумма фрахта', f2(d.freight) + ' BYN ' + (d.frVat ? 'с НДС' : 'без НДС')) + row('Марка и гос. номер автомобиля', esc(d.car) || '__________') +
+      row('Водитель', (esc(d.driver) || '__________') + (d.cphone ? ', тел. ' + esc(d.cphone) : '')) + '</table>' +
+      '<p style="margin-top:12px"><b>Дополнительные условия:</b></p>' + STD_TERMS.map(function (t) { return '<p style="font-size:12px;margin:4px 0">' + t + '</p>'; }).join('') +
+      '<p style="margin-top:22px">Заказчик: ______________ &nbsp;&nbsp;&nbsp;&nbsp; Перевозчик: ______________</p></div>';
+    openDoc(html, 'Заявка-перевозчику-' + rec.number + '.pdf', function () {
+      openMsgr('Отправить заявку перевозчику', 'PDF скачан. Выберите мессенджер, откроется чат: прикрепите PDF к сообщению.',
+        'Заявка на перевозку по счёту ' + rec.number + '. Загрузка ' + fd(d.loadDate || d.date) + ', разгрузка ' + d.addr + '. Вес ' + f1(d.kg) + ' кг. Фрахт ' + f2(d.freight) + ' BYN. PDF во вложении.', 'Заявка на перевозку ' + rec.number);
+    }, 'Заявка на перевозку');
+  }
+
+  /* ---------- отгрузочные листы ---------- */
+  function sheetDocHtml(rec, h) {
+    var t = itemsLoad(h.items);
+    return '<div class="lgdoc" id="lgDocEl"><h4>ОТГРУЗОЧНЫЙ ЛИСТ № ' + esc(h.id) + '</h4><p><b>Получатель:</b> ' + esc((rec.contractor && (rec.contractor.name || rec.contractor.full)) || '') + '<br><b>Основание:</b> счёт ' + esc(rec.number) + '<br><b>Дата отгрузки:</b> ' + fd(h.date) + '</p>' +
+      '<table><tr><th>Отметка</th><th>№</th><th>Наименование</th><th>Пачек</th><th>Россыпью</th><th>Вес, кг</th><th>Объём, м³</th></tr>' +
+      h.items.map(function (it, k) { var c = cells(it), e = getEff(it.nomId); return '<tr><td style="text-align:center">☐</td><td>' + (k + 1) + '</td><td>' + esc(it.name) + '</td><td>' + c.packs + '</td><td>' + c.loose + '</td><td style="text-align:right">' + f1(e.weightKg * it.qty) + '</td><td style="text-align:right">' + f3(e.volumeM3 * it.qty) + '</td></tr>'; }).join('') +
+      '<tr><th colspan="5" style="text-align:right">Итого</th><th>' + f1(t.kg) + '</th><th>' + f3(t.m3) + '</th></tr></table>' +
+      (h.note ? '<p><b>Комментарий:</b> ' + esc(h.note) + '</p>' : '') + '<p style="margin-top:16px">Собрал ____________ &nbsp; Проверил ____________</p></div>';
+  }
+  function docSheet(id, idx) {
+    var rec = CJ.get(id), h = rec.logistics.sheets[idx];
+    openDoc(sheetDocHtml(rec, h), 'Отгрузочный-лист-' + h.id + '.pdf', function () {
+      var t = itemsLoad(h.items);
+      openMsgr('Отправить отгрузочный лист', 'PDF скачан. Выберите мессенджер, откроется чат: прикрепите PDF к сообщению.',
+        'Отгрузочный лист ' + h.id + ' по счёту ' + rec.number + '. Дата отгрузки ' + fd(h.date) + '. Вес ' + f1(t.kg) + ' кг, объём ' + f3(t.m3) + ' м³. PDF во вложении.', 'Отгрузочный лист ' + h.id);
+    }, 'Отгрузочный лист (печатная форма)');
+  }
+  function viewSheet(id) {
+    var rec = CJ.get(id), d = rec.logistics.del;
+    var h = { id: 'ОЛ-' + baseNum(rec) + ' (просмотр)', date: d.date || todayISO(), note: '', items: rowsInfo(rec) };
+    $('lgDb').innerHTML = '<h3>Отгрузочный лист (только просмотр)</h3><div class="lghint">Так выглядит состав заказа для склада. Лист не создаётся и нигде не сохраняется.</div>' + sheetDocHtml(rec, h) +
+      '<div class="lgrow" style="margin-top:14px"><button type="button" class="btn" data-act="print">Печать</button></div>';
+    lgDoc = null; openM('lgD');
+  }
+  function sheetId(rec) {
+    var base = 'ОЛ-' + baseNum(rec), n = recLG(rec).sheets.filter(function (h) { return h.id.indexOf(base) === 0; }).length;
+    return n ? base + '/' + (n + 1) : base;
+  }
+  var dSheet = null;
+  function openDraftSheet(id) {
+    var rec = CJ.get(id);
+    dSheet = { id: id, date: todayISO(), note: '', items: rowsInfo(rec) };
+    ctx = { kind: 'dsheet', id: id }; drawDraftSheet();
+  }
+  function addNameRow(act, listId) {
+    return '<div class="lgrow" style="margin-top:10px"><input type="text" id="lgAddName" list="catNames" placeholder="Добавить позицию из номенклатуры: начните вводить название" style="flex:1;min-width:260px;padding:9px 11px;border:1px solid #ccc;border-radius:8px;font:inherit"><button type="button" class="btn" data-act="' + act + '">＋ Добавить</button></div>';
+  }
+  function itemsTable(items, ed, sc, withDone) {
+    return '<table class="lgtbl"><thead><tr>' + (withDone ? '<th>Собрано</th>' : '') + '<th>Позиция</th><th class="r">Количество</th><th class="r">Пачек</th><th class="r">Россыпью</th><th class="r">Вес, кг</th><th class="r">Объём, м³</th><th></th></tr></thead><tbody>' +
+      (items.map(function (it, k) {
+        var c = cells(it), e = getEff(it.nomId);
+        return '<tr>' + (withDone ? '<td><input type="checkbox" data-' + sc + 'i="' + k + '" data-' + sc + 'k="done"' + (it.done ? ' checked' : '') + '></td>' : '') +
+          '<td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-' + sc + 'i="' + k + '" data-' + sc + 'k="qty" value="' + n0(it.qty) + '"' + (ed ? '' : ' disabled') + '> ' + esc(it.unit) + '</td>' +
+          '<td class="r"><b>' + c.packs + '</b></td><td class="r"><b>' + c.loose + '</b></td><td class="r">' + f1(e.weightKg * it.qty) + '</td><td class="r">' + f3(e.volumeM3 * it.qty) + '</td>' +
+          '<td>' + (ed ? '<button type="button" class="lgx" data-act="' + sc + 'del" data-i="' + k + '">Удалить</button>' : '') + '</td></tr>';
+      }).join('') || '<tr><td colspan="8" class="lgnote">Нет позиций</td></tr>') + '</tbody></table>';
+  }
+  function totalsRow(items) {
+    var t = itemsLoad(items);
+    return '<div class="mrow" style="margin-top:12px">' + kpi('Вес', f1(t.kg) + ' кг') + kpi('Объём', f3(t.m3) + ' м³') + kpi('Самый длинный элемент', t.len ? t.len + ' мм' : '—') + '</div>' +
+      (t.miss ? '<div class="lgnote">У ' + t.miss + ' поз. в справочнике не заполнен вес.</div>' : '');
+  }
+  function drawDraftSheet() {
+    var rec = CJ.get(dSheet.id);
+    setM('<h3>Отгрузочный лист по счёту ' + esc(rec.number) + '</h3><div class="lghint">Количество разбивается на пачки и россыпь по справочнику. Если в номенклатуре не указано, сколько в пачке, всё идёт россыпью. Позиции можно удалять, менять количество и добавлять из номенклатуры.</div>' +
+      itemsTable(dSheet.items, true, 'd', false) + addNameRow('daddItem') + totalsRow(dSheet.items) +
+      '<div class="mrow" style="margin-top:12px">' + fld('Дата отгрузки (по умолчанию сегодня)', inp('df', 'date', dSheet.date, { type: 'date' })) + fld('Комментарий для склада (печатается под таблицей)', inp('df', 'note', dSheet.note), true) + '</div>' +
+      '<div class="lgrow" style="margin-top:12px"><button type="button" class="btn primary" data-act="makeSheet">Создать лист</button></div>');
+  }
+  function openSheet(id, idx) {
+    var rec = CJ.get(id), h = recLG(rec).sheets[idx]; if (!h) return;
+    ctx = { kind: 'sheet', id: id, idx: idx };
+    var ed = h.status < 1;
+    setM('<h3>' + esc(h.id) + ' · счёт ' + esc(rec.number) + ' ' + pill(SHST[h.status], SHCOL[h.status]) + '</h3><div class="sub">' + esc((rec.contractor && rec.contractor.name) || '') + '</div>' +
+      itemsTable(h.items, ed, 's', true) + (ed ? addNameRow('saddItem') : '') + totalsRow(h.items) +
+      '<div class="mrow" style="margin-top:12px">' + fld('Дата отгрузки', inp('sf', 'date', h.date, { type: 'date' })) + fld('Комментарий для склада', inp('sf', 'note', h.note || ''), true) + '</div>' +
+      '<div class="lgrow" style="margin-top:14px">' + (h.status < 1 ? '<button type="button" class="btn primary" data-act="ship">Отметить: Отгружен</button>' : '') +
+      '<button type="button" class="btn" data-act="docSheet">Печатная форма для склада</button><button type="button" class="btn lgdanger" data-act="delSheet">Удалить лист</button></div>');
+  }
+
+  /* ---------- заявки поставщикам ---------- */
+  var dSup = null;
+  function openDraftSup(id) {
+    var rec = CJ.get(id);
+    dSup = { id: id, date: addDays(todayISO(), 3), comment: '', items: rowsInfo(rec).map(function (x) { var e = getEff(x.nomId); return { name: x.name, unit: x.unit, qty: x.qty, nomId: x.nomId, sup: e.supplier || '', on: true }; }) };
+    ctx = { kind: 'dsup', id: id }; drawDraftSup();
+  }
+  function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function drawDraftSup() {
+    var rec = CJ.get(dSup.id);
+    setM('<h3>Заявки поставщикам по счёту ' + esc(rec.number) + '</h3><div class="lghint">Отметьте позиции, которые нужно заказать, при необходимости измените количество и поставщика. Поставщик по умолчанию берётся из справочника. Заявки создаются отдельно на каждого поставщика.</div>' +
+      '<table class="lgtbl"><thead><tr><th></th><th>Позиция</th><th class="r">Количество</th><th>Ед.</th><th>Поставщик</th></tr></thead><tbody>' +
+      dSup.items.map(function (it, k) { return '<tr><td><input type="checkbox" data-xi="' + k + '" data-xk="on"' + (it.on ? ' checked' : '') + '></td><td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-xi="' + k + '" data-xk="qty" value="' + n0(it.qty) + '"></td><td>' + esc(it.unit) + '</td><td><input type="text" list="lgNames" data-xi="' + k + '" data-xk="sup" value="' + esc(it.sup) + '" placeholder="не указан" style="width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:6px;font:inherit"></td></tr>'; }).join('') + '</tbody></table>' +
+      '<div class="mrow" style="margin-top:12px">' + fld('Ожидаемая дата поставки', inp('xf', 'date', dSup.date, { type: 'date' })) + fld('Комментарий поставщику', inp('xf', 'comment', dSup.comment), true) + '</div>' +
+      '<div class="lgrow" style="margin-top:12px"><button type="button" class="btn primary" data-act="makeSup">Создать заявки</button></div>');
+  }
+  function openSup(id, idx) {
+    var rec = CJ.get(id), s = recLG(rec).sup[idx]; if (!s) return;
+    ctx = { kind: 'sup', id: id, idx: idx };
+    var steps = SST.map(function (n, k) { return '<span class="lgstep ' + (k < s.status ? 'done' : k === s.status ? 'cur' : '') + '">' + n + '</span>'; }).join('');
+    var ed = s.status === 0;
+    setM('<h3>Заявка ' + esc(s.id) + ' · счёт ' + esc(rec.number) + ' ' + pill(SST[s.status], SCOL[s.status]) + '</h3><div class="lgsteps">' + steps + '</div>' +
+      '<div class="mrow">' + fld('Поставщик (в печатной форме не указывается)', inp('pf', 'sup', s.sup, { list: 'lgNames' })) + fld('Ожидаемая дата поставки', inp('pf', 'date', s.date, { type: 'date' })) + fld('Комментарий поставщику', inp('pf', 'comment', s.comment || ''), true) + '</div>' +
+      '<table class="lgtbl"><thead><tr><th>Позиция</th><th class="r">Количество</th><th></th></tr></thead><tbody>' +
+      s.items.map(function (it, k) { return '<tr><td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-pi="' + k + '" data-pk="qty" value="' + n0(it.qty) + '"' + (s.status > 0 ? ' disabled' : '') + '> ' + esc(it.unit) + '</td><td>' + (ed ? '<button type="button" class="lgx" data-act="pdel" data-i="' + k + '">Удалить</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<div class="lgrow" style="margin-top:14px">' + (s.status < 4 ? '<button type="button" class="btn primary" data-act="supNext">Следующий статус: ' + SST[s.status + 1] + '</button>' : '') +
+      '<button type="button" class="btn" data-act="docSup">Печатная форма: печать, PDF, отправка</button><button type="button" class="btn lgdanger" data-act="delSup">Удалить заявку</button></div>');
+  }
+  function docSup(id, idx) {
+    var rec = CJ.get(id), s = rec.logistics.sup[idx];
+    var html = '<div class="lgdoc" id="lgDocEl"><h4>ЗАЯВКА № ' + esc(s.id) + '</h4><p style="line-height:1.5"><b>Заказчик:</b> ООО «ВК ТЕРМ»<br>УНП 191202287<br>РБ, 223051, Минская обл., Минский р-н, аг. Колодищи, ул. Минская, д. 5, пом. 107-4<br>Тел. +375 (44) 752-70-73<br>Основание: счёт ' + esc(rec.number) + '<br>Желаемая дата поставки: ' + fd(s.date) + '</p>' +
+      '<table><tr><th>№</th><th>Наименование</th><th>Ед.</th><th>Кол-во</th></tr>' + s.items.map(function (r, k) { return '<tr><td>' + (k + 1) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.unit) + '</td><td style="text-align:right">' + fmtQty(r.qty, r.unit) + '</td></tr>'; }).join('') + '</table>' +
+      (s.comment ? '<p><b>Комментарий:</b> ' + esc(s.comment) + '</p>' : '') + '<p style="margin-top:22px">Директор ______________ Креминский И. Ю.</p></div>';
+    openDoc(html, 'Заявка-поставщику-' + s.id + '.pdf', function () {
+      openMsgr('Отправить заявку поставщику', 'PDF скачан. Выберите мессенджер, откроется чат: прикрепите PDF. Статус заявки сменится на «Отправлена».',
+        'Заявка ' + s.id + ' от ООО «ВК ТЕРМ». Желаемая дата поставки ' + fd(s.date) + '. Позиций: ' + s.items.length + '. PDF во вложении.', 'Заявка ' + s.id,
+        function () { mutate(id, function (lg) { if (lg.sup[idx] && lg.sup[idx].status === 0) lg.sup[idx].status = 1; }); toast('Статус: Отправлена'); if (ctx && ctx.kind === 'sup') openSup(id, idx); });
+    }, 'Заявка поставщику (печатная форма)');
+  }
+
+  /* ---------- журналы-вкладки ---------- */
+  function allDeliveries() { var out = []; CJ.all().forEach(function (r) { var d = recLG(r).del; if (d && d.status >= 1) out.push({ rec: r, d: d }); }); out.sort(function (a, b) { return String(a.d.date || '9').localeCompare(String(b.d.date || '9')); }); return out; }
+  function allSheets() { var out = []; CJ.all().forEach(function (r) { recLG(r).sheets.forEach(function (h, i) { out.push({ rec: r, h: h, i: i }); }); }); out.sort(function (a, b) { return String(b.h.date).localeCompare(String(a.h.date)); }); return out; }
+  function allSup() { var out = []; CJ.all().forEach(function (r) { recLG(r).sup.forEach(function (s, i) { out.push({ rec: r, s: s, i: i }); }); }); return out; }
+  function cl(r) { return esc((r.contractor && (r.contractor.name || r.contractor.full)) || '—'); }
+  function renderTabs() {
+    var dl = allDeliveries();
+    $('lgCntDel').textContent = dl.filter(function (x) { return x.d.status === 1; }).length;
+    $('lgDelBody').innerHTML = dl.length ? dl.map(function (x) {
+      var d = x.d;
+      return '<tr data-lg="del" data-id="' + esc(x.rec.id) + '"><td class="numb">' + esc(x.rec.number) + '</td><td>' + cl(x.rec) + '</td><td>' + esc(d.addr) + '</td><td>' + fd(d.date) + '</td><td>' + esc(d.time || '—') + '</td><td class="num">' + f1(d.kg) + '</td><td class="num">' + n0(d.len) + ' мм</td><td>' + (d.driver ? esc(d.driver) + '<div class="muted" style="font-size:11.5px">' + esc(d.cphone) + '</div>' : '—') + '</td><td>' + pill(DST[d.status], DCOL[d.status]) + '</td></tr>';
+    }).join('') : '<tr><td colspan="9" class="lgempty">Заявок на перевозку пока нет. Менеджер отправляет их логисту из карточки счёта.</td></tr>';
+    var sh = allSheets();
+    $('lgCntSh').textContent = sh.length;
+    $('lgShBody').innerHTML = sh.length ? sh.map(function (x) {
+      var t = itemsLoad(x.h.items);
+      return '<tr data-lg="sheet" data-id="' + esc(x.rec.id) + '" data-i="' + x.i + '"><td class="numb">' + esc(x.h.id) + '</td><td>' + esc(x.rec.number) + '</td><td>' + cl(x.rec) + '</td><td>' + fd(x.h.date) + '</td><td class="num">' + x.h.items.length + '</td><td class="num">' + f1(t.kg) + '</td><td class="num">' + f3(t.m3) + '</td><td class="num">' + (t.len ? t.len + ' мм' : '—') + '</td><td>' + pill(SHST[x.h.status], SHCOL[x.h.status]) + '</td></tr>';
+    }).join('') : '<tr><td colspan="9" class="lgempty">Листов пока нет. Откройте карточку счёта и нажмите «Отгрузочный лист».</td></tr>';
+    var su = allSup();
+    $('lgCntSup').textContent = su.length;
+    $('lgSupBody').innerHTML = su.length ? su.map(function (x) {
+      return '<tr data-lg="sup" data-id="' + esc(x.rec.id) + '" data-i="' + x.i + '"><td class="numb">' + esc(x.s.id) + '</td><td>' + esc(x.s.sup || '—') + '</td><td>' + esc(x.rec.number) + '</td><td class="num">' + x.s.items.length + '</td><td>' + fd(x.s.date) + '</td><td>' + pill(SST[x.s.status], SCOL[x.s.status]) + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="lgempty">Заявок поставщикам пока нет. Откройте карточку счёта и нажмите «Заявка поставщику».</td></tr>';
+  }
+  function cell(r) {
+    var l = recLG(r), d = l.del, parts = [];
+    if (d) parts.push(pill(DST[d.status], DCOL[d.status]) + (flagUpd(r) ? ' <span class="lgupd" title="Логист обновил заявку">обновлено</span>' : ''));
+    if (l.sheets.length) parts.push('<span class="lgmini">ОЛ: ' + l.sheets.map(function (h) { return SHST[h.status]; }).join(', ') + '</span>');
+    return parts.length ? parts.join('<br>') : '<span style="color:#c0c8d2">—</span>';
+  }
+
+  /* ---------- блок в карточке счёта ---------- */
+  var cardId = null;
+  function saveCard() { if (window.__lgSaveCurrent) window.__lgSaveCurrent(); }
+  function cardRender(id) {
+    cardId = id || cardId; var box = $('lgCard'); if (!box) return;
+    var rec = cardId ? CJ.get(cardId) : null;
+    if (!rec || rec.series === 'kp') { box.innerHTML = '<div class="lgnote">Логистика доступна для счетов.</div>'; return; }
+    var l = recLG(rec), d = l.del, h = '';
+    h += '<div class="lgrow">' + (d ? '<button type="button" class="btn" data-card="del">Доставка: ' + esc(DST[d.status]) + '</button>' : '<button type="button" class="btn" data-card="newdel">Нужна доставка</button>') +
+      '<button type="button" class="btn" data-card="newsheet">Отгрузочный лист</button><button type="button" class="btn" data-card="newsup">Заявка поставщику</button></div>';
+    if (d && flagUpd(rec)) h += '<div class="lghint" style="margin-top:8px">Логист обновил заявку: ' + esc(d.upd) + '</div>';
+    if (l.sheets.length) h += '<div class="lgnote" style="margin-top:8px">Отгрузочные листы: ' + l.sheets.map(function (s, i) { return '<a href="#" data-card="sheet" data-i="' + i + '">' + esc(s.id) + '</a> (' + SHST[s.status] + ')'; }).join(', ') + '</div>';
+    if (l.sup.length) h += '<div class="lgnote">Заявки поставщикам: ' + l.sup.map(function (s, i) { return '<a href="#" data-card="sup" data-i="' + i + '">' + esc(s.id) + '</a> (' + SST[s.status] + ')'; }).join(', ') + '</div>';
+    box.innerHTML = h;
+  }
+
+  /* ---------- события ---------- */
+  function refreshAll() {
+    renderTabs(); fillLists();
+    if (cardId) cardRender(cardId);
+  }
+  function redraw() {
+    if (!ctx) return;
+    if (ctx.kind === 'mgr') openMgr(ctx.id); else if (ctx.kind === 'log') openLog(ctx.id);
+    else if (ctx.kind === 'sheet') openSheet(ctx.id, ctx.idx); else if (ctx.kind === 'sup') openSup(ctx.id, ctx.idx);
+    else if (ctx.kind === 'dsheet') drawDraftSheet(); else if (ctx.kind === 'dsup') drawDraftSup();
+  }
+  function val(t) { if (t.type === 'checkbox') return t.checked; if (t.type === 'number') return Number(String(t.value).replace(',', '.')) || 0; return t.value; }
+  function onChange(e) {
+    var t = e.target, ds = t.dataset, v;
+    if (!ctx) return;
+    if (ds.f !== undefined) {
+      v = val(t); var k = ds.f, who = ctx.kind;
+      mutate(ctx.id, function (lg, r) {
+        var d = lg.del; d[k] = v;
+        if (k === 'kg' || k === 'm3' || k === 'len') d.man[k] = true;
+        if (k === 'extra') d.extraSet = true;
+        if (who === 'mgr') syncDeal(r, d);
+      });
+      if (ds.re) redraw();
+    } else if (ds.sf !== undefined) {
+      v = val(t); mutate(ctx.id, function (lg) { lg.sheets[ctx.idx][ds.sf] = v; }); 
+    } else if (ds.si !== undefined) {
+      v = val(t); mutate(ctx.id, function (lg) { lg.sheets[ctx.idx].items[+ds.si][ds.sk] = v; }); if (ds.sk === 'qty') redraw();
+    } else if (ds.pf !== undefined) {
+      v = val(t); mutate(ctx.id, function (lg) { lg.sup[ctx.idx][ds.pf] = v; });
+    } else if (ds.pi !== undefined) {
+      v = val(t); mutate(ctx.id, function (lg) { lg.sup[ctx.idx].items[+ds.pi][ds.pk] = v; });
+    } else if (ds.df !== undefined) { dSheet[ds.df] = val(t); }
+    else if (ds.di !== undefined) { dSheet.items[+ds.di][ds.dk] = val(t); if (ds.dk === 'qty') drawDraftSheet(); }
+    else if (ds.xf !== undefined) { dSup[ds.xf] = val(t); }
+    else if (ds.xi !== undefined) { dSup.items[+ds.xi][ds.xk] = val(t); }
+  }
+  function findNom() {
+    var name = ($('lgAddName').value || '').trim(), idx = CJ.nomIndex();
+    if (!name || !idx) { toast('Введите название позиции из номенклатуры', true); return null; }
+    var n = idx.items.filter(function (x) { return x.name === name; })[0];
+    if (!n) { toast('Позиция не найдена в номенклатуре — выберите из подсказки', true); return null; }
+    return n;
+  }
+  function act(a, el) {
+    var id = ctx && ctx.id, i = el.dataset.i !== undefined ? +el.dataset.i : null;
+    switch (a) {
+      case 'resetLoad': mutate(id, function (lg, r) { var L = calcLoad(r); lg.del.kg = L.kg; lg.del.m3 = L.m3; lg.del.len = L.len; lg.del.man = {}; syncDeal(r, lg.del); }); redraw(); toast('Пересчитано по счёту'); break;
+      case 'toLogist': {
+        var d = CJ.get(id).logistics.del;
+        if (!d.addr || !d.phone || !d.date) { toast('Заполните адрес, телефон и дату доставки', true); return; }
+        mutate(id, function (lg) { lg.del.status = 1; lg.del.upd = ''; }); redraw(); toast('Заявка отправлена логисту'); break; }
+      case 'sendClient': {
+        var rec = CJ.get(id), dd2 = rec.logistics.del;
+        var text = 'Доставка по счёту ' + rec.number + '. Дата ' + fd(dd2.date) + (dd2.time ? ', время ' + dd2.time : '') + '. Автомобиль: ' + dd2.car + '. Водитель: ' + dd2.driver + ', тел. ' + dd2.cphone + '. Адрес: ' + dd2.addr + '.';
+        openMsgr('Отправить данные водителя клиенту', 'Выберите мессенджер, откроется чат с готовым текстом.', text, 'Доставка ' + rec.number,
+          function () { mutate(id, function (lg) { if (lg.del.status === 2) lg.del.status = 3; }); if (ctx && ctx.kind === 'mgr') openMgr(id); });
+        break; }
+      case 'cancelDel': if (confirm('Отменить доставку?')) { mutate(id, function (lg) { lg.del.status = 6; }); redraw(); } break;
+      case 'cancelLog': if (confirm('Отменить доставку?')) { mutate(id, function (lg) { lg.del.status = 6; lg.del.upd = nowTxt(); lg.del.seen = false; }); redraw(); } break;
+      case 'delDel': if (askPw()) { mutate(id, function (lg) { lg.del = null; }); closeM('lgM'); toast('Доставка удалена'); } break;
+      case 'saveLog': {
+        var msg = 'Заявка сохранена';
+        mutate(id, function (lg) { var d3 = lg.del; d3.upd = nowTxt(); d3.seen = false; if (d3.status === 1 && d3.driver && d3.cphone && d3.car) { d3.status = 2; msg = 'Водитель найден: статус обновлён у менеджера'; } });
+        redraw(); toast(msg); break; }
+      case 'docReq': docReq(id); break;
+      case 'viewSheet': viewSheet(id); break;
+      case 'daddItem': { var n = findNom(); if (!n) return; if (dSheet.items.some(function (x) { return x.nomId === n.id; })) { toast('Позиция уже есть в листе', true); return; } dSheet.items.push({ name: n.name, unit: n.unit || 'шт.', qty: 1, nomId: n.id }); drawDraftSheet(); break; }
+      case 'ddel': dSheet.items.splice(i, 1); drawDraftSheet(); break;
+      case 'makeSheet': {
+        var items = dSheet.items.filter(function (x) { return x.qty > 0; }).map(function (x) { return { nomId: x.nomId, name: x.name, unit: x.unit, qty: x.qty, done: false }; });
+        if (!items.length) { toast('Нет позиций', true); return; }
+        var ds0 = dSheet, newIdx;
+        mutate(ds0.id, function (lg, r) { lg.sheets.push({ id: sheetId(r), date: ds0.date || todayISO(), status: 0, note: ds0.note || '', items: items }); newIdx = lg.sheets.length - 1; });
+        closeM('lgM'); toast('Лист создан'); docSheet(ds0.id, newIdx); break; }
+      case 'saddItem': { var n2 = findNom(); if (!n2) return; var ctxS = ctx; mutate(id, function (lg) { var it = lg.sheets[ctxS.idx].items; if (it.some(function (x) { return x.nomId === n2.id; })) return; it.push({ nomId: n2.id, name: n2.name, unit: n2.unit || 'шт.', qty: 1, done: false }); }); redraw(); break; }
+      case 'sdel': { var ctxD = ctx; mutate(id, function (lg) { lg.sheets[ctxD.idx].items.splice(i, 1); }); redraw(); break; }
+      case 'ship': {
+        var ctxH = ctx, moved = false;
+        mutate(id, function (lg) { lg.sheets[ctxH.idx].status = 1; var d4 = lg.del; if (d4 && d4.status >= 1 && d4.status <= 3) { d4.status = 4; d4.upd = nowTxt(); d4.seen = false; moved = true; } });
+        redraw(); toast(moved ? 'Отгружено: доставка получила статус «Водитель уехал»' : 'Лист отгружен'); break; }
+      case 'docSheet': docSheet(id, ctx.idx); break;
+      case 'delSheet': if (askPw()) { var ctxX = ctx; mutate(id, function (lg) { lg.sheets.splice(ctxX.idx, 1); }); closeM('lgM'); toast('Лист удалён'); } break;
+      case 'makeSup': {
+        var groups = {}, order = [];
+        dSup.items.filter(function (x) { return x.on && x.qty > 0; }).forEach(function (x) { var k = (x.sup || '').trim(); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push({ nomId: x.nomId, name: x.name, unit: x.unit, qty: x.qty }); });
+        if (!order.length) { toast('Не выбрано ни одной позиции', true); return; }
+        var dsu = dSup;
+        mutate(dsu.id, function (lg, r) { order.forEach(function (k) { lg.sup.push({ id: 'ЗП-' + baseNum(r) + '/' + (lg.sup.length + 1), sup: k, status: 0, date: dsu.date, comment: dsu.comment || '', items: groups[k] }); }); });
+        closeM('lgM'); toast('Создано заявок: ' + order.length); break; }
+      case 'supNext': { var ctxN = ctx; mutate(id, function (lg) { if (lg.sup[ctxN.idx].status < 4) lg.sup[ctxN.idx].status++; }); redraw(); break; }
+      case 'pdel': { var ctxP = ctx; mutate(id, function (lg) { lg.sup[ctxP.idx].items.splice(i, 1); }); redraw(); break; }
+      case 'docSup': docSup(id, ctx.idx); break;
+      case 'delSup': if (askPw()) { var ctxQ = ctx; mutate(id, function (lg) { lg.sup.splice(ctxQ.idx, 1); }); closeM('lgM'); toast('Заявка удалена'); } break;
+    }
+  }
+  function bindAll() {
+    var M = $('lgM');
+    M.addEventListener('change', onChange);
+    M.addEventListener('input', function (e) { var m = e.target.dataset.mask; if (m === 'ph') maskPh(e.target); else if (m === 'tm') maskTm(e.target); });
+    M.addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b.dataset.act, b); });
+    $('lgD').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]'); if (!b) return;
+      if (b.dataset.act === 'print') printEl(); else if (b.dataset.act === 'pdf') pdfEl(false); else if (b.dataset.act === 'sendpdf') pdfEl(true);
+    });
+    document.querySelectorAll('[data-lgclose]').forEach(function (b) { b.addEventListener('click', function () { closeM(b.dataset.lgclose); }); });
+    ['lgDelBody', 'lgShBody', 'lgSupBody'].forEach(function (bid) {
+      $(bid).addEventListener('click', function (e) {
+        var tr = e.target.closest('tr[data-lg]'); if (!tr) return;
+        var k = tr.dataset.lg, id = tr.dataset.id, i = +tr.dataset.i;
+        if (k === 'del') openLog(id); else if (k === 'sheet') openSheet(id, i); else openSup(id, i);
+      });
+    });
+    $('lgCard').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-card]'); if (!b) return; e.preventDefault();
+      var kind = b.dataset.card, i = +b.dataset.i; saveCard();
+      var id = cardId, rec = CJ.get(id); if (!rec) return;
+      if (kind === 'newdel') { mutate(id, function (lg, r) { lg.del = newDel(r); }); openMgr(id); }
+      else if (kind === 'del') openMgr(id);
+      else if (kind === 'newsheet') openDraftSheet(id);
+      else if (kind === 'sheet') openSheet(id, i);
+      else if (kind === 'newsup') openDraftSup(id);
+      else if (kind === 'sup') openSup(id, i);
+    });
+    if (CJ.on) CJ.on('records-changed', function () { renderTabs(); if (cardId) cardRender(cardId); });
+  }
+
+  function onTab(name) {
+    var map = { logist: 'tabLogist', sheets: 'tabSheets', suppliers: 'tabSup' };
+    Object.keys(map).forEach(function (k) { $(map[k]).hidden = k !== name; });
+    if (map[name]) renderTabs();
+  }
+  window.CubLog = { onTab: onTab, cell: cell, onOpen: function (rec) { cardRender(rec.id); }, onClose: function () { cardId = null; }, refresh: refreshAll };
+  function init() { bindAll(); renderTabs(); fillLists(); if (CJ.nomLoad) CJ.nomLoad().then(function () { refreshAll(); }).catch(function () {}); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
 </script>
 </body>
 </html>
