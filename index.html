@@ -201,6 +201,13 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 .msgr{padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;color:#fff;display:inline-flex}.msgr:hover{opacity:.88}.msgr.tg{background:#229ED9}.msgr.wa{background:#25D366}.msgr.vb{background:#7360F2}.msgr.em{background:#607D8B}
 
 .mi .sect{border-top:none;background:#f4f6fa;border-left:4px solid var(--c,#9aa1ac);padding:9px 14px;border-radius:6px;color:#1a1a2e;margin:24px 0 12px;font-size:12px}
+.lgloadbox{background:#f2f7fd;border:1px solid #cfe3ff;border-radius:10px;padding:12px 14px}
+.lgpr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13.5px;border:1px solid transparent}
+.lgpr:hover{background:#f4f5f7}.lgpr.fo{font-weight:700}.lgpr.sel{background:#fff0f0;border-color:#c00000;color:#c00000;font-weight:700}
+.lgpr .ar{width:16px;color:#888;font-size:11px;transition:transform .15s}.lgpr.op .ar{transform:rotate(90deg)}
+.lgpr .un{margin-left:auto;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;background:#eef2f7;color:#5a6b7a;white-space:nowrap}
+.lgpk{margin-left:18px;border-left:2px solid #f0f0f0;padding-left:6px}
+.lgpath{font-size:11px;color:#9aa1ac;font-weight:400}
 .lgpanels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .lgp{border:1px solid var(--c);border-top:5px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
 .lgp h5{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--c)}
@@ -464,6 +471,12 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
 <div class="modal" id="lgG" style="z-index:2200"><div class="mi" style="max-width:520px"><h3 id="lgGt">Отправить</h3><p class="lgnote" id="lgGn"></p>
   <div class="lgrow" style="justify-content:center;margin:14px 0"><span class="lgnote">Отправить:</span><a id="lgTg" target="_blank" rel="noopener" class="msgr tg">Telegram</a><a id="lgWa" target="_blank" rel="noopener" class="msgr wa">WhatsApp</a><a id="lgVb" target="_blank" rel="noopener" class="msgr vb">Viber</a><a id="lgEm" class="msgr em">E-mail</a></div>
   <div class="lgfoot"><button type="button" class="btn" data-lgclose="lgG">Закрыть</button></div></div></div>
+<div class="modal" id="lgP" style="z-index:2300"><div class="mi" style="max-width:900px;padding:0;overflow:hidden;display:flex;flex-direction:column;max-height:90vh">
+  <div style="padding:18px 24px 12px;border-bottom:1px solid #ececec"><h3>Выбор позиции из номенклатуры</h3><div class="lgnote" style="margin:0">Откройте папку и нажмите на позицию, затем «Выбрать». Двойной щелчок добавляет сразу. Для поиска начните вводить название или код.</div></div>
+  <div style="padding:12px 24px;border-bottom:1px solid #ececec;display:flex;gap:8px"><input type="text" id="lgPs" placeholder="Поиск по названию, артикулу или коду 1С" autocomplete="off" style="flex:1;padding:11px 14px;border:1.5px solid #ccc;border-radius:10px;font:inherit"><button type="button" class="btn" id="lgPc">Свернуть всё</button></div>
+  <div id="lgPb" style="flex:1;overflow-y:auto;padding:8px 14px;min-height:300px"></div>
+  <div style="padding:14px 24px;border-top:1px solid #ececec;display:flex;justify-content:space-between;align-items:center;gap:10px"><div class="lgnote" id="lgPi" style="margin:0">Позиция не выбрана</div><div class="lgrow"><button type="button" class="btn" data-lgclose="lgP">Закрыть</button><button type="button" class="btn primary" id="lgPok" disabled>Выбрать</button></div></div>
+</div></div>
 <div class="toast" id="lgToast"></div>
 <datalist id="lgNames"></datalist>
 
@@ -508,6 +521,19 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
       <div class="fld"><label for="dDays">Срок поставки, дней</label><input type="number" id="dDays" min="0" max="60"></div>
       <div class="fld full"><label for="dAddress">Адрес доставки</label><input type="text" id="dAddress"></div>
     </div>
+    <div class="mrow" id="dDelBox">
+      <div class="fld"><label for="dPhone">Контактный телефон</label><input type="text" id="dPhone" placeholder="+375 29 123-45-67" inputmode="tel" maxlength="17"></div>
+      <div class="fld"><label for="dTime">Рекомендуемое время</label><input type="text" id="dTime" inputmode="numeric" placeholder="например: 09:00-15:00"></div>
+      <div class="fld"><label for="dDate">Дата доставки</label><input type="date" id="dDate"></div>
+      <div class="fld full"><label for="dComment">Комментарий для логиста</label><input type="text" id="dComment" placeholder="например: набрать за час до приезда"></div>
+    </div>
+    <div class="mrow lgloadbox">
+      <div class="fld"><label for="dWeight">Вес груза, кг</label><input type="number" id="dWeight" step="0.1" min="0"></div>
+      <div class="fld"><label for="dVolume">Объём груза, м³</label><input type="number" id="dVolume" step="0.001" min="0"></div>
+      <div class="fld"><label for="dMaxLen">Макс. длина груза, мм</label><input type="number" id="dMaxLen" step="100" min="0"></div>
+      <div class="fld"><label>&nbsp;</label><button type="button" class="btn" id="dLoadRecalc">Пересчитать по счёту</button></div>
+      <div class="lgnote full" id="dLoadNote" style="grid-column:1/-1"></div>
+    </div>
 
     <div class="sect" style="--c:#00838f">Логистика</div>
     <div id="lgCard"></div>
@@ -527,7 +553,7 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
       </thead>
       <tbody id="rowsBody"></tbody>
     </table>
-    <button type="button" class="addrow" id="btnAddRow">＋ Добавить позицию</button>
+    <button type="button" class="addrow" id="btnAddRow">＋ Добавить позицию из номенклатуры</button>
     <datalist id="catNames"></datalist>
 
     <div class="tot">
@@ -818,7 +844,7 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
     $('dDelivery').value = (cur.deal && cur.deal.delivery) || 'pickup';
     $('dPayment').value = cur.deal ? cur.deal.payment : 100;
     $('dDays').value = cur.deal ? cur.deal.days : 3;
-    $('dAddress').value = (cur.deal && cur.deal.deliveryData && cur.deal.deliveryData.address) || '';
+    fillDealExtra();
 
     $('mComment').value = cur.comment || '';
 
@@ -861,6 +887,7 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
   }
 
   window.__lgSaveCurrent = function () { return saveCurrent(true); };
+  window.__lgReloadDeal = function (id) { if (!cur || cur.id !== id) return; var f = CJ.get(id); if (!f) return; cur.deal = JSON.parse(JSON.stringify(f.deal || {})); fillDealExtra(); };
   function closeRecord() {
     $('recModal').classList.remove('open');
     cur = null;
@@ -868,6 +895,26 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
     render();
   }
 
+  var loadManual = false;
+  function fmtPhone(str) { var d = String(str || '').replace(/\D/g, ''); if (d.indexOf('375') === 0) d = d.slice(3); else if (d.length > 9 && d.indexOf('80') === 0) d = d.slice(2); d = d.slice(0, 9); if (!d) return ''; var o = '+375 ' + d.slice(0, 2); if (d.length > 2) o += ' ' + d.slice(2, 5); if (d.length > 5) o += '-' + d.slice(5, 7); if (d.length > 7) o += '-' + d.slice(7, 9); return o; }
+  function fmtTime(str) { var d = String(str || '').replace(/\D/g, '').slice(0, 8); if (d.length <= 2) return d; if (d.length <= 4) return d.slice(0, 2) + ':' + d.slice(2); if (d.length <= 6) return d.slice(0, 2) + ':' + d.slice(2, 4) + '-' + d.slice(4); return d.slice(0, 2) + ':' + d.slice(2, 4) + '-' + d.slice(4, 6) + ':' + d.slice(6, 8); }
+  function toggleDelBox() { $('dDelBox').style.display = $('dDelivery').value === 'delivery' ? '' : 'none'; }
+  function fillDealExtra() {
+    var dd = (cur.deal && cur.deal.deliveryData) || {};
+    $('dAddress').value = dd.address || ''; $('dPhone').value = fmtPhone(dd.phone); $('dTime').value = fmtTime(dd.time); $('dDate').value = dd.date || ''; $('dComment').value = dd.comment || '';
+    $('dWeight').value = dd.weight > 0 ? dd.weight : ''; $('dVolume').value = dd.volume > 0 ? dd.volume : ''; $('dMaxLen').value = dd.maxLen > 0 ? dd.maxLen : '';
+    loadManual = !!dd.loadManual;
+    toggleDelBox(); updateLoad();
+  }
+  function updateLoad() {
+    if (!cur || !window.CubLog || !window.CubLog.calcLoad) return;
+    var c = window.CubLog.calcLoad(cur);
+    if (!loadManual) {
+      $('dWeight').value = c.kg > 0 ? c.kg : ''; $('dVolume').value = c.m3 > 0 ? c.m3 : ''; $('dMaxLen').value = c.len > 0 ? c.len : '';
+    }
+    $('dLoadRecalc').style.display = loadManual ? '' : 'none';
+    $('dLoadNote').textContent = loadManual ? 'Значения изменены вручную.' : (c.miss ? 'У части позиций в справочнике не заполнены вес или объём, расчёт неполный (' + c.miss + ' поз.).' : 'Рассчитано по позициям счёта и справочнику.');
+  }
   function renderRows() {
     var body = $('rowsBody');
     body.innerHTML = (cur.rows || []).map(function (r, i) {
@@ -890,6 +937,7 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
   function updateTotals() {
     var t = CJ.computeTotals(cur.rows);
     cur.totals = t;
+    updateLoad();
     $('tSubtotal').textContent = money(t.subtotal);
     $('tVat').textContent = money(t.vat);
     $('tTotal').textContent = money(t.total);
@@ -930,7 +978,11 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
     cur.deal.payment = CJ.num($('dPayment').value, 100);
     cur.deal.days = CJ.num($('dDays').value, 3);
     cur.deal.deliveryData = cur.deal.deliveryData || {};
-    cur.deal.deliveryData.address = $('dAddress').value.trim();
+    var dd = cur.deal.deliveryData;
+    dd.address = $('dAddress').value.trim();
+    dd.phone = $('dPhone').value.trim(); dd.time = $('dTime').value.trim(); dd.date = $('dDate').value; dd.comment = $('dComment').value.trim();
+    dd.weight = parseFloat($('dWeight').value) || 0; dd.volume = parseFloat($('dVolume').value) || 0; dd.maxLen = parseFloat($('dMaxLen').value) || 0;
+    dd.loadManual = !!loadManual;
 
     cur.totals = CJ.computeTotals(cur.rows);
     return cur;
@@ -1442,12 +1494,27 @@ var armstrongUrl = 'https://6471811-source.github.io/Cubica-armstrong/';
       renderRows();
     });
 
+    $('dDelivery').addEventListener('change', toggleDelBox);
+    $('dPhone').addEventListener('input', function () { this.value = fmtPhone(this.value); });
+    $('dTime').addEventListener('input', function () { this.value = fmtTime(this.value); });
+    ['dWeight', 'dVolume', 'dMaxLen'].forEach(function (id) { $(id).addEventListener('input', function () { loadManual = true; $('dLoadRecalc').style.display = ''; $('dLoadNote').textContent = 'Значения изменены вручную.'; }); });
+    $('dLoadRecalc').addEventListener('click', function () { loadManual = false; updateLoad(); });
+
     $('btnAddRow').addEventListener('click', function () {
       if (!cur) return;
+      if (window.CubLog && window.CubLog.pick) {
+        window.CubLog.pick(function (n) {
+          if (!cur) return;
+          var e = {}; try { e = CJ.catalogResolve(n.id) || {}; } catch (x) {}
+          cur.rows.push({ label: n.name, qtyCalc: 1, qtyReserve: 0, unit: n.unit || 'шт.', price: e.price > 0 ? e.price : 0, nomId: n.id });
+          renderRows();
+          var inputs = $('rowsBody').querySelectorAll('tr:last-child input');
+          if (inputs[1]) { inputs[1].focus(); inputs[1].select(); }
+        });
+        return;
+      }
       cur.rows.push({ label: 'Новая позиция', qtyCalc: 1, qtyReserve: 0, unit: 'шт.', price: 0 });
       renderRows();
-      var inputs = $('rowsBody').querySelectorAll('tr:last-child input');
-      if (inputs[0]) inputs[0].focus();
     });
 
     $('newComment').addEventListener('keydown', function (e) {
@@ -1521,7 +1588,7 @@ $('mStatus').addEventListener('change', function () {
             $('dDelivery').value = cur.deal.delivery || 'pickup';
             $('dPayment').value = cur.deal.payment != null ? cur.deal.payment : 100;
             $('dDays').value = cur.deal.days != null ? cur.deal.days : 3;
-            $('dAddress').value = (cur.deal.deliveryData && cur.deal.deliveryData.address) || '';
+            fillDealExtra();
           }
           $('mStatus').value = cur.status;
           $('mComment').value = cur.comment || '';
@@ -2147,6 +2214,7 @@ $('mStatus').addEventListener('change', function () {
     r = JSON.parse(JSON.stringify(r));
     fn(LG(r), r);
     var saved = CJ.save(r, { assignNumber: false });
+    if (window.__lgReloadDeal) window.__lgReloadDeal(id);
     refreshAll();
     return saved || r;
   }
@@ -2418,18 +2486,18 @@ $('mStatus').addEventListener('change', function () {
     dSheet = { id: id, date: todayISO(), note: '', items: rowsInfo(rec) };
     ctx = { kind: 'dsheet', id: id }; drawDraftSheet();
   }
-  function addNameRow(act, listId) {
-    return '<div class="lgrow" style="margin-top:10px"><input type="text" id="lgAddName" list="catNames" placeholder="Добавить позицию из номенклатуры: начните вводить название" style="flex:1;min-width:260px;padding:9px 11px;border:1px solid #ccc;border-radius:8px;font:inherit"><button type="button" class="btn" data-act="' + act + '">＋ Добавить</button></div>';
+  function addNameRow(act) {
+    return '<div class="lgrow" style="margin-top:10px"><button type="button" class="btn" data-act="' + act + '">＋ Добавить позицию из номенклатуры</button></div>';
   }
   function itemsTable(items, ed, sc, withDone) {
-    return '<table class="lgtbl"><thead><tr>' + (withDone ? '<th>Собрано</th>' : '') + '<th>Позиция</th><th class="r">Количество</th><th class="r">Пачек</th><th class="r">Россыпью</th><th class="r">Вес, кг</th><th class="r">Объём, м³</th><th></th></tr></thead><tbody>' +
+    return '<table class="lgtbl"><thead><tr>' + (withDone ? '<th>Собрано</th>' : '') + '<th>Позиция</th><th class="r">Количество</th><th>Ед.</th><th class="r">Пачек</th><th class="r">Россыпью</th><th class="r">Вес, кг</th><th class="r">Объём, м³</th><th></th></tr></thead><tbody>' +
       (items.map(function (it, k) {
         var c = cells(it), e = getEff(it.nomId);
         return '<tr>' + (withDone ? '<td><input type="checkbox" data-' + sc + 'i="' + k + '" data-' + sc + 'k="done"' + (it.done ? ' checked' : '') + '></td>' : '') +
-          '<td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-' + sc + 'i="' + k + '" data-' + sc + 'k="qty" value="' + n0(it.qty) + '"' + (ed ? '' : ' disabled') + '> ' + esc(it.unit) + '</td>' +
+          '<td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-' + sc + 'i="' + k + '" data-' + sc + 'k="qty" value="' + n0(it.qty) + '"' + (ed ? '' : ' disabled') + '></td><td>' + esc(it.unit) + '</td>' +
           '<td class="r"><b>' + c.packs + '</b></td><td class="r"><b>' + c.loose + '</b></td><td class="r">' + f1(e.weightKg * it.qty) + '</td><td class="r">' + f3(e.volumeM3 * it.qty) + '</td>' +
           '<td>' + (ed ? '<button type="button" class="lgx" data-act="' + sc + 'del" data-i="' + k + '">Удалить</button>' : '') + '</td></tr>';
-      }).join('') || '<tr><td colspan="8" class="lgnote">Нет позиций</td></tr>') + '</tbody></table>';
+      }).join('') || '<tr><td colspan="9" class="lgnote">Нет позиций</td></tr>') + '</tbody></table>';
   }
   function totalsRow(items) {
     var t = itemsLoad(items);
@@ -2477,8 +2545,8 @@ $('mStatus').addEventListener('change', function () {
     var ed = s.status === 0;
     setM('<h3>Заявка ' + esc(s.id) + ' · счёт ' + esc(rec.number) + ' ' + pill(SST[s.status], SCOL[s.status]) + '</h3><div class="lgsteps">' + steps + '</div>' +
       '<div class="mrow">' + fld('Поставщик (в печатной форме не указывается)', inp('pf', 'sup', s.sup, { list: 'lgNames' })) + fld('Ожидаемая дата поставки', inp('pf', 'date', s.date, { type: 'date' })) + fld('Комментарий поставщику', inp('pf', 'comment', s.comment || ''), true) + '</div>' +
-      '<table class="lgtbl"><thead><tr><th>Позиция</th><th class="r">Количество</th><th></th></tr></thead><tbody>' +
-      s.items.map(function (it, k) { return '<tr><td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-pi="' + k + '" data-pk="qty" value="' + n0(it.qty) + '"' + (s.status > 0 ? ' disabled' : '') + '> ' + esc(it.unit) + '</td><td>' + (ed ? '<button type="button" class="lgx" data-act="pdel" data-i="' + k + '">Удалить</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<table class="lgtbl"><thead><tr><th>Позиция</th><th class="r">Количество</th><th>Ед.</th><th></th></tr></thead><tbody>' +
+      s.items.map(function (it, k) { return '<tr><td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-pi="' + k + '" data-pk="qty" value="' + n0(it.qty) + '"' + (s.status > 0 ? ' disabled' : '') + '></td><td>' + esc(it.unit) + '</td><td>' + (ed ? '<button type="button" class="lgx" data-act="pdel" data-i="' + k + '">Удалить</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table>' +
       '<div class="lgrow" style="margin-top:14px">' + (s.status < 4 ? '<button type="button" class="btn primary" data-act="supNext">Следующий статус: ' + SST[s.status + 1] + '</button>' : '') +
       '<button type="button" class="btn" data-act="docSup">Печатная форма: печать, PDF, отправка</button><button type="button" class="btn lgdanger" data-act="delSup">Удалить заявку</button></div>');
   }
@@ -2590,6 +2658,60 @@ $('mStatus').addEventListener('change', function () {
     else if (ds.xf !== undefined) { dSup[ds.xf] = val(t); }
     else if (ds.xi !== undefined) { dSup.items[+ds.xi][ds.xk] = val(t); }
   }
+
+  /* ---------- выбор позиции из папок номенклатуры ---------- */
+  var pk = { cb: null, sel: null, open: {} };
+  function isFolderN(n) { return n.type === 'folder' || (n.children && n.children.length); }
+  function pkRoots() { var idx = CJ.nomIndex(); if (!idx) return []; return Object.keys(idx.byId).map(function (k) { return idx.byId[k]; }).filter(function (n) { return !idx.parent[n.id]; }); }
+  function pkRow(n, depth) {
+    if (isFolderN(n)) {
+      var op = !!pk.open[n.id];
+      return '<div class="lgpr fo' + (op ? ' op' : '') + '" data-pkf="' + esc(n.id) + '"><span class="ar">▶</span><span>📁</span><span>' + esc(n.name) + '</span></div>' + (op ? '<div class="lgpk">' + (n.children || []).map(function (c) { return pkRow(c, depth + 1); }).join('') + '</div>' : '');
+    }
+    return '<div class="lgpr' + (pk.sel === n.id ? ' sel' : '') + '" data-pki="' + esc(n.id) + '"><span class="ar" style="visibility:hidden">▶</span><span>▫</span><span>' + esc(n.name) + '</span><span class="un">' + esc(n.unit || 'шт.') + '</span></div>';
+  }
+  function pkRender() {
+    var idx = CJ.nomIndex(), box = $('lgPb');
+    if (!idx) { box.innerHTML = '<div class="lgempty">Номенклатура ещё не загружена. Подождите или загрузите её во вкладке «Справочник».</div>'; return; }
+    var q = ($('lgPs').value || '').trim().toLowerCase();
+    if (q) {
+      var res = idx.items.filter(function (n) { return n.type !== 'folder' && ((n.name || '').toLowerCase().indexOf(q) >= 0 || String(n.article || '').toLowerCase().indexOf(q) >= 0 || String(n.id).toLowerCase().indexOf(q) >= 0); });
+      var more = res.length > 150; res = res.slice(0, 150);
+      box.innerHTML = res.map(function (n) {
+        var path = (CJ.nomPath ? CJ.nomPath(n.id) : []).map(function (p) { return p && p.name; }).filter(Boolean).join(' / ');
+        return '<div class="lgpr' + (pk.sel === n.id ? ' sel' : '') + '" data-pki="' + esc(n.id) + '"><span>▫</span><span>' + esc(n.name) + (path ? '<br><span class="lgpath">' + esc(path) + '</span>' : '') + '</span><span class="un">' + esc(n.unit || 'шт.') + '</span></div>';
+      }).join('') || '<div class="lgempty">Ничего не найдено</div>';
+      if (more) box.innerHTML += '<div class="lgnote" style="padding:8px">Показаны первые 150 совпадений, уточните запрос.</div>';
+    } else box.innerHTML = pkRoots().map(function (n) { return pkRow(n, 0); }).join('');
+    var n = pk.sel && idx.byId[pk.sel];
+    $('lgPi').textContent = n ? 'Выбрано: ' + n.name : 'Позиция не выбрана';
+    $('lgPok').disabled = !n;
+  }
+  function pkDone() {
+    var idx = CJ.nomIndex(), n = pk.sel && idx && idx.byId[pk.sel]; if (!n) return;
+    var cb = pk.cb; closeM('lgP'); if (cb) cb(n);
+  }
+  function pick(cb) {
+    pk.cb = cb; pk.sel = null; $('lgPs').value = '';
+    openM('lgP');
+    if (!CJ.nomIndex() && CJ.nomLoad) { $('lgPb').innerHTML = '<div class="lgempty">Загрузка номенклатуры…</div>'; Promise.resolve(CJ.nomLoad()).then(pkRender, pkRender); } else pkRender();
+    setTimeout(function () { try { $('lgPs').focus(); } catch (e) {} }, 50);
+  }
+  function bindPick() {
+    $('lgPs').addEventListener('input', pkRender);
+    $('lgPc').addEventListener('click', function () { pk.open = {}; pkRender(); });
+    $('lgPok').addEventListener('click', pkDone);
+    $('lgPb').addEventListener('click', function (e) {
+      var f = e.target.closest('[data-pkf]'), it = e.target.closest('[data-pki]');
+      if (f) { var k = f.dataset.pkf; pk.open[k] = !pk.open[k]; pkRender(); }
+      else if (it) {
+        pk.sel = it.dataset.pki;
+        $('lgPb').querySelectorAll('.lgpr.sel').forEach(function (x) { x.classList.remove('sel'); }); it.classList.add('sel');
+        var nn = CJ.nomIndex().byId[pk.sel]; $('lgPi').textContent = nn ? 'Выбрано: ' + nn.name : ''; $('lgPok').disabled = !nn;
+      }
+    });
+    $('lgPb').addEventListener('dblclick', function (e) { var it = e.target.closest('[data-pki]'); if (it) { pk.sel = it.dataset.pki; pkDone(); } });
+  }
   function findNom() {
     var name = ($('lgAddName').value || '').trim(), idx = CJ.nomIndex();
     if (!name || !idx) { toast('Введите название позиции из номенклатуры', true); return null; }
@@ -2620,7 +2742,7 @@ $('mStatus').addEventListener('change', function () {
         redraw(); toast(msg); break; }
       case 'docReq': docReq(id); break;
       case 'viewSheet': viewSheet(id); break;
-      case 'daddItem': { var n = findNom(); if (!n) return; if (dSheet.items.some(function (x) { return x.nomId === n.id; })) { toast('Позиция уже есть в листе', true); return; } dSheet.items.push({ name: n.name, unit: n.unit || 'шт.', qty: 1, nomId: n.id }); drawDraftSheet(); break; }
+      case 'daddItem': pick(function (n) { if (!dSheet) return; if (dSheet.items.some(function (x) { return x.nomId === n.id; })) { toast('Позиция уже есть в листе', true); return; } dSheet.items.push({ name: n.name, unit: n.unit || 'шт.', qty: 1, nomId: n.id }); drawDraftSheet(); }); break;
       case 'ddel': dSheet.items.splice(i, 1); drawDraftSheet(); break;
       case 'makeSheet': {
         var items = dSheet.items.filter(function (x) { return x.qty > 0; }).map(function (x) { return { nomId: x.nomId, name: x.name, unit: x.unit, qty: x.qty, done: false }; });
@@ -2628,7 +2750,7 @@ $('mStatus').addEventListener('change', function () {
         var ds0 = dSheet, newIdx;
         mutate(ds0.id, function (lg, r) { lg.sheets.push({ id: sheetId(r), date: ds0.date || todayISO(), status: 0, note: ds0.note || '', items: items }); newIdx = lg.sheets.length - 1; });
         closeM('lgM'); toast('Лист создан'); docSheet(ds0.id, newIdx); break; }
-      case 'saddItem': { var n2 = findNom(); if (!n2) return; var ctxS = ctx; mutate(id, function (lg) { var it = lg.sheets[ctxS.idx].items; if (it.some(function (x) { return x.nomId === n2.id; })) return; it.push({ nomId: n2.id, name: n2.name, unit: n2.unit || 'шт.', qty: 1, done: false }); }); redraw(); break; }
+      case 'saddItem': { var ctxS = ctx; pick(function (n2) { if (!ctxS) return; mutate(id, function (lg) { var it = lg.sheets[ctxS.idx].items; if (it.some(function (x) { return x.nomId === n2.id; })) return; it.push({ nomId: n2.id, name: n2.name, unit: n2.unit || 'шт.', qty: 1, done: false }); }); redraw(); }); break; }
       case 'sdel': { var ctxD = ctx; mutate(id, function (lg) { lg.sheets[ctxD.idx].items.splice(i, 1); }); redraw(); break; }
       case 'ship': {
         var ctxH = ctx, moved = false;
@@ -2658,6 +2780,7 @@ $('mStatus').addEventListener('change', function () {
       var b = e.target.closest('[data-act]'); if (!b) return;
       if (b.dataset.act === 'print') printEl(); else if (b.dataset.act === 'pdf') pdfEl(false); else if (b.dataset.act === 'sendpdf') pdfEl(true);
     });
+    bindPick();
     document.querySelectorAll('[data-lgclose]').forEach(function (b) { b.addEventListener('click', function () { closeM(b.dataset.lgclose); }); });
     ['lgDelBody', 'lgShBody', 'lgSupBody'].forEach(function (bid) {
       $(bid).addEventListener('click', function (e) {
@@ -2685,7 +2808,7 @@ $('mStatus').addEventListener('change', function () {
     Object.keys(map).forEach(function (k) { $(map[k]).hidden = k !== name; });
     if (map[name]) renderTabs();
   }
-  window.CubLog = {cellSh: cellSh, cellSup: cellSup,  onTab: onTab, cell: cell, onOpen: function (rec) { cardRender(rec.id); }, onClose: function () { cardId = null; }, refresh: refreshAll };
+  window.CubLog = {pick: pick, calcLoad: calcLoad, cellSh: cellSh, cellSup: cellSup,  onTab: onTab, cell: cell, onOpen: function (rec) { cardRender(rec.id); }, onClose: function () { cardId = null; }, refresh: refreshAll };
   function init() { bindAll(); renderTabs(); fillLists(); if (CJ.nomLoad) CJ.nomLoad().then(function () { refreshAll(); }).catch(function () {}); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
