@@ -219,6 +219,64 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 .lgp a{color:var(--c);font-weight:700}
 .cat-table:not(.roles-table){min-width:1560px}
 section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
+
+#recModal .mi{max-width:1140px}
+.cdet-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfe0f5;background:#f2f7fd;color:#1565c0;border-radius:8px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;margin:0 0 12px}
+.cdet-btn:hover{background:#e3effc}
+.cdet-btn .ar{display:inline-block;transition:transform .15s}
+.cdet-btn.open .ar{transform:rotate(180deg)}
+#cMore{background:#fafcff;border:1px solid #e3ecf7;border-radius:10px;padding:14px 14px 2px;margin-bottom:12px}
+.sect.fold{cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none}
+.sect.fold:hover{background:#eceff5}
+.sect.fold .ar{margin-left:auto;font-size:11px;color:#7a8a99;transition:transform .15s}
+.sect.fold.open .ar{transform:rotate(180deg)}
+.resbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;background:#fafbfc;border:1px solid #ececec;border-radius:10px;font-size:12px;color:#5a6b7a;flex-wrap:wrap}
+.resbar b{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#7a8a99}
+.resbar input[type=range]{width:200px;accent-color:#c00000}
+.resbar .rv{font-weight:800;color:#c00000;min-width:38px}
+.inv-wrap{overflow-x:auto;border:1px solid #ececec;border-radius:10px}
+table.inv{width:100%;border-collapse:collapse;font-size:11.5px;min-width:1000px;table-layout:fixed}
+table.inv th{background:#e10004;color:#fff;font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;text-align:left;padding:6px 5px;border:none;white-space:nowrap}
+table.inv td{padding:4px 5px;border-bottom:1px solid #ececec;vertical-align:middle;background:#fff}
+table.inv tr:last-child td{border-bottom:none}
+table.inv tr:nth-child(even) td{background:#fafafa}
+table.inv td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.inv td.pos{text-align:center;color:#888;font-weight:600}
+table.inv td.vat{text-align:center;color:#888;font-weight:600;font-size:10.5px}
+table.inv td.sum-vat{font-weight:700;color:#1a1a1a;background:#fff5f5!important}
+table.inv td.res-cell{vertical-align:top}
+.cell-input{width:100%;padding:4px 5px;border:1px solid transparent;border-radius:5px;font-size:11.5px;font-family:inherit;background:transparent;color:#1a1a1a}
+.cell-input:hover{border-color:#ddd}
+.cell-input:focus{outline:none;border-color:#e10004;box-shadow:0 0 0 3px rgba(225,0,4,.12);background:#fff}
+.cell-input.name{font-weight:600}
+.cell-input.price,.cell-input.qty{text-align:right;font-variant-numeric:tabular-nums}
+.cell-input.price{font-weight:600}
+.cell-input.qty.manual{color:#b26a00;font-weight:700}
+.name-cell{display:flex;gap:4px;align-items:center}
+.btn-picker{width:24px;height:24px;flex-shrink:0;border-radius:5px;border:1px solid #ddd;background:#fff;color:#666;cursor:pointer;font-size:12px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center}
+.btn-picker:hover{background:#fff5f5;border-color:#e10004;color:#e10004}
+.btn-row-del{width:24px;height:24px;border-radius:5px;border:1px solid #f0c0c0;background:#fff;color:#c00000;cursor:pointer;font-size:11px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.btn-row-del:hover{background:#fff5f5;border-color:#c00000}
+.res-ctl{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin-top:2px}
+.res-ctl button{border:1px solid #ddd;background:#fff;color:#777;border-radius:10px;font-size:10px;line-height:1;padding:3px 7px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.res-ctl button.res-pack.on{background:#e8f5e9;border-color:#9ccc9f;color:#2e7d32;font-weight:700}
+.res-ctl button.res-auto{background:#fff3e0;border-color:#f0c48a;color:#b26a00}
+.res-ctl button:hover{border-color:#e10004}
+.q-sub{font-size:10px;font-weight:600;color:#2e7d32;margin-top:2px;white-space:nowrap}
+.add-row-bar{margin-top:10px}
+.add-row-btn{padding:9px 16px;font-size:12.5px;font-weight:700;border-radius:8px;cursor:pointer;font-family:inherit;border:1px dashed #c00000;background:#fff;color:#c00000}
+.add-row-btn:hover{background:#fff5f5}
+#recModal .mbar{position:sticky;bottom:-20px;z-index:5;margin:22px -26px -20px;padding:14px 26px;background:#fff;border-top:1px solid #e3e6eb;border-radius:0 0 14px 14px;box-shadow:0 -8px 18px rgba(0,0,0,.06);align-items:center}
+#recModal .mbar .grp{align-items:center}
+#recModal .mbar .grp.tools{background:#f4f6fa;border-radius:12px;padding:6px 8px;gap:6px}
+#recModal .mbar .grp.tools .btn{border:none;color:#fff;font-weight:700;padding:9px 13px;border-radius:8px}
+#recModal .mbar .grp.tools .btn:hover{filter:brightness(.92)}
+#recModal .mbar .t-calc{background:#1565c0}
+#recModal .mbar .t-i5{background:#6a1b9a}
+#recModal .mbar .t-link{background:#2e7d32}
+#recModal .mbar .t-dup{background:#607d8b}
+#recModal .mbar .grp.main .btn{padding:11px 20px;font-size:13.5px}
+#recModal .mbar .btn.primary{box-shadow:0 6px 16px rgba(192,0,0,.3)}
 </style>
 </head>
 <body>
@@ -237,6 +295,7 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
     <button type="button" class="tab" data-tab="logist">🚚 Журнал логиста<span class="cnt" id="lgCntDel">0</span></button>
     <button type="button" class="tab" data-tab="sheets">📦 Отгрузочные листы<span class="cnt" id="lgCntSh">0</span></button>
     <button type="button" class="tab" data-tab="suppliers">📥 Заявки поставщикам<span class="cnt" id="lgCntSup">0</span></button>
+    <button type="button" class="tab" data-tab="waybills">🧾 Журнал ТН/ТТН<span class="cnt" id="lgCntWb">0</span></button>
     <button type="button" class="tab" data-tab="catalog">📚 Справочник<span class="cnt" id="catCount">…</span></button>
   </nav>
 
@@ -326,6 +385,9 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
 </div>
 <div id="tabSheets" hidden>
   <section class="tablewrap"><table><thead><tr><th>Лист</th><th>Счёт</th><th>Клиент</th><th>Дата отгрузки</th><th style="text-align:right">Позиций</th><th style="text-align:right">Вес, кг</th><th style="text-align:right">Объём, м³</th><th style="text-align:right">Макс. длина</th><th>Статус</th></tr></thead><tbody id="lgShBody"></tbody></table></section>
+</div>
+<div id="tabWb" hidden>
+  <section class="tablewrap"><table><thead><tr><th>Внутр. №</th><th>Тип</th><th>Серия и №</th><th>Дата</th><th>Счёт</th><th>Грузополучатель</th><th style="text-align:right">Сумма с НДС</th><th style="text-align:right">Масса</th><th>Автомобиль, водитель</th></tr></thead><tbody id="lgWbBody"></tbody></table></section>
 </div>
 <div id="tabSup" hidden>
   <section class="tablewrap"><table><thead><tr><th>Заявка</th><th>Поставщик</th><th>Счёт</th><th style="text-align:right">Позиций</th><th>Ожидаемая дата</th><th>Статус</th></tr></thead><tbody id="lgSupBody"></tbody></table></section>
@@ -498,18 +560,23 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
 
     <div class="sect" style="--c:#1565c0">Контрагент</div>
     <div class="mrow">
-      <div class="fld full"><label for="cName">Наименование</label><input type="text" id="cName" placeholder="ООО «Пример»"></div>
-      <div class="fld full"><label for="cFull">Полное наименование</label><input type="text" id="cFull"></div>
+      <div class="fld" style="grid-column:span 2"><label for="cName">Наименование</label><input type="text" id="cName" placeholder="ООО «Пример»"></div>
       <div class="fld"><label for="cUnp">УНП</label><input type="text" id="cUnp" maxlength="9" inputmode="numeric"></div>
-      <div class="fld"><label for="cAccount">Расчётный счёт</label><input type="text" id="cAccount"></div>
-      <div class="fld full"><label for="cAddr">Юридический адрес</label><input type="text" id="cAddr"></div>
-      <div class="fld"><label for="cBank">Банк</label><input type="text" id="cBank"></div>
-      <div class="fld"><label for="cBic">БИК</label><input type="text" id="cBic" maxlength="7"></div>
-      <div class="fld"><label for="cPosition">Должность подписанта</label><input type="text" id="cPosition"></div>
-      <div class="fld"><label for="cFio">ФИО подписанта</label><input type="text" id="cFio"></div>
-      <div class="fld"><label for="cBasis">Основание</label><input type="text" id="cBasis"></div>
       <div class="fld"><label for="cPhone">Телефон</label><input type="text" id="cPhone"></div>
-      <div class="fld"><label for="cEmail">E-mail</label><input type="text" id="cEmail"></div>
+    </div>
+    <button type="button" class="cdet-btn" id="cToggle"><span>Полное наименование и реквизиты</span><span class="ar">▾</span></button>
+    <div id="cMore" hidden>
+      <div class="mrow">
+        <div class="fld full"><label for="cFull">Полное наименование</label><input type="text" id="cFull"></div>
+        <div class="fld full"><label for="cAddr">Юридический адрес</label><input type="text" id="cAddr"></div>
+        <div class="fld"><label for="cAccount">Расчётный счёт</label><input type="text" id="cAccount"></div>
+        <div class="fld"><label for="cBank">Банк</label><input type="text" id="cBank"></div>
+        <div class="fld"><label for="cBic">БИК</label><input type="text" id="cBic" maxlength="7"></div>
+        <div class="fld"><label for="cEmail">E-mail</label><input type="text" id="cEmail"></div>
+        <div class="fld"><label for="cPosition">Должность подписанта</label><input type="text" id="cPosition"></div>
+        <div class="fld"><label for="cFio">ФИО подписанта</label><input type="text" id="cFio"></div>
+        <div class="fld"><label for="cBasis">Основание</label><input type="text" id="cBasis"></div>
+      </div>
     </div>
 
     <div class="sect" style="--c:#e65100">Условия сделки</div>
@@ -519,7 +586,7 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
       </div>
       <div class="fld"><label for="dPayment">Предоплата, %</label><input type="number" id="dPayment" min="0" max="100" step="5"></div>
       <div class="fld"><label for="dDays">Срок поставки, дней</label><input type="number" id="dDays" min="0" max="60"></div>
-      <div class="fld full"><label for="dAddress">Адрес доставки</label><input type="text" id="dAddress"></div>
+      <div class="fld full" id="dAddrFld"><label for="dAddress">Адрес доставки</label><input type="text" id="dAddress"></div>
     </div>
     <div class="mrow" id="dDelBox">
       <div class="fld"><label for="dPhone">Контактный телефон</label><input type="text" id="dPhone" placeholder="+375 29 123-45-67" inputmode="tel" maxlength="17"></div>
@@ -539,21 +606,29 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
     <div id="lgCard"></div>
 
     <div class="sect" style="--c:#c00000">Позиции</div>
-    <table class="rows">
-      <thead>
-        <tr>
-          <th>Наименование</th>
-          <th style="width:82px;text-align:right">Расчёт</th>
-          <th style="width:82px;text-align:right">Запас</th>
-          <th style="width:64px">Ед.</th>
-          <th style="width:96px;text-align:right">Цена</th>
-          <th style="width:110px;text-align:right">Сумма с НДС</th>
-          <th style="width:32px"></th>
-        </tr>
-      </thead>
-      <tbody id="rowsBody"></tbody>
-    </table>
-    <button type="button" class="addrow" id="btnAddRow">＋ Добавить позицию из номенклатуры</button>
+    <div class="resbar"><b>Запас на все позиции</b><input type="range" id="resSlider" min="0" max="30" step="1" value="0"><span class="rv" id="resVal">0 %</span><span class="lgmini">Округление до целых пачек включается кнопкой «пачка» в строке. Запас можно ввести вручную.</span></div>
+    <div class="inv-wrap">
+      <table class="inv">
+        <thead>
+          <tr>
+            <th style="width:26px">№</th>
+            <th>Наименование</th>
+            <th style="width:80px;text-align:right">Расчёт</th>
+            <th style="width:112px;text-align:right">Запас</th>
+            <th style="width:84px;text-align:right">Итого</th>
+            <th style="width:66px">Ед.</th>
+            <th style="width:80px;text-align:right">Цена</th>
+            <th style="width:88px;text-align:right">Ст-ть</th>
+            <th style="width:42px;text-align:center">НДС</th>
+            <th style="width:80px;text-align:right">НДС сум.</th>
+            <th style="width:92px;text-align:right">С НДС</th>
+            <th style="width:34px"></th>
+          </tr>
+        </thead>
+        <tbody id="rowsBody"></tbody>
+      </table>
+    </div>
+    <div class="add-row-bar"><button type="button" class="add-row-btn" id="btnAddRow">＋ Добавить позицию из номенклатуры</button></div>
     <datalist id="catNames"></datalist>
 
     <div class="tot">
@@ -572,8 +647,8 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
       <textarea id="mComment" rows="2" placeholder="Например: клиент просил пересчитать с монтажом"></textarea>
     </div>
 
-    <div class="sect" style="--c:#6b7785">История</div>
-    <div id="historyList"></div>
+    <div class="sect fold" id="histToggle" style="--c:#6b7785">История<span class="ar">▾</span></div>
+    <div id="historyList" hidden></div>
 
     <div class="link" id="clientLinkWrap" style="display:none">
       <input type="text" id="clientUrl" readonly onclick="this.select()">
@@ -582,13 +657,13 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
     </div>
 
     <div class="mbar">
-      <div class="grp">
-        <button type="button" class="btn" id="btnOpenCalc">🧮 Открыть в калькуляторе</button>
-        <button type="button" class="btn" id="btnOpenI5">📄 Открыть в счёте (i5)</button>
-        <button type="button" class="btn green" id="btnKpLink">🔗 Ссылка для клиента</button>
-        <button type="button" class="btn" id="btnDup">📋 Копировать</button>
+      <div class="grp tools">
+        <button type="button" class="btn t-calc" id="btnOpenCalc">🧮 Калькулятор</button>
+        <button type="button" class="btn t-i5" id="btnOpenI5">📄 Счёт (i5)</button>
+        <button type="button" class="btn t-link" id="btnKpLink">🔗 Ссылка клиенту</button>
+        <button type="button" class="btn t-dup" id="btnDup">📋 Копировать</button>
       </div>
-      <div class="grp">
+      <div class="grp main">
         <button type="button" class="btn" id="btnDel" style="color:#c00000;border-color:#f0c0c0">✕ Удалить</button>
         <button type="button" class="btn" id="btnClose">Закрыть</button>
         <button type="button" class="btn primary" id="btnSaveClose">💾 Сохранить</button>
@@ -847,6 +922,8 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
     fillDealExtra();
 
     $('mComment').value = cur.comment || '';
+    $('cMore').hidden = true; $('cToggle').classList.remove('open');
+    $('historyList').hidden = true; $('histToggle').classList.remove('open');
 
     renderRows();
     renderComments();
@@ -898,7 +975,7 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
   var loadManual = false;
   function fmtPhone(str) { var d = String(str || '').replace(/\D/g, ''); if (d.indexOf('375') === 0) d = d.slice(3); else if (d.length > 9 && d.indexOf('80') === 0) d = d.slice(2); d = d.slice(0, 9); if (!d) return ''; var o = '+375 ' + d.slice(0, 2); if (d.length > 2) o += ' ' + d.slice(2, 5); if (d.length > 5) o += '-' + d.slice(5, 7); if (d.length > 7) o += '-' + d.slice(7, 9); return o; }
   function fmtTime(str) { var d = String(str || '').replace(/\D/g, '').slice(0, 8); if (d.length <= 2) return d; if (d.length <= 4) return d.slice(0, 2) + ':' + d.slice(2); if (d.length <= 6) return d.slice(0, 2) + ':' + d.slice(2, 4) + '-' + d.slice(4); return d.slice(0, 2) + ':' + d.slice(2, 4) + '-' + d.slice(4, 6) + ':' + d.slice(6, 8); }
-  function toggleDelBox() { $('dDelBox').style.display = $('dDelivery').value === 'delivery' ? '' : 'none'; }
+  function toggleDelBox() { var dl = $('dDelivery').value === 'delivery'; $('dDelBox').style.display = dl ? '' : 'none'; $('dAddrFld').style.display = dl ? '' : 'none'; }
   function fillDealExtra() {
     var dd = (cur.deal && cur.deal.deliveryData) || {};
     $('dAddress').value = dd.address || ''; $('dPhone').value = fmtPhone(dd.phone); $('dTime').value = fmtTime(dd.time); $('dDate').value = dd.date || ''; $('dComment').value = dd.comment || '';
@@ -915,23 +992,187 @@ section.tablewrap:has(.cat-table:not(.roles-table)){overflow-x:auto}
     $('dLoadRecalc').style.display = loadManual ? '' : 'none';
     $('dLoadNote').textContent = loadManual ? 'Значения изменены вручную.' : (c.miss ? 'У части позиций в справочнике не заполнены вес или объём, расчёт неполный (' + c.miss + ' поз.).' : 'Рассчитано по позициям счёта и справочнику.');
   }
+  /* ---- таблица позиций как в i5: те же правила ввода, округления, запаса и пачек ---- */
+  var ivMap = {};
+  function ivPcs(u) { return /^шт/i.test(String(u || '').trim()); }
+  function ivThou(u) { return /^тыс/i.test(String(u || '').trim()); }
+  function ivDec(u) { return ivThou(u) ? 3 : 2; }
+  function ivRq(v, u) { var n = Number(v) || 0; if (ivPcs(u)) return Math.ceil(+n.toFixed(6)); var k = ivThou(u) ? 1000 : 100; return Math.round(n * k) / k; }
+  function ivInpDec(u) { return ivPcs(u) ? 0 : ivDec(u); }
+  function ivFmtQ(v, u) { return (Number(v) || 0).toFixed(ivDec(u)).replace('.', ','); }
+  function ivFmtPriceIn(v) { var n = Number(v) || 0, i = Math.floor(n), f = Math.round((n - i) * 100); if (f >= 100) { i += 1; f = 0; } return i + ',' + String(f).padStart(2, '0'); }
+  function ivParsePrice(str) { if (str == null) return 0; var t = String(str).replace(/[^\d.,]/g, '').replace('.', ','); if (t.indexOf(',') >= 0) { var q = t.split(','), i = (q[0].replace(/\D/g, '').slice(0, 9)) || '0', f = (q[1] || '').replace(/\D/g, '').slice(0, 2).padEnd(2, '0'); return parseFloat(i + '.' + f) || 0; } return parseFloat(t.replace(/\D/g, '').slice(0, 9)) || 0; }
+  function ivParseQty(str, u) { var n = parseFloat(String(str).replace(',', '.')); if (!isFinite(n)) return 0; return ivRq(n, u); }
+  function ivWhole(u) { return /^(шт|упак|компл|пач|рул|кор)/i.test(String(u || '').trim()); }
+  function ivPct() { return Math.max(0, Math.min(30, Math.round(Number(cur && cur.reservePct) || 0))); }
+  function ivEff(r) { if (!r.nomId || !CJ.catalogResolve) return null; try { return CJ.catalogResolve(r.nomId, ivMap); } catch (e) { return null; } }
+  function ivVat() { return (CJ.settings && CJ.settings().vatRate) || 0.2; }
+  // metaOnly: только пересчитать признаки пачки, не трогая сохранённый запас
+  function ivRecalc(r, metaOnly) {
+    var base = Number(r.qtyCalc) || 0, eff = ivEff(r), pk = !!(CJ.catalogPackRound && CJ.unitKind);
+    r._packAvail = !!(pk && eff && eff.packMultiple && eff.packQty > 0);
+    r._pack = null; r._perPack = 0; r._packUnit = (eff && eff.unit) || r.unit || '';
+    r._pcsPerUnit = (pk && eff && eff.pcsPerUnit > 1 && CJ.unitKind(r.unit) !== 'pcs' && CJ.unitKind(r.unit) !== 'm2' && CJ.unitKind(r.unit) !== 'mp') ? eff.pcsPerUnit : 0;
+    if (r._packAvail) r._perPack = CJ.catalogPackRound(eff, 1).perPack;
+    if (r.resManual) {
+      if (r._packAvail && r._perPack > 0) r._packsInfo = Math.ceil(+((base + (Number(r.qtyReserve) || 0)) / r._perPack).toFixed(6));
+      return;
+    }
+    var q = base * (1 + ivPct() / 100);
+    q = ivWhole(r.unit) ? Math.ceil(+q.toFixed(6)) : ivRq(q, r.unit);
+    if (r._packAvail && r.packOn !== false && base > 0) { var pr = CJ.catalogPackRound(eff, q); r._pack = pr; q = pr.ship; }
+    if (!metaOnly) r.qtyReserve = ivRq(Math.max(0, q - base), r.unit);
+  }
+  function ivTotalQty(r) { return (Number(r.qtyCalc) || 0) + (Number(r.qtyReserve) || 0); }
+  function ivCtl(r, i) {
+    var h = '';
+    if (r._packAvail) {
+      var on = r.packOn !== false && !r.resManual, unit = r._packUnit || r.unit || '';
+      var per = ivFmtQ(r._perPack, r.unit) + ' ' + unit + (r._pcsPerUnit ? ' (' + Math.round(r._perPack * r._pcsPerUnit) + ' шт)' : '');
+      var t = on && r._pack ? ('До целых пачек: ' + r._pack.packs + ' × ' + per + (r._pack.added > 0 ? ', округление +' + ivFmtQ(r._pack.added, r.unit) : '') + '. Нажмите, чтобы снять') : ('В пачке ' + per + '. Нажмите, чтобы округлять до целых пачек');
+      h += '<button type="button" class="res-pack' + (on ? ' on' : '') + '" data-pack="' + i + '" title="' + esc(t) + '">' + (on ? '✓ ' : '') + 'пачка</button>';
+    }
+    if (r.resManual) h += '<button type="button" class="res-auto" data-auto="' + i + '" title="Запас введён вручную. Нажмите, чтобы вернуть автоматический (ползунок и пачки)">вручную ✕</button>';
+    return '<div class="res-ctl">' + h + '</div>';
+  }
+  function ivTotCell(r) {
+    var h = ivFmtQ(ivTotalQty(r), r.unit), packs = r.resManual ? r._packsInfo : (r._pack && r._pack.packs), sub = [];
+    if (r._pcsPerUnit) sub.push('= ' + (Math.round(ivTotalQty(r) * r._pcsPerUnit * 100) / 100).toLocaleString('ru-RU') + ' шт');
+    if (r._packAvail && packs) sub.push(packs + ' пач.');
+    if (sub.length) h += '<div class="q-sub">' + sub.join(' · ') + '</div>';
+    return h;
+  }
+  function ivSums(r) { var sm = ivTotalQty(r) * (Number(r.price) || 0), v = sm * ivVat(); return { s: sm, v: v, t: sm + v }; }
   function renderRows() {
     var body = $('rowsBody');
+    try { ivMap = CJ.catalogMap ? CJ.catalogMap() : {}; } catch (e) { ivMap = {}; }
+    var pct = ivPct(); $('resSlider').value = String(pct); $('resVal').textContent = pct + ' %';
+    var vp = Math.round(ivVat() * 100);
     body.innerHTML = (cur.rows || []).map(function (r, i) {
-      var qty = CJ.rowQty(r);
-      var sum = qty * CJ.num(r.price);
-      var withVat = sum * 1.2;
+      ivRecalc(r, true);
+      var q = ivSums(r);
       return '<tr data-idx="' + i + '">' +
-        '<td><input type="text" data-f="label" list="catNames" value="' + esc(r.label) + '"></td>' +
-        '<td><input type="text" class="r" data-f="qtyCalc" value="' + String(CJ.num(r.qtyCalc)).replace('.', ',') + '"></td>' +
-        '<td><input type="text" class="r" data-f="qtyReserve" value="' + String(CJ.num(r.qtyReserve)).replace('.', ',') + '"></td>' +
-        '<td><input type="text" data-f="unit" value="' + esc(r.unit || 'шт.') + '"></td>' +
-        '<td><input type="text" class="r" data-f="price" value="' + String(CJ.num(r.price)).replace('.', ',') + '"></td>' +
-        '<td class="calc">' + money(withVat) + '</td>' +
-        '<td><button type="button" class="del" data-del="' + i + '" title="Удалить позицию">✕</button></td>' +
+        '<td class="pos">' + (i + 1) + '</td>' +
+        '<td><div class="name-cell"><input type="text" class="cell-input name" data-f="label" value="' + esc(r.label) + '"><button type="button" class="btn-picker" data-picker="' + i + '" title="Выбрать из справочника">📁</button></div></td>' +
+        '<td><input type="text" inputmode="decimal" class="cell-input qty" data-f="qtyCalc" data-dec="' + ivInpDec(r.unit) + '" value="' + ivFmtQ(r.qtyCalc, r.unit) + '"></td>' +
+        '<td class="res-cell"><input type="text" inputmode="decimal" class="cell-input qty' + (r.resManual ? ' manual' : '') + '" data-f="qtyReserve" data-dec="' + ivInpDec(r.unit) + '" value="' + ivFmtQ(r.qtyReserve, r.unit) + '" title="' + (r.resManual ? 'Запас введён вручную' : 'Запас: ' + pct + ' %' + (r._pack ? ' + до пачки' : '')) + '">' + ivCtl(r, i) + '</td>' +
+        '<td class="num" data-total="' + i + '">' + ivTotCell(r) + '</td>' +
+        '<td><input type="text" class="cell-input" style="text-align:center" data-f="unit" value="' + esc(r.unit || 'шт.') + '"></td>' +
+        '<td><input type="text" inputmode="decimal" class="cell-input price" data-f="price" value="' + ivFmtPriceIn(r.price) + '"></td>' +
+        '<td class="num" data-sum="' + i + '">' + money(q.s) + '</td>' +
+        '<td class="vat">' + vp + ' %</td>' +
+        '<td class="num" data-vat="' + i + '">' + money(q.v) + '</td>' +
+        '<td class="num sum-vat" data-svat="' + i + '">' + money(q.t) + '</td>' +
+        '<td><button type="button" class="btn-row-del" data-del="' + i + '" title="Удалить позицию">✕</button></td>' +
       '</tr>';
     }).join('');
     updateTotals();
+  }
+  function ivUpdateRow(idx) {
+    var r = cur.rows[idx], tr = $('rowsBody').querySelector('tr[data-idx="' + idx + '"]'); if (!r || !tr) return;
+    var q = ivSums(r), pct = ivPct();
+    tr.querySelector('[data-total]').innerHTML = ivTotCell(r);
+    var ri = tr.querySelector('input[data-f="qtyReserve"]');
+    if (document.activeElement !== ri) ri.value = ivFmtQ(r.qtyReserve, r.unit);
+    ri.classList.toggle('manual', !!r.resManual);
+    ri.title = r.resManual ? 'Запас введён вручную' : 'Запас: ' + pct + ' %' + (r._pack ? ' + до пачки' : '');
+    var ctl = tr.querySelector('.res-ctl'); if (ctl) ctl.outerHTML = ivCtl(r, idx);
+    tr.querySelector('[data-sum]').textContent = money(q.s);
+    tr.querySelector('[data-vat]').textContent = money(q.v);
+    tr.querySelector('[data-svat]').textContent = money(q.t);
+    updateTotals();
+  }
+  function ivCommit(inp) {
+    var tr = inp.closest('tr'), idx = parseInt(tr.getAttribute('data-idx'), 10), r = cur.rows[idx], f = inp.getAttribute('data-f');
+    if (!r) return;
+    if (f === 'price') r.price = ivParsePrice(inp.value);
+    else if (f === 'qtyCalc') { r.qtyCalc = ivParseQty(inp.value, r.unit); delete r.calcQty; ivRecalc(r); }
+    else if (f === 'qtyReserve') { r.qtyReserve = ivParseQty(inp.value, r.unit); r.resManual = true; ivRecalc(r); }
+    ivUpdateRow(idx);
+  }
+  function ivBindRows() {
+    var body = $('rowsBody');
+    body.addEventListener('focusin', function (e) { var t = e.target; if (t.matches && t.matches('input.cell-input') && t.getAttribute('data-f') !== 'label' && t.getAttribute('data-f') !== 'unit') setTimeout(function () { try { t.select(); } catch (x) {} }, 0); });
+    body.addEventListener('keydown', function (e) {
+      var inp = e.target.closest('input.cell-input'); if (!inp) return;
+      var f = inp.getAttribute('data-f');
+      if (f === 'label' && e.key === 'F2') { e.preventDefault(); ivPick(parseInt(inp.closest('tr').getAttribute('data-idx'), 10)); return; }
+      if (f === 'label' || f === 'unit') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Enter') { e.preventDefault(); inp.blur(); return; }
+      if (e.key.length !== 1) return;
+      if (/^\d$/.test(e.key)) return;
+      if (e.key === ',' || e.key === '.') {
+        e.preventDefault();
+        var v = inp.value, st = inp.selectionStart, en = inp.selectionEnd, rest = v.slice(0, st) + v.slice(en);
+        if (rest.indexOf(',') >= 0) return;
+        inp.value = (v.slice(0, st) || '0') + ',' + v.slice(en);
+        var pos = (v.slice(0, st) || '0').length + 1; inp.setSelectionRange(pos, pos);
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
+      e.preventDefault();
+    });
+    body.addEventListener('input', function (e) {
+      var inp = e.target.closest('input.cell-input'); if (!inp || !cur) return;
+      var tr = inp.closest('tr'), idx = parseInt(tr.getAttribute('data-idx'), 10), r = cur.rows[idx], f = inp.getAttribute('data-f');
+      if (!r) return;
+      if (f === 'label') { r.label = inp.value; return; }
+      if (f === 'unit') {
+        r.unit = inp.value; r.qtyCalc = ivRq(r.qtyCalc, r.unit); ivRecalc(r);
+        tr.querySelectorAll('[data-f=qtyCalc],[data-f=qtyReserve]').forEach(function (q) { q.dataset.dec = ivInpDec(r.unit); if (document.activeElement !== q) q.value = ivFmtQ(q.getAttribute('data-f') === 'qtyCalc' ? r.qtyCalc : r.qtyReserve, r.unit); });
+        ivUpdateRow(idx); return;
+      }
+      var dec = f === 'price' ? 2 : (inp.dataset.dec === undefined ? 2 : Number(inp.dataset.dec)); if (dec === 0 && f !== 'price') dec = 2;
+      var before = inp.value, pos = inp.selectionStart, vv = String(before || '').replace(/\./g, ',').replace(/[^\d,]/g, ''), c = vv.indexOf(',');
+      if (c >= 0) vv = vv.slice(0, c) + ',' + vv.slice(c + 1).replace(/,/g, '').slice(0, dec);
+      if (vv !== before) { inp.value = vv; var p = Math.max(0, Math.min(vv.length, pos - (before.length - vv.length))); try { inp.setSelectionRange(p, p); } catch (x) {} }
+      ivCommit(inp);
+    });
+    body.addEventListener('focusout', function (e) {
+      var inp = e.target.closest && e.target.closest('input.cell-input'); if (!inp || !cur) return;
+      var tr = inp.closest('tr'); if (!tr) return;
+      var idx = parseInt(tr.getAttribute('data-idx'), 10), r = cur.rows[idx], f = inp.getAttribute('data-f'); if (!r) return;
+      if (f === 'price') { r.price = ivParsePrice(inp.value); inp.value = ivFmtPriceIn(r.price); }
+      else if (f === 'qtyCalc') { r.qtyCalc = ivParseQty(inp.value, r.unit); inp.value = ivFmtQ(r.qtyCalc, r.unit); ivRecalc(r); }
+      else if (f === 'qtyReserve') { var v2 = ivParseQty(inp.value, r.unit); if (v2 !== ivRq(r.qtyReserve, r.unit)) { r.qtyReserve = v2; r.resManual = true; } inp.value = ivFmtQ(r.qtyReserve, r.unit); ivRecalc(r); }
+      else return;
+      ivUpdateRow(idx);
+    });
+    body.addEventListener('click', function (e) {
+      if (!cur) return;
+      var bp = e.target.closest('button[data-pack]'), ba = e.target.closest('button[data-auto]');
+      if (bp || ba) {
+        var idx = parseInt((bp || ba).getAttribute(bp ? 'data-pack' : 'data-auto'), 10), r = cur.rows[idx]; if (!r) return;
+        if (bp) { var on = r.packOn !== false && !r.resManual; r.packOn = on ? false : undefined; if (r.packOn === undefined) delete r.packOn; }
+        r.resManual = false; ivRecalc(r); ivUpdateRow(idx); return;
+      }
+      var pk = e.target.closest('button[data-picker]'); if (pk) { ivPick(parseInt(pk.getAttribute('data-picker'), 10)); return; }
+      var d = e.target.closest('button[data-del]');
+      if (d) {
+        var i2 = parseInt(d.getAttribute('data-del'), 10);
+        if (!confirm('Удалить позицию «' + ((cur.rows[i2] && cur.rows[i2].label) || '') + '»?')) return;
+        cur.rows.splice(i2, 1); renderRows();
+      }
+    });
+    body.addEventListener('dblclick', function (e) { var inp = e.target.closest('input.cell-input[data-f="label"]'); if (inp) ivPick(parseInt(inp.closest('tr').getAttribute('data-idx'), 10)); });
+    $('resSlider').addEventListener('input', function () {
+      if (!cur) return;
+      cur.reservePct = Math.max(0, Math.min(30, Math.round(Number(this.value) || 0)));
+      $('resVal').textContent = cur.reservePct + ' %';
+      (cur.rows || []).forEach(function (r) { ivRecalc(r); });
+      renderRows();
+    });
+  }
+  function ivPick(idx) {
+    if (!cur || !window.CubLog || !window.CubLog.pick) return;
+    window.CubLog.pick(function (n) {
+      var r = cur && cur.rows[idx]; if (!r) return;
+      var e = {}; try { e = CJ.catalogResolve(n.id) || {}; } catch (x) {}
+      r.label = n.name; r.nomId = n.id; if (n.unit) r.unit = n.unit;
+      if (e.price > 0) r.price = e.price;
+      r.qtyCalc = ivRq(r.qtyCalc, r.unit); delete r.role; ivRecalc(r); renderRows();
+    });
   }
 
   function updateTotals() {
@@ -1461,38 +1702,9 @@ var armstrongUrl = 'https://6471811-source.github.io/Cubica-armstrong/';
       else if (act === 'del') actionDelete(rec);
     });
 
-    $('rowsBody').addEventListener('input', function (e) {
-      var inp = e.target.closest('input[data-f]');
-      if (!inp || !cur) return;
-      var idx = parseInt(inp.closest('tr').getAttribute('data-idx'), 10);
-      var f = inp.getAttribute('data-f');
-      var row = cur.rows[idx];
-      if (!row) return;
-      if (f === 'label' || f === 'unit') row[f] = inp.value;
-      else row[f] = parseNum(inp.value);
-      if (f === 'label') {
-        var ci = CJ.catalogFind && CJ.catalogFind(inp.value);
-        if (ci) {
-          var trc = inp.closest('tr');
-          if (!CJ.num(row.price) && ci.price) { row.price = ci.price; trc.querySelector('input[data-f="price"]').value = String(ci.price).replace('.', ','); }
-          if (ci.unit && (!row.unit || row.unit === 'шт.' || row.unit === 'шт')) { row.unit = ci.unit; trc.querySelector('input[data-f="unit"]').value = ci.unit; }
-          trc.querySelector('.calc').textContent = money(CJ.rowQty(row) * CJ.num(row.price) * 1.2);
-        }
-      }
-      if (f !== 'label' && f !== 'unit') {
-        var tr = inp.closest('tr');
-        var qty = CJ.rowQty(row);
-        tr.querySelector('.calc').textContent = money(qty * CJ.num(row.price) * 1.2);
-      }
-      updateTotals();
-    });
-
-    $('rowsBody').addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-del]');
-      if (!b || !cur) return;
-      cur.rows.splice(parseInt(b.getAttribute('data-del'), 10), 1);
-      renderRows();
-    });
+    ivBindRows();
+    $('cToggle').addEventListener('click', function () { var h = $('cMore').hidden; $('cMore').hidden = !h; this.classList.toggle('open', h); });
+    $('histToggle').addEventListener('click', function () { var h = $('historyList').hidden; $('historyList').hidden = !h; this.classList.toggle('open', h); });
 
     $('dDelivery').addEventListener('change', toggleDelBox);
     $('dPhone').addEventListener('input', function () { this.value = fmtPhone(this.value); });
@@ -1502,19 +1714,16 @@ var armstrongUrl = 'https://6471811-source.github.io/Cubica-armstrong/';
 
     $('btnAddRow').addEventListener('click', function () {
       if (!cur) return;
+      function addRow(row) { row.resManual = false; cur.rows.push(row); ivRecalc(row); renderRows(); var inputs = $('rowsBody').querySelectorAll('tr:last-child input'); if (inputs[1]) { inputs[1].focus(); inputs[1].select(); } }
       if (window.CubLog && window.CubLog.pick) {
         window.CubLog.pick(function (n) {
           if (!cur) return;
           var e = {}; try { e = CJ.catalogResolve(n.id) || {}; } catch (x) {}
-          cur.rows.push({ label: n.name, qtyCalc: 1, qtyReserve: 0, unit: n.unit || 'шт.', price: e.price > 0 ? e.price : 0, nomId: n.id });
-          renderRows();
-          var inputs = $('rowsBody').querySelectorAll('tr:last-child input');
-          if (inputs[1]) { inputs[1].focus(); inputs[1].select(); }
+          addRow({ label: n.name, qtyCalc: 1, qtyReserve: 0, unit: n.unit || 'шт.', price: e.price > 0 ? e.price : 0, nomId: n.id });
         });
         return;
       }
-      cur.rows.push({ label: 'Новая позиция', qtyCalc: 1, qtyReserve: 0, unit: 'шт.', price: 0 });
-      renderRows();
+      addRow({ label: 'Новая позиция', qtyCalc: 1, qtyReserve: 0, unit: 'шт.', price: 0 });
     });
 
     $('newComment').addEventListener('keydown', function (e) {
@@ -2206,9 +2415,9 @@ $('mStatus').addEventListener('change', function () {
   /* ---------- данные ---------- */
   function LG(rec) {
     rec.logistics = rec.logistics || {};
-    var l = rec.logistics; l.sheets = l.sheets || []; l.sup = l.sup || []; if (l.del === undefined) l.del = null; return l;
+    var l = rec.logistics; l.sheets = l.sheets || []; l.sup = l.sup || []; l.waybills = l.waybills || []; if (l.del === undefined) l.del = null; return l;
   }
-  function recLG(rec) { return (rec && rec.logistics) || { del: null, sheets: [], sup: [] }; }
+  function recLG(rec) { return (rec && rec.logistics) || { del: null, sheets: [], sup: [], waybills: [] }; }
   function mutate(id, fn) {
     var r = CJ.get(id); if (!r) return null;
     r = JSON.parse(JSON.stringify(r));
@@ -2399,7 +2608,8 @@ $('mStatus').addEventListener('change', function () {
     var el = $('lgDocEl'); if (!el) return;
     var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
     var w = f.contentWindow; w.document.open();
-    w.document.write('<html><head><meta charset="utf-8"><title>Печать</title><style>body{font-family:Georgia,serif;margin:18mm;color:#000}table{width:100%;border-collapse:collapse}td,th{border:1px solid #666;padding:5px 7px;font-size:12.5px;vertical-align:top;text-align:left}th{background:#eee}h4{text-align:center;font-size:16px}p{margin:6px 0}</style></head><body>' + el.outerHTML + '</body></html>');
+    var isWb = lgDoc && lgDoc.wb;
+    w.document.write('<html><head><meta charset="utf-8"><title>Печать</title><style>@page{size:A4 portrait;margin:' + (isWb ? '7mm' : '10mm') + '}body{font-family:Georgia,serif;margin:' + (isWb ? '0' : '18mm') + ';color:#000}table{width:100%;border-collapse:collapse}td,th{border:1px solid #666;padding:5px 7px;font-size:12.5px;vertical-align:top;text-align:left}th{background:#eee}h4{text-align:center;font-size:16px}p{margin:6px 0}</style></head><body>' + el.outerHTML + '</body></html>');
     w.document.close();
     setTimeout(function () { try { w.focus(); w.print(); } catch (e) { toast('Печать недоступна в этом окне', true); } setTimeout(function () { f.remove(); }, 2000); }, 300);
   }
@@ -2407,7 +2617,7 @@ $('mStatus').addEventListener('change', function () {
     var el = $('lgDocEl'), cfg = lgDoc; if (!el || !cfg) return;
     function done() { if (send && cfg.send) cfg.send(); }
     if (!window.html2pdf) { toast('PDF-библиотека не загрузилась, проверьте интернет', true); done(); return; }
-    window.html2pdf().set({ margin: 10, filename: cfg.name, image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(el).save().then(done).catch(function () { toast('Не удалось собрать PDF', true); done(); });
+    window.html2pdf().set({ margin: cfg.wb ? 6 : 10, filename: cfg.name, image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(el).save().then(done).catch(function () { toast('Не удалось собрать PDF', true); done(); });
   }
   function openMsgr(title, note, text, subj, cb) {
     var enc = encodeURIComponent;
@@ -2574,6 +2784,7 @@ $('mStatus').addEventListener('change', function () {
       var d = x.d;
       return '<tr data-lg="del" data-id="' + esc(x.rec.id) + '"><td class="numb">' + esc(x.rec.number) + '</td><td>' + cl(x.rec) + '</td><td>' + esc(d.addr) + '</td><td>' + fd(d.date) + '</td><td>' + esc(d.time || '—') + '</td><td class="num">' + f1(d.kg) + '</td><td class="num">' + n0(d.len) + ' мм</td><td>' + (d.driver ? esc(d.driver) + '<div class="muted" style="font-size:11.5px">' + esc(d.cphone) + '</div>' : '—') + '</td><td>' + pill(DST[d.status], DCOL[d.status]) + '</td></tr>';
     }).join('') : '<tr><td colspan="9" class="lgempty">Заявок на перевозку пока нет. Менеджер отправляет их логисту из карточки счёта.</td></tr>';
+    renderWb();
     var sh = allSheets();
     $('lgCntSh').textContent = sh.length;
     $('lgShBody').innerHTML = sh.length ? sh.map(function (x) {
@@ -2585,6 +2796,13 @@ $('mStatus').addEventListener('change', function () {
     $('lgSupBody').innerHTML = su.length ? su.map(function (x) {
       return '<tr data-lg="sup" data-id="' + esc(x.rec.id) + '" data-i="' + x.i + '"><td class="numb">' + esc(x.s.id) + '</td><td>' + esc(x.s.sup || '—') + '</td><td>' + esc(x.rec.number) + '</td><td class="num">' + x.s.items.length + '</td><td>' + fd(x.s.date) + '</td><td>' + pill(SST[x.s.status], SCOL[x.s.status]) + '</td></tr>';
     }).join('') : '<tr><td colspan="6" class="lgempty">Заявок поставщикам пока нет. Откройте карточку счёта и нажмите «Заявка поставщику».</td></tr>';
+  }
+  function renderWb() {
+    var a = allWb(); $('lgCntWb').textContent = a.length;
+    $('lgWbBody').innerHTML = a.length ? a.map(function (x) {
+      var w = x.w, t = wbSum(w), ttn = w.kind === 'ttn';
+      return '<tr data-lg="wb" data-id="' + esc(x.rec.id) + '" data-i="' + x.i + '"><td class="numb">' + esc(w.wid) + '</td><td>' + (ttn ? 'ТТН-1' : 'ТН-2') + '</td><td>' + esc(((w.series || '') + ' ' + (w.no || '')).trim() || '—') + '</td><td>' + fd(w.date) + '</td><td>' + esc(x.rec.number) + '</td><td>' + esc(w.consName || '—') + '</td><td class="num">' + f2(t.tot) + '</td><td class="num">' + (ttn ? f1(t.mass) + ' кг' : '—') + '</td><td>' + esc(ttn ? [w.driver, w.car].filter(Boolean).join(', ') || '—' : '—') + '</td></tr>';
+    }).join('') : '<tr><td colspan="9" class="lgempty">Накладных пока нет. Откройте карточку счёта и нажмите «Выписать ТН/ТТН».</td></tr>';
   }
   function cell(r) {
     var l = recLG(r), d = l.del;
@@ -2600,6 +2818,190 @@ $('mStatus').addEventListener('change', function () {
     return w ? pill('ждём поставку: ' + w, '#b26a00') : pill('всё получено', '#2e7d32');
   }
 
+  /* ---------- ТН-2 / ТТН-1 (формы Минфина РБ № 58 от 30.06.2016, вертикальные, выписка на ПЭВМ) ---------- */
+  var SHIP_DEF = { name: 'ООО «ВК ТЕРМ»', unp: '191202287', addr: '223051, Минская обл., Минский р-н, аг. Колодищи, ул. Минская, д. 5, пом. 107-4' };
+  var wbD = null, WB_KEY = 'cubica.wb.defaults';
+  function wbDef() { try { return JSON.parse(localStorage.getItem(WB_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function wbRq(v, u) { var n = Number(v) || 0, t = String(u || '').trim(); if (/^шт/i.test(t)) return Math.ceil(+n.toFixed(6)); var k = /^тыс/i.test(t) ? 1000 : 100; return Math.round(n * k) / k; }
+  function wbNum(s) { var n = parseFloat(String(s == null ? '' : s).replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; }
+  function r2(x) { return Math.round((Number(x) || 0) * 100 + 1e-9) / 100; }
+  var W_ONES = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'], W_ONESF = ['', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+  var W_TEEN = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
+  var W_TENS = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
+  var W_HUND = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'];
+  function plr(n, a, b, c) { n = Math.abs(n) % 100; var d = n % 10; if (n > 10 && n < 20) return c; if (d > 1 && d < 5) return b; if (d === 1) return a; return c; }
+  function tri(n, fem) { var o = [], h = Math.floor(n / 100), t = Math.floor(n / 10) % 10, u = n % 10; if (h) o.push(W_HUND[h]); if (t === 1) o.push(W_TEEN[u]); else { if (t) o.push(W_TENS[t]); if (u) o.push((fem ? W_ONESF : W_ONES)[u]); } return o.join(' '); }
+  function wordsInt(n, fem) {
+    n = Math.floor(Math.abs(n)); if (!n) return 'ноль';
+    var o = [], m = Math.floor(n / 1e6), th = Math.floor(n / 1e3) % 1000, r = n % 1000;
+    if (m) o.push(tri(m, false) + ' ' + plr(m, 'миллион', 'миллиона', 'миллионов'));
+    if (th) o.push(tri(th, true) + ' ' + plr(th, 'тысяча', 'тысячи', 'тысяч'));
+    if (r) o.push(tri(r, !!fem));
+    return o.join(' ');
+  }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function rubWords(x) {
+    var v = r2(x), rub = Math.floor(v + 1e-9), kop = Math.round((v - rub) * 100); if (kop >= 100) { rub++; kop = 0; }
+    return cap(wordsInt(rub, false)) + ' ' + plr(rub, 'рубль', 'рубля', 'рублей') + ' ' + String(kop).padStart(2, '0') + ' ' + plr(kop, 'копейка', 'копейки', 'копеек');
+  }
+  function kgWords(x) { var g = Math.round((Number(x) || 0) * 1000), kg = Math.floor(g / 1000), gr = g % 1000; return cap(wordsInt(kg, false)) + ' ' + plr(kg, 'килограмм', 'килограмма', 'килограммов') + (gr ? ' ' + gr + ' г' : ''); }
+  var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  function dLong(iso) { if (!iso) return '«___» ______________ 20__ г.'; var p = String(iso).split('-'); return '«' + p[2] + '» ' + MONTHS[+p[1] - 1] + ' ' + p[0] + ' г.'; }
+
+  function wbItemCalc(it) {
+    var q = Number(it.qty) || 0, pr = Number(it.price) || 0, vr = it.vat === '' || it.vat == null ? 20 : Number(it.vat) || 0;
+    var sum = r2(q * pr), vat = r2(sum * vr / 100); return { sum: sum, vat: vat, tot: r2(sum + vat), vr: vr };
+  }
+  function wbTotals(w) {
+    var t = { sum: 0, vat: 0, tot: 0, places: 0, mass: 0, n: 0 };
+    w.items.forEach(function (it) { if (!it.on) return; var c = wbItemCalc(it); t.sum += c.sum; t.vat += c.vat; t.tot += c.tot; t.places += Math.round(Number(it.places) || 0); t.mass += Number(it.mass) || 0; t.n++; });
+    t.sum = r2(t.sum); t.vat = r2(t.vat); t.tot = r2(t.tot); t.mass = Math.round(t.mass * 1000) / 1000; return t;
+  }
+  function wbItemsFromRec(rec) {
+    return (rec.rows || []).filter(function (r) { return CJ.rowQty(r) > 0; }).map(function (r) {
+      var qty = wbRq(CJ.rowQty(r), r.unit), it = { name: r.label || '', unit: r.unit || 'шт.', qty: qty, price: Number(r.price) || 0, vat: 20, nomId: r.nomId || '', on: true, note: '' };
+      var e = getEff(it.nomId), s = split({ nomId: it.nomId, unit: it.unit, qty: qty });
+      it.places = s.packs ? s.packs + (s.hasLoose ? 1 : 0) : (s.hasLoose ? 1 : 0);
+      it.mass = e.weightKg > 0 ? Math.round(e.weightKg * qty * 10) / 10 : 0;
+      return it;
+    });
+  }
+  function wbNew(rec, kind) {
+    var d = dd(rec), c = rec.contractor || {}, l = recLG(rec), del = l.del, def = wbDef();
+    var created = String(rec.createdAt || '').slice(0, 10);
+    var addr = (del && del.addr) || d.address || '';
+    return {
+      id: rec.id, idx: null, wid: '', kind: kind || ((rec.deal && rec.deal.delivery === 'delivery') ? 'ttn' : 'tn'),
+      series: '', no: '', date: todayISO(),
+      car: (del && del.car) || '', trailer: '', wayList: '', driver: (del && del.driver) || '',
+      payer: 'Грузоотправитель',
+      shipName: def.shipName || SHIP_DEF.name, shipUnp: def.shipUnp || SHIP_DEF.unp, shipAddr: def.shipAddr || SHIP_DEF.addr,
+      consName: c.full || c.name || '', consUnp: c.unp || '', consAddr: c.addr || '',
+      basis: 'Счёт-договор № ' + (rec.number || '') + (created ? ' от ' + fd(created) : ''),
+      loadPoint: (del && del.loadAddr) || LOAD_ADDR, unloadPoint: addr || (rec.deal && rec.deal.delivery === 'pickup' ? 'Самовывоз' : ''),
+      readdr: '', items: wbItemsFromRec(rec),
+      allowed: def.allowed || '', handed: def.handed || '', seal1: '', accepted: '', proxyNo: '', proxyBy: '', received: '', seal2: '', docs: '',
+      services: '', acts: '', back: false
+    };
+  }
+  function wbSel(rec, idx) { var w = JSON.parse(JSON.stringify(recLG(rec).waybills[idx])); w.id = rec.id; w.idx = idx; return w; }
+  function drawWb() {
+    var rec = CJ.get(wbD.id), w = wbD, ttn = w.kind === 'ttn', t = wbTotals(w);
+    function f(label, key, o, full) { return fld(label, inp('wf', key, w[key], o || {}), full); }
+    var rows = w.items.map(function (it, k) {
+      var c = wbItemCalc(it);
+      function cin(key, val, cls) { return '<input class="lgq" style="' + (cls || '') + '" type="text" inputmode="decimal" data-wi="' + k + '" data-wk="' + key + '" value="' + esc(val) + '">'; }
+      return '<tr data-wr="' + k + '"><td><input type="checkbox" data-wi="' + k + '" data-wk="on"' + (it.on ? ' checked' : '') + '></td><td>' + esc(it.name) + '</td><td>' + esc(it.unit) + '</td>' +
+        '<td class="r">' + cin('qty', fmtQty(it.qty, it.unit)) + '</td><td class="r">' + cin('price', f2(it.price).replace(/\s/g, '')) + '</td><td class="r">' + cin('vat', it.vat, 'width:52px') + '</td>' +
+        '<td class="r" data-c="sum">' + f2(c.sum) + '</td><td class="r" data-c="vat">' + f2(c.vat) + '</td><td class="r" data-c="tot"><b>' + f2(c.tot) + '</b></td>' +
+        (ttn ? '<td class="r">' + cin('places', it.places || 0, 'width:56px') + '</td><td class="r">' + cin('mass', it.mass || 0, 'width:68px') + '</td>' : '') +
+        '<td>' + inp('wi', '', it.note || '').replace('data-wi=""', 'data-wi="' + k + '" data-wk="note"') + '</td></tr>';
+    }).join('') || '<tr><td colspan="12" class="lgnote">В счёте нет позиций с количеством</td></tr>';
+    setM('<h3>' + (w.idx == null ? 'Выписка ' : '') + (ttn ? 'ТТН-1' : 'ТН-2') + ' · счёт ' + esc(rec.number) + (w.idx != null ? ' · ' + esc(w.wid) : '') + '</h3>' +
+      '<div class="sub">Формы Республики Беларусь (постановление Минфина № 58 от 30.06.2016), вертикальные, для выписки на ПЭВМ. Остатки склада не списываются.</div>' +
+      '<div class="sect" style="--c:#6a1b9a">Документ</div><div class="mrow">' +
+      fld('Тип накладной', '<select data-wf="kind" data-re="1"><option value="ttn"' + (ttn ? ' selected' : '') + '>ТТН-1 товарно-транспортная</option><option value="tn"' + (ttn ? '' : ' selected') + '>ТН-2 товарная</option></select>') +
+      f('Серия бланка', 'series') + f('Номер бланка', 'no') + f('Дата', 'date', { type: 'date' }) + '</div>' +
+      '<div class="sect" style="--c:#1565c0">Участники</div><div class="mrow">' +
+      f('Грузоотправитель (наименование)', 'shipName') + f('УНП грузоотправителя', 'shipUnp') + f('Адрес грузоотправителя', 'shipAddr', {}, true) +
+      f('Грузополучатель (наименование)', 'consName') + f('УНП грузополучателя', 'consUnp') + f('Адрес грузополучателя', 'consAddr', {}, true) +
+      (ttn ? f('Заказчик автомобильной перевозки (плательщик)', 'payer', { ph: 'Грузоотправитель / Грузополучатель / наименование, адрес' }, true) : '') +
+      f('Основание отпуска (наименование, дата и номер документа)', 'basis', {}, true) +
+      (ttn ? f('Пункт погрузки (адрес)', 'loadPoint', {}, true) + f('Пункт разгрузки (адрес)', 'unloadPoint', {}, true) + f('Переадресовка', 'readdr', {}, true) : '') + '</div>' +
+      (ttn ? '<div class="sect" style="--c:#00838f">Автомобиль и водитель</div><div class="mrow">' + f('Автомобиль (марка, рег. знак)', 'car') + f('Прицеп (марка, рег. знак)', 'trailer') + f('К путевому листу №', 'wayList') + f('Водитель (фамилия и инициалы)', 'driver') + '</div>' : '') +
+      '<div class="sect" style="--c:#c00000">I. Товарный раздел</div>' +
+      '<div class="lgnote">Позиции и количество взяты из счёта. Галочкой отмечаются строки, которые уходят в накладную; количество можно уменьшить при частичной отгрузке. Правила ввода и округления те же, что в счёте.</div>' +
+      '<div style="overflow-x:auto"><table class="lgtbl"><thead><tr><th></th><th>Наименование товара</th><th>Ед.</th><th class="r">Количество</th><th class="r">Цена, руб. коп.</th><th class="r">НДС, %</th><th class="r">Стоимость</th><th class="r">Сумма НДС</th><th class="r">С НДС</th>' + (ttn ? '<th class="r">Мест</th><th class="r">Масса, кг</th>' : '') + '<th>Примечание</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="mrow" style="margin-top:12px" id="wbTot">' + wbTotHtml(w, t) + '</div>' +
+      '<div class="sect" style="--c:#e65100">Подписи и документы</div><div class="mrow">' +
+      f('Отпуск разрешил (должность, ФИО)', 'allowed') + f('Сдал грузоотправитель (должность, ФИО)', 'handed') + (ttn ? f('№ пломбы (сдал)', 'seal1') : '') +
+      f(ttn ? 'Товар к перевозке принял (должность, ФИО)' : 'Товар к доставке принял (должность, ФИО)', 'accepted') + f('По доверенности (номер, дата)', 'proxyNo') + f('Выдана (наименование организации)', 'proxyBy') +
+      f('Принял грузополучатель (должность, ФИО)', 'received') + (ttn ? f('№ пломбы (принял)', 'seal2') : '') + f('С товаром переданы документы', 'docs', {}, true) +
+      (ttn ? f('Транспортные услуги', 'services', {}, true) + f('Составленные акты (дата, номер)', 'acts', {}, true) + '<label class="lgchk full" style="grid-column:1/-1"><input type="checkbox" data-wf="back"' + (w.back ? ' checked' : '') + '> Печатать оборот: разделы II–IV (погрузочно-разгрузочные операции, прочие сведения и расчёт стоимости заполняет перевозчик)</label>' : '') + '</div>' +
+      '<div class="lgrow" style="margin-top:14px"><button type="button" class="btn primary" data-act="wbSave">Сохранить</button><button type="button" class="btn" data-act="wbDoc">Печатная форма</button><button type="button" class="btn" data-act="wbRefill">Взять позиции из счёта заново</button>' + (w.idx != null ? '<button type="button" class="btn lgdanger" data-act="wbDel">Удалить накладную</button>' : '') + '</div>');
+  }
+  function wbTotHtml(w, t) {
+    return kpi('Стоимость без НДС', f2(t.sum) + ' BYN') + kpi('Сумма НДС', f2(t.vat) + ' BYN') + kpi('Стоимость с НДС', f2(t.tot) + ' BYN') + (w.kind === 'ttn' ? kpi('Грузовых мест', String(t.places)) + kpi('Масса груза', f1(t.mass) + ' кг') : '');
+  }
+  function wbRefreshRow(k) {
+    var it = wbD.items[k], c = wbItemCalc(it), tr = document.querySelector('#lgMb tr[data-wr="' + k + '"]'); if (!tr) return;
+    tr.querySelector('[data-c=sum]').textContent = f2(c.sum); tr.querySelector('[data-c=vat]').textContent = f2(c.vat); tr.querySelector('[data-c=tot]').innerHTML = '<b>' + f2(c.tot) + '</b>';
+    var b = $('wbTot'); if (b) b.innerHTML = wbTotHtml(wbD, wbTotals(wbD));
+  }
+  function wbOnItem(t) {
+    var k = +t.dataset.wi, key = t.dataset.wk, it = wbD.items[k]; if (!it) return;
+    if (key === 'on') it.on = t.checked;
+    else if (key === 'note') it.note = t.value;
+    else if (key === 'qty') { it.qty = wbRq(wbNum(t.value), it.unit); t.value = fmtQty(it.qty, it.unit); }
+    else if (key === 'price') { it.price = r2(wbNum(t.value)); t.value = f2(it.price).replace(/\s/g, ''); }
+    else if (key === 'vat') { it.vat = t.value === '' ? 0 : wbNum(t.value); }
+    else if (key === 'places') { it.places = Math.max(0, Math.round(wbNum(t.value))); t.value = it.places; }
+    else if (key === 'mass') { it.mass = Math.max(0, Math.round(wbNum(t.value) * 1000) / 1000); t.value = it.mass; }
+    if (key === 'qty') { var e = getEff(it.nomId), s = split({ nomId: it.nomId, unit: it.unit, qty: it.qty }); it.places = s.packs ? s.packs + (s.hasLoose ? 1 : 0) : (s.hasLoose ? 1 : 0); if (e.weightKg > 0) it.mass = Math.round(e.weightKg * it.qty * 10) / 10; var tr = t.closest('tr'), pl = tr.querySelector('[data-wk=places]'), ms = tr.querySelector('[data-wk=mass]'); if (pl) pl.value = it.places; if (ms) ms.value = it.mass; }
+    wbRefreshRow(k);
+  }
+  function wbDocHtml(rec, w) {
+    var ttn = w.kind === 'ttn', t = wbTotals(w), items = w.items.filter(function (i) { return i.on; });
+    function ln(label, val, cp) { return '<div class="ln"><span class="lb">' + label + '</span><span class="v">' + (esc(val) || '&nbsp;') + '</span></div><div class="cp">' + cp + '</div>'; }
+    function sg(label, val, extra) { return '<div class="sg"><span class="lb">' + label + '</span><span class="v">' + (esc(val) || '&nbsp;') + '</span>' + (extra || '') + '</div><div class="cp">(должность служащего (профессия рабочего), фамилия, инициалы, подпись)</div>'; }
+    var css = '<style>.wb{font-family:Arial,Helvetica,sans-serif;color:#000;font-size:10px;line-height:1.25}.wb table{width:100%;border-collapse:collapse}.wb td,.wb th{border:1px solid #000;padding:2px 3px;font-size:9px;vertical-align:top;text-align:left;font-weight:400;background:#fff}.wb th{text-align:center;font-weight:400}' +
+      '.wb h4{text-align:center;font-size:14px;margin:6px 0 2px;letter-spacing:.5px}.wb .dt{text-align:center;margin-bottom:6px;font-size:11px}.wb .ln,.wb .sg{display:flex;gap:5px;align-items:flex-end;margin-top:5px}.wb .lb{white-space:nowrap}.wb .v{flex:1;border-bottom:1px solid #000;min-height:13px;padding:0 3px;font-weight:700}.wb .cp{text-align:center;font-size:7.5px;color:#222}' +
+      '.wb .r{text-align:right}.wb .c{text-align:center}.wb .nb td,.wb .nb th{border:none;padding:0 4px}.wb .hd td,.wb .hd th{border:1px solid #000}.wb .sm td,.wb .sm th{font-size:8px}.wb .pb{page-break-before:always;margin-top:14px}.wb .two{display:flex;gap:14px}.wb .two>div{flex:1}.wb .cpy{font-size:8px}</style>';
+    var c3 = function (a, b, c) { return '<table class="nb"><tr><td style="width:36%;vertical-align:bottom">' + a + '</td><td style="width:36%;vertical-align:bottom">' + b + '</td><td style="vertical-align:bottom">' + c + '</td></tr></table>'; };
+    function cell3(label, val, cp) { return '<div class="ln"><span class="lb">' + label + '</span><span class="v">' + (esc(val) || '&nbsp;') + '</span></div><div class="cp">' + cp + '</div>'; }
+    var head = '<table class="hd"><tr><td rowspan="2" class="cpy" style="width:24%">' + (ttn ? '1-й экз. – грузополучателю<br>2-й экз. – грузоотправителю<br>3-й и 4-й экз. – перевозчику' : '1-й экз. – грузополучателю<br>2-й экз. – грузоотправителю') + '<br><br>Серия <b>' + esc(w.series) + '</b> № <b>' + esc(w.no) + '</b></td>' +
+      '<th>Грузоотправитель</th><th>Грузополучатель</th>' + (ttn ? '<th>Заказчик автомобильной перевозки (плательщик)</th>' : '') + '</tr><tr>' +
+      '<td>УНП <b>' + esc(w.shipUnp) + '</b></td><td>УНП <b>' + esc(w.consUnp) + '</b></td>' + (ttn ? '<td>УНП ' + (/^грузоотправитель$/i.test(w.payer.trim()) ? '<b>' + esc(w.shipUnp) + '</b>' : /^грузополучатель$/i.test(w.payer.trim()) ? '<b>' + esc(w.consUnp) + '</b>' : '') + '</td>' : '') + '</tr></table>';
+    var top = head + '<h4>' + (ttn ? 'ТОВАРНО-ТРАНСПОРТНАЯ НАКЛАДНАЯ' : 'ТОВАРНАЯ НАКЛАДНАЯ') + '</h4><div class="dt">' + dLong(w.date) + '</div>';
+    if (ttn) top += '<table class="nb"><tr><td style="width:42%">' + cell3('Автомобиль', w.car, '(марка, регистрационный знак)') + '</td><td style="width:34%">' + cell3('Прицеп', w.trailer, '(марка, регистрационный знак)') + '</td><td>' + cell3('К путевому листу №', w.wayList, '') + '</td></tr></table>' +
+      ln('Водитель', w.driver, '(фамилия и инициалы)') + ln('Заказчик автомобильной перевозки (плательщик)', w.payer, '(наименование, адрес)');
+    top += ln('Грузоотправитель', w.shipName + (w.shipAddr ? ', ' + w.shipAddr : ''), '(наименование, адрес)') + ln('Грузополучатель', w.consName + (w.consAddr ? ', ' + w.consAddr : ''), '(наименование, адрес)');
+    if (ttn) top += '<table class="nb"><tr><td style="width:34%">' + cell3('Основание отпуска', w.basis, '(наименование, дата и номер документа)') + '</td><td style="width:33%">' + cell3('Пункт погрузки', w.loadPoint, '(адрес)') + '</td><td>' + cell3('Пункт разгрузки', w.unloadPoint, '(адрес)') + '</td></tr></table>' + ln('Переадресовка', w.readdr, '(наименование, адрес нового грузополучателя, новый пункт разгрузки, фамилия, инициалы, подпись лица, принявшего решение о переадресовке)');
+    else top += ln('Основание отпуска', w.basis, '(наименование, дата и номер документа)');
+    var cols = ttn ? 11 : 9;
+    var tb = '<div style="margin-top:8px;font-weight:700;font-size:10px">I. ТОВАРНЫЙ РАЗДЕЛ</div><table class="sm"><thead><tr><th>Наименование товара</th><th>Единица измерения</th><th>Количество</th><th>Цена, руб. коп.</th><th>Стоимость, руб. коп.</th><th>Ставка НДС, %</th><th>Сумма НДС, руб. коп.</th><th>Стоимость с НДС, руб. коп.</th>' + (ttn ? '<th>Количество грузовых мест</th><th>Масса груза</th>' : '') + '<th>Примечание</th></tr><tr>' +
+      Array.apply(null, Array(cols)).map(function (x, i) { return '<th>' + (i + 1) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      items.map(function (it) { var c = wbItemCalc(it); return '<tr><td>' + esc(it.name) + '</td><td class="c">' + esc(it.unit) + '</td><td class="r">' + fmtQty(it.qty, it.unit) + '</td><td class="r">' + f2(it.price) + '</td><td class="r">' + f2(c.sum) + '</td><td class="c">' + (c.vr ? c.vr + ' %' : 'без НДС') + '</td><td class="r">' + f2(c.vat) + '</td><td class="r">' + f2(c.tot) + '</td>' + (ttn ? '<td class="r">' + (it.places || '') + '</td><td class="r">' + (it.mass ? f1(it.mass) : '') + '</td>' : '') + '<td>' + esc(it.note) + '</td></tr>'; }).join('') +
+      '<tr><td><b>Итого</b></td><td class="c">Х</td><td></td><td class="c">Х</td><td class="r"><b>' + f2(t.sum) + '</b></td><td class="c">Х</td><td class="r"><b>' + f2(t.vat) + '</b></td><td class="r"><b>' + f2(t.tot) + '</b></td>' + (ttn ? '<td class="r"><b>' + t.places + '</b></td><td class="r"><b>' + (t.mass ? f1(t.mass) : '') + '</b></td>' : '') + '<td class="c">Х</td></tr></tbody></table>';
+    function money2(label, amount) { var v = r2(amount), rub = Math.floor(v + 1e-9), kop = Math.round((v - rub) * 100); return '<div class="ln"><span class="lb">' + label + '</span><span class="v">' + rubWords(amount) + '</span><span class="lb">руб. <b>' + rub + '</b> коп. <b>' + String(kop).padStart(2, '0') + '</b></span></div><div class="cp">(прописью)</div>'; }
+    var tail = money2('Всего сумма НДС', t.vat) + money2('Всего стоимость с НДС', t.tot);
+    if (ttn) tail += '<div class="two"><div><div class="ln"><span class="lb">Всего масса груза</span><span class="v">' + (t.mass ? kgWords(t.mass) : '') + '</span></div><div class="cp">(прописью)</div></div><div><div class="ln"><span class="lb">Всего количество грузовых мест</span><span class="v">' + (t.places ? cap(wordsInt(t.places, false)) : '') + '</span></div><div class="cp">(прописью)</div></div></div>';
+    var sig;
+    if (ttn) sig = '<div class="two" style="margin-top:4px"><div>' + sg('Отпуск разрешил', w.allowed) + sg('Сдал грузоотправитель', w.handed, '<span class="lb">№ пломбы</span><span class="v" style="flex:0 0 60px">' + esc(w.seal1) + '</span>') + '</div><div>' + sg('Товар к перевозке принял', w.accepted) +
+      '<div class="ln"><span class="lb">по доверенности</span><span class="v">' + esc(w.proxyNo) + '</span><span class="lb">выданной</span><span class="v">' + esc(w.proxyBy) + '</span></div><div class="cp">(номер, дата) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (наименование организации)</div>' + sg('Принял грузополучатель', w.received, '<span class="lb">№ пломбы</span><span class="v" style="flex:0 0 60px">' + esc(w.seal2) + '</span>') + '</div></div>';
+    else sig = sg('Отпуск разрешил', w.allowed) + sg('Сдал грузоотправитель', w.handed) + '<div class="ln"><span class="lb">Товар к доставке принял</span><span class="v">' + esc(w.accepted) + '</span><span class="lb">по доверенности</span><span class="v">' + esc(w.proxyNo) + '</span><span class="lb">выданной</span><span class="v">' + esc(w.proxyBy) + '</span></div><div class="cp">(должность служащего (профессия рабочего), фамилия, инициалы, подпись) &nbsp;&nbsp;&nbsp;&nbsp; (номер, дата) &nbsp;&nbsp;&nbsp;&nbsp; (наименование организации)</div>' + sg('Принял грузополучатель', w.received);
+    var docs = '<div class="ln"><span class="lb">С товаром переданы документы:</span><span class="v">' + esc(w.docs) + '</span></div>';
+    var back = '';
+    if (ttn && w.back) {
+      var blank = function (n) { var o = ''; for (var i = 0; i < n; i++) o += '<td>&nbsp;</td>'; return o; };
+      back = '<div class="pb"><div style="font-weight:700">II. ПОГРУЗОЧНО-РАЗГРУЗОЧНЫЕ ОПЕРАЦИИ</div><table class="sm"><thead><tr><th rowspan="2">Операция</th><th rowspan="2">Исполнитель</th><th rowspan="2">Способ (ручной, механизированный)</th><th rowspan="2">Код</th><th colspan="2">Дата, время (ч, мин)</th><th colspan="3">Дополнительные операции</th><th rowspan="2">Подпись</th></tr><tr><th>прибытия</th><th>убытия</th><th>простоя</th><th>время</th><th>наименование</th></tr><tr><th></th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th></tr></thead><tbody><tr><td>Погрузка</td>' + blank(9) + '</tr><tr><td>Разгрузка</td>' + blank(9) + '</tr></tbody></table>' +
+        ln('Транспортные услуги', w.services, '') + ln('Составленные акты (дата, номер)', w.acts, '') + ln('Таксировка', '', '') +
+        '<div style="margin-top:8px;font-weight:700">III. ПРОЧИЕ СВЕДЕНИЯ (заполняются перевозчиком)</div><table class="sm"><thead><tr><th colspan="5">Расстояние перевозки по группам дорог, км</th><th rowspan="2">Код экспедирования</th><th colspan="3">За транспортные услуги</th><th colspan="2">Штраф</th></tr><tr><th>всего</th><th>в городе</th><th>I</th><th>II</th><th>III</th><th>расценки водителю</th><th>основной тариф</th><th>поправочный коэффициент</th><th></th><th></th></tr><tr><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th><th>31</th></tr></thead><tbody><tr>' + blank(11) + '</tr></tbody></table>' +
+        '<div style="margin-top:8px;font-weight:700">IV. РАСЧЁТ СТОИМОСТИ</div><table class="sm"><thead><tr><th>Расчёт стоимости</th><th>За тонны</th><th>За расстояние перевозки</th><th>За специальный транспорт</th><th>За транспортные услуги</th><th>Погрузочно-разгрузочные работы, т</th><th colspan="2">Сверхнормативный простой</th><th>Прочие доплаты</th><th>Дополнительные услуги (экспедирование)</th><th colspan="2">К оплате</th></tr><tr><th></th><th></th><th></th><th></th><th></th><th></th><th>погрузка</th><th>разгрузка</th><th></th><th></th><th>итого</th><th>в т. ч. транспортно-экспедиционному предприятию</th></tr><tr><th>32</th><th>33</th><th>34</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th><th>40</th><th>41</th><th>42</th><th></th></tr></thead><tbody><tr><td>По заказу</td>' + blank(11) + '</tr><tr><td>Выполнено</td>' + blank(11) + '</tr><tr><td>Расценка</td>' + blank(11) + '</tr><tr><td>К оплате</td>' + blank(11) + '</tr></tbody></table></div>';
+    }
+    return '<div class="lgdoc wb" id="lgDocEl" style="padding:0">' + css + top + tb + tail + sig + docs + back + '</div>';
+  }
+  function wbShowDoc(w) {
+    var rec = CJ.get(w.id);
+    $('lgDb').innerHTML = '<h3>' + (w.kind === 'ttn' ? 'ТТН-1' : 'ТН-2') + ' · печатная форма</h3>' + wbDocHtml(rec, w) + '<div class="lgrow" style="margin-top:14px"><button type="button" class="btn primary" data-act="print">Печать</button><button type="button" class="btn" data-act="pdf">Скачать PDF</button></div>';
+    lgDoc = { name: (w.kind === 'ttn' ? 'ТТН-1' : 'ТН-2') + '-' + (w.wid || rec.number) + '.pdf', send: null, wb: true };
+    openM('lgD');
+  }
+  function wbClean(w) { var c = JSON.parse(JSON.stringify(w)); delete c.id; delete c.idx; return c; }
+  function wbStore(w) {
+    var def = { shipName: w.shipName, shipUnp: w.shipUnp, shipAddr: w.shipAddr, allowed: w.allowed, handed: w.handed };
+    try { localStorage.setItem(WB_KEY, JSON.stringify(def)); } catch (e) {}
+    var newIdx = w.idx, wid = w.wid;
+    mutate(w.id, function (lg, r) {
+      if (w.idx == null) { wid = 'Н-' + baseNum(r) + '/' + (lg.waybills.length + 1); var c = wbClean(w); c.wid = wid; c.created = nowTxt(); lg.waybills.push(c); newIdx = lg.waybills.length - 1; }
+      else { var o = lg.waybills[w.idx] || {}, c2 = wbClean(w); c2.wid = o.wid || w.wid; c2.created = o.created; lg.waybills[w.idx] = c2; }
+    });
+    w.idx = newIdx; w.wid = wid; return w;
+  }
+  function allWb() { var out = []; CJ.all().forEach(function (r) { (recLG(r).waybills || []).forEach(function (w, i) { out.push({ rec: r, w: w, i: i }); }); }); out.sort(function (a, b) { return String(b.w.date || '').localeCompare(String(a.w.date || '')) || String(b.w.wid).localeCompare(String(a.w.wid)); }); return out; }
+  function wbSum(w) { return wbTotals({ items: w.items || [], kind: w.kind }); }
+
+
   /* ---------- блок в карточке счёта ---------- */
   var cardId = null;
   function saveCard() { if (window.__lgSaveCurrent) window.__lgSaveCurrent(); }
@@ -2610,13 +3012,16 @@ $('mStatus').addEventListener('change', function () {
     var l = recLG(rec), d = l.del, h = '';
     var sheets = l.sheets.length ? l.sheets.map(function (x, i) { return '<div><a href="#" data-card="sheet" data-i="' + i + '">' + esc(x.id) + '</a> ' + pill(SHST[x.status], x.status ? '#2e7d32' : '#b26a00') + '</div>'; }).join('') : '<span class="lgnote">Листов нет</span>';
     var sups = l.sup.length ? l.sup.map(function (x, i) { return '<div><a href="#" data-card="sup" data-i="' + i + '">' + esc(x.id) + '</a> ' + pill(SST[x.status], SCOL[x.status]) + '</div>'; }).join('') : '<span class="lgnote">Заявок нет</span>';
+    var wbl = (l.waybills || []).length ? l.waybills.map(function (x, i) { return '<div><a href="#" data-card="wb" data-i="' + i + '">' + (x.kind === 'ttn' ? 'ТТН' : 'ТН') + ' ' + esc(((x.series || '') + ' ' + (x.no || '')).trim() || x.wid) + '</a> <span class="lgnote">' + fd(x.date) + '</span></div>'; }).join('') : '<span class="lgnote">Накладных нет</span>';
     h += '<div class="lgpanels">' +
       '<div class="lgp" style="--c:#1565c0;--bg:#f2f7fd"><h5>🚚 Доставка</h5><div class="lgst">' + (d ? pill(DST[d.status], DCOL[d.status]) : '<span class="lgnote">Не оформлена</span>') + '</div>' +
       '<button type="button" class="lgbtn" data-card="' + (d ? 'del' : 'newdel') + '">' + (d ? 'Открыть доставку' : 'Нужна доставка') + '</button></div>' +
       '<div class="lgp" style="--c:#2e7d32;--bg:#f2faf3"><h5>📦 Склад</h5><div class="lgst">' + sheets + '</div>' +
       '<button type="button" class="lgbtn" data-card="newsheet">Отгрузочный лист</button></div>' +
       '<div class="lgp" style="--c:#e65100;--bg:#fff7f0"><h5>📥 Снабжение</h5><div class="lgst">' + sups + '</div>' +
-      '<button type="button" class="lgbtn" data-card="newsup">Заявка поставщику</button></div></div>';
+      '<button type="button" class="lgbtn" data-card="newsup">Заявка поставщику</button></div>' +
+      '<div class="lgp" style="--c:#6a1b9a;--bg:#f7f2fb"><h5>🧾 ТН/ТТН</h5><div class="lgst">' + wbl + '</div>' +
+      '<button type="button" class="lgbtn" data-card="newwb">Выписать ТН/ТТН</button></div></div>';
     if (d && flagUpd(rec)) h += '<div class="lghint" style="margin-top:10px">Логист обновил заявку: ' + esc(d.upd) + '</div>';
     box.innerHTML = h;
   }
@@ -2630,7 +3035,7 @@ $('mStatus').addEventListener('change', function () {
     if (!ctx) return;
     if (ctx.kind === 'mgr') openMgr(ctx.id); else if (ctx.kind === 'log') openLog(ctx.id);
     else if (ctx.kind === 'sheet') openSheet(ctx.id, ctx.idx); else if (ctx.kind === 'sup') openSup(ctx.id, ctx.idx);
-    else if (ctx.kind === 'dsheet') drawDraftSheet(); else if (ctx.kind === 'dsup') drawDraftSup();
+    else if (ctx.kind === 'wb') drawWb(); else if (ctx.kind === 'dsheet') drawDraftSheet(); else if (ctx.kind === 'dsup') drawDraftSup();
   }
   function val(t) { if (t.type === 'checkbox') return t.checked; if (t.type === 'number') return Number(String(t.value).replace(',', '.')) || 0; return t.value; }
   function onChange(e) {
@@ -2653,7 +3058,9 @@ $('mStatus').addEventListener('change', function () {
       v = val(t); mutate(ctx.id, function (lg) { lg.sup[ctx.idx][ds.pf] = v; });
     } else if (ds.pi !== undefined) {
       v = val(t); mutate(ctx.id, function (lg) { lg.sup[ctx.idx].items[+ds.pi][ds.pk] = v; });
-    } else if (ds.df !== undefined) { dSheet[ds.df] = val(t); }
+    } else if (ds.wf !== undefined) { wbD[ds.wf] = val(t); if (ds.wf === 'kind') drawWb(); }
+    else if (ds.wi !== undefined) { wbOnItem(t); }
+    else if (ds.df !== undefined) { dSheet[ds.df] = val(t); }
     else if (ds.di !== undefined) { dSheet.items[+ds.di][ds.dk] = val(t); if (ds.dk === 'qty') drawDraftSheet(); }
     else if (ds.xf !== undefined) { dSup[ds.xf] = val(t); }
     else if (ds.xi !== undefined) { dSup.items[+ds.xi][ds.xk] = val(t); }
@@ -2735,6 +3142,10 @@ $('mStatus').addEventListener('change', function () {
         break; }
       case 'cancelDel': if (confirm('Отменить доставку?')) { mutate(id, function (lg) { lg.del.status = 6; }); redraw(); } break;
       case 'cancelLog': if (confirm('Отменить доставку?')) { mutate(id, function (lg) { lg.del.status = 6; lg.del.upd = nowTxt(); lg.del.seen = false; }); redraw(); } break;
+      case 'wbSave': wbStore(wbD); toast('Накладная сохранена'); drawWb(); break;
+      case 'wbDoc': wbShowDoc(wbD); break;
+      case 'wbRefill': if (confirm('Заменить позиции данными из счёта?')) { wbD.items = wbItemsFromRec(CJ.get(wbD.id)); drawWb(); } break;
+      case 'wbDel': if (askPw()) { var wi = wbD.idx, wid0 = wbD.id; mutate(wid0, function (lg) { lg.waybills.splice(wi, 1); }); closeM('lgM'); toast('Накладная удалена'); } break;
       case 'delDel': if (askPw()) { mutate(id, function (lg) { lg.del = null; }); closeM('lgM'); toast('Доставка удалена'); } break;
       case 'saveLog': {
         var msg = 'Заявка сохранена';
@@ -2782,11 +3193,11 @@ $('mStatus').addEventListener('change', function () {
     });
     bindPick();
     document.querySelectorAll('[data-lgclose]').forEach(function (b) { b.addEventListener('click', function () { closeM(b.dataset.lgclose); }); });
-    ['lgDelBody', 'lgShBody', 'lgSupBody'].forEach(function (bid) {
+    ['lgDelBody', 'lgShBody', 'lgSupBody', 'lgWbBody'].forEach(function (bid) {
       $(bid).addEventListener('click', function (e) {
         var tr = e.target.closest('tr[data-lg]'); if (!tr) return;
         var k = tr.dataset.lg, id = tr.dataset.id, i = +tr.dataset.i;
-        if (k === 'del') openLog(id); else if (k === 'sheet') openSheet(id, i); else openSup(id, i);
+        if (k === 'wb') openWb(id, i); else if (k === 'del') openLog(id); else if (k === 'sheet') openSheet(id, i); else openSup(id, i);
       });
     });
     $('lgCard').addEventListener('click', function (e) {
@@ -2799,12 +3210,15 @@ $('mStatus').addEventListener('change', function () {
       else if (kind === 'sheet') openSheet(id, i);
       else if (kind === 'newsup') openDraftSup(id);
       else if (kind === 'sup') openSup(id, i);
+      else if (kind === 'newwb') openWb(id, null);
+      else if (kind === 'wb') openWb(id, i);
     });
     if (CJ.on) CJ.on('records-changed', function () { renderTabs(); if (cardId) cardRender(cardId); });
   }
 
+  function openWb(id, idx) { var rec = CJ.get(id); if (!rec) return; ctx = { kind: 'wb', id: id, idx: idx }; wbD = idx == null ? wbNew(rec) : wbSel(rec, idx); drawWb(); }
   function onTab(name) {
-    var map = { logist: 'tabLogist', sheets: 'tabSheets', suppliers: 'tabSup' };
+    var map = { logist: 'tabLogist', sheets: 'tabSheets', suppliers: 'tabSup', waybills: 'tabWb' };
     Object.keys(map).forEach(function (k) { $(map[k]).hidden = k !== name; });
     if (map[name]) renderTabs();
   }
