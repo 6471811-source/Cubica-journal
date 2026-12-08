@@ -308,25 +308,10 @@ table.inv td.res-cell{vertical-align:top}
     <button type="button" class="btn green" id="btnNewSrail">☰ Калькулятор S-дизайн</button>
     <button type="button" class="btn green" id="btnNewFacade">▥ Калькулятор фасадной рейки</button>
     <span class="spacer"></span>
-    <button type="button" class="btn" id="btnExport">⬇ Экспорт JSON</button>
-    <button type="button" class="btn" id="btnImport">⬆ Импорт JSON</button>
-    <input type="file" id="importFile" accept="application/json" hidden>
+    <button type="button" class="btn" id="btnExport" title="Скачать резервную копию журнала и настроек">⬇ Скачать копию</button>
     <button type="button" class="btn" id="btnSync" style="display:none">⟳ Синхронизировать</button>
-    <button type="button" class="btn" id="btnSelfCheck">🩺 Проверить журнал</button>
     <button type="button" class="btn" id="btnSettings">⚙ Настройки</button>
   </div>
-    <div class="warn" id="localWarn">
-    <b>Локальный режим.</b> Журнал хранится в этом браузере (localStorage домена <code>6471811-source.github.io</code>).
-    Номера выдаются этим браузером: если с журналом работают несколько менеджеров или несколько компьютеров,
-    порядковые номера могут совпасть, и каждый увидит только свои записи.
-    Для общего журнала включите серверный режим в «Настройках».
-  </div>
-
-  <div class="warn" id="backupWarn">
-    <b>Резервная копия.</b> <span id="backupText"></span>
-    <button type="button" class="btn" id="btnBackupNow" style="margin-left:10px">⬇ Скачать копию</button>
-  </div>
-
   <section class="stats" id="stats"></section>
 
   <section class="filters">
@@ -704,6 +689,20 @@ table.inv td.res-cell{vertical-align:top}
       <div class="fld full"><label for="sApiBase">Адрес сервиса (Worker)</label><input type="text" id="sApiBase"></div>
       <div class="fld full"><label for="sApiToken">Токен журнала</label><input type="text" id="sApiToken" placeholder="оставьте пустым, если токен на сервере не задан"></div>
     </div>
+
+    <div class="sect">Логистика и документы</div>
+    <div class="mrow">
+      <div class="fld full"><label for="sLoadAddr">Адрес загрузки (склад)</label><input type="text" id="sLoadAddr"></div>
+      <div class="fld"><label for="sLat">Широта склада (для QR навигатора)</label><input type="text" id="sLat"></div>
+      <div class="fld"><label for="sLon">Долгота склада</label><input type="text" id="sLon"></div>
+      <div class="fld full"><label for="sPayDef">Условия оплаты перевозчику по умолчанию</label><input type="text" id="sPayDef"></div>
+      <div class="fld"><label for="sShipName">Грузоотправитель в ТН/ТТН</label><input type="text" id="sShipName"></div>
+      <div class="fld"><label for="sShipUnp">УНП грузоотправителя</label><input type="text" id="sShipUnp"></div>
+      <div class="fld full"><label for="sShipAddr">Адрес грузоотправителя</label><input type="text" id="sShipAddr"></div>
+      <div class="fld"><label for="sWbAllowed">«Отпуск разрешил» по умолчанию</label><input type="text" id="sWbAllowed" placeholder="должность, ФИО"></div>
+      <div class="fld"><label for="sWbHanded">«Сдал грузоотправитель» по умолчанию</label><input type="text" id="sWbHanded" placeholder="должность, ФИО"></div>
+    </div>
+    <div class="hintline">Настройки хранятся в этом браузере и входят в скачиваемую копию. Список настроек будем расширять по мере работы.</div>
 
     <div class="mbar">
       <div class="grp"><button type="button" class="btn" id="btnResetSettings">↺ По умолчанию</button></div>
@@ -1447,42 +1446,27 @@ function refreshClientPayload(rec) {
 
   function exportJson() {
     var data = CJ.exportJSON();
-    if (!data.records.length) { notify('Журнал пуст', true); return; }
-    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var wb = {}; try { wb = JSON.parse(localStorage.getItem('cubica.wb.defaults') || '{}') || {}; } catch (e) {}
+    var out = {
+      app: 'cubica-journal-backup', version: 3, exported: CJ.nowISO(), by: CJ.manager(),
+      settings: data.settings,          // настройки журнала: менеджер, НДС, нумерация, адреса страниц, логистика и документы (без токена)
+      records: data.records,            // все счета и КП вместе с доставками, листами, заявками, ТН/ТТН, историей и комментариями
+      catalog: data.catalog,            // справочник: веса, объёмы, пачки, роли позиций
+      waybillDefaults: wb               // подписанты и грузоотправитель для ТН/ТТН
+    };
+    var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'cubica_journal_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.download = 'cubica_kopiya_' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    CJ.saveSettings({ lastExportAt: CJ.nowISO() });
-    updateBackupWarn();
-    notify('Экспортировано записей: ' + data.records.length);
+    notify('Копия скачана: записей ' + out.records.length + ', позиций справочника ' + (out.catalog ? out.catalog.length : 0));
   }
 
-  function updateBackupWarn() {
-    var el = $('backupWarn');
-    if (!el) return;
-    var s = CJ.settings();
-    var count = CJ.all().length;
-    if (s.mode === 'api' || !count) { el.classList.remove('show'); return; }
-
-    var last = s.lastExportAt ? new Date(s.lastExportAt) : null;
-    var days = last && !isNaN(last.getTime())
-      ? Math.floor((Date.now() - last.getTime()) / 86400000)
-      : null;
-
-    if (days !== null && days < BACKUP_REMIND_DAYS) { el.classList.remove('show'); return; }
-
-    $('backupText').textContent = last
-      ? 'Журнал хранится только в этом браузере. Последняя копия — ' + days +
-        ' ' + declOfNum(days, ['день', 'дня', 'дней']) + ' назад, записей: ' + count + '.'
-      : 'Журнал хранится только в этом браузере и нигде больше. Записей: ' + count +
-        '. Если очистить данные браузера, журнал пропадёт — скачайте копию.';
-    el.classList.add('show');
-  }
+  function updateBackupWarn() {}
 
   function importJson(file) {
     var reader = new FileReader();
@@ -1574,6 +1558,10 @@ function refreshClientPayload(rec) {
     $('sUrlKp').value = s.urls.kp || '';
     $('sApiBase').value = s.apiBase || '';
     $('sApiToken').value = s.apiToken || '';
+    var g = s.lgset || {};
+    $('sLoadAddr').value = g.loadAddr || ''; $('sLat').value = g.lat || ''; $('sLon').value = g.lon || ''; $('sPayDef').value = g.pay || '';
+    $('sShipName').value = g.shipName || ''; $('sShipUnp').value = g.shipUnp || ''; $('sShipAddr').value = g.shipAddr || '';
+    $('sWbAllowed').value = g.allowed || ''; $('sWbHanded').value = g.handed || '';
   }
 
   function saveSettingsFromForm() {
@@ -1589,7 +1577,12 @@ function refreshClientPayload(rec) {
         kp: $('sUrlKp').value.trim()
       },
       apiBase: $('sApiBase').value.trim(),
-      apiToken: $('sApiToken').value.trim()
+      apiToken: $('sApiToken').value.trim(),
+      lgset: {
+        loadAddr: $('sLoadAddr').value.trim(), lat: $('sLat').value.trim(), lon: $('sLon').value.trim(), pay: $('sPayDef').value.trim(),
+        shipName: $('sShipName').value.trim(), shipUnp: $('sShipUnp').value.trim(), shipAddr: $('sShipAddr').value.trim(),
+        allowed: $('sWbAllowed').value.trim(), handed: $('sWbHanded').value.trim()
+      }
     });
     $('mgrInput').value = CJ.manager();
     applyModeBadge();
@@ -1625,7 +1618,6 @@ function refreshClientPayload(rec) {
     var api = s.mode === 'api';
     b.classList.toggle('api', api);
     b.textContent = api ? 'Хранилище: сервер' : 'Хранилище: локально';
-    $('localWarn').classList.toggle('show', !api);
     $('btnSync').style.display = api ? 'inline-flex' : 'none';
   }
 
@@ -1659,18 +1651,11 @@ var armstrongUrl = 'https://6471811-source.github.io/Cubica-armstrong/';
       window.open(u, '_blank');
     });
     $('btnExport').addEventListener('click', exportJson);
-    $('btnImport').addEventListener('click', function () { $('importFile').click(); });
-    $('importFile').addEventListener('change', function () {
-      if (this.files && this.files[0]) importJson(this.files[0]);
-      this.value = '';
-    });
     $('btnSettings').addEventListener('click', function () {
       fillSettings();
       $('setModal').classList.add('open');
     });
     $('btnSync').addEventListener('click', function () { doSync(false); });
-    $('btnSelfCheck').addEventListener('click', runSelfCheck);
-    $('btnBackupNow').addEventListener('click', exportJson);
     $('btnSetSave').addEventListener('click', function () { saveSettingsFromForm(); $('setModal').classList.remove('open'); });
     $('btnSetClose').addEventListener('click', function () { $('setModal').classList.remove('open'); });
     $('btnResetSettings').addEventListener('click', function () {
@@ -2368,8 +2353,11 @@ $('mStatus').addEventListener('change', function () {
   var SHCOL = ['#b26a00', '#2e7d32'];
   var SST = ['Черновик', 'Отправлена', 'Подтверждена', 'Частично получена', 'Получена'];
   var SCOL = ['#8a97a6', '#1565c0', '#6a1b9a', '#b26a00', '#2e7d32'];
-  var LOAD_ADDR = 'Минский р-н, аг. Колодищи, территория учебного парка';
-  var PAY_DEF = 'В течение 3 рабочих дней после получения оригиналов документов';
+  var LOAD_ADDR0 = 'Минский р-н, аг. Колодищи, территория учебного парка';
+  var PAY_DEF0 = 'В течение 3 рабочих дней после получения оригиналов документов';
+  function LS() { var g = {}; try { g = (CJ.settings() || {}).lgset || {}; } catch (e) {} return g; }
+  function loadAddr() { return LS().loadAddr || LOAD_ADDR0; }
+  function payDef() { return LS().pay || PAY_DEF0; }
   var STD_TERMS = [
     'Принимая заявку на перевозку перевозчик подтверждает, что он и его водители имеют все необходимые разрешения и документы для осуществления данной перевозки. Перевозчик несет персональную ответственность за достоверность указанных сведений. Неверно указанные данные по автомобилю и водителю приравниваются к срыву загрузки. Все претензии по данной перевозке (доп. расходы, перегрузы и прочее) рассматриваются исключительно до разгрузки ТС.',
     'Все дополнительные расходы во время движения а/м оплачиваются только после предварительного согласования с заказчиком.',
@@ -2485,7 +2473,7 @@ $('mStatus').addEventListener('change', function () {
     return {
       status: 0, src: d.address ? 'i5' : 'manual', addr: d.address || '', phone: d.phone || '', time: d.time || '', date: d.date || '', comment: d.comment || '',
       kg: d.weight > 0 ? d.weight : L.kg, m3: d.volume > 0 ? d.volume : L.m3, len: d.maxLen > 0 ? d.maxLen : L.len, man: {},
-      carrier: '', ctype: '', loadDate: '', loadAddr: LOAD_ADDR, term: '', freight: 0, frVat: false, pay: PAY_DEF, extra: '', extraSet: false,
+      carrier: '', ctype: '', loadDate: '', loadAddr: loadAddr(), term: '', freight: 0, frVat: false, pay: payDef(), extra: '', extraSet: false,
       driver: '', cphone: '', car: '', cp: 0, upd: '', seen: true
     };
   }
@@ -2629,11 +2617,11 @@ $('mStatus').addEventListener('change', function () {
     ['lgTg', 'lgWa', 'lgVb', 'lgEm'].forEach(function (k) { $(k).onclick = function () { if (cb) cb(); }; });
     openM('lgG');
   }
-  var QR_URL = 'yandexnavi://build_route_on_map?lat_to=53.945140&lon_to=27.741913';
+  function qrUrl() { var g = LS(); return 'yandexnavi://build_route_on_map?lat_to=' + (g.lat || '53.945140') + '&lon_to=' + (g.lon || '27.741913'); }
   function navQr() {
     try {
       if (typeof qrcode !== 'function') return '';
-      var q = qrcode(0, 'M'); q.addData(QR_URL); q.make();
+      var q = qrcode(0, 'M'); q.addData(qrUrl()); q.make();
       var n = q.getModuleCount(), p = '';
       for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.isDark(y, x)) p += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" width="96" height="96" shape-rendering="crispEdges"><rect x="-2" y="-2" width="' + (n + 4) + '" height="' + (n + 4) + '" fill="#fff"/>' + p + '</svg>';
@@ -2875,12 +2863,12 @@ $('mStatus').addEventListener('change', function () {
       series: '', no: '', date: todayISO(),
       car: (del && del.car) || '', trailer: '', wayList: '', driver: (del && del.driver) || '',
       payer: 'Грузоотправитель',
-      shipName: def.shipName || SHIP_DEF.name, shipUnp: def.shipUnp || SHIP_DEF.unp, shipAddr: def.shipAddr || SHIP_DEF.addr,
+      shipName: LS().shipName || def.shipName || SHIP_DEF.name, shipUnp: LS().shipUnp || def.shipUnp || SHIP_DEF.unp, shipAddr: LS().shipAddr || def.shipAddr || SHIP_DEF.addr,
       consName: c.full || c.name || '', consUnp: c.unp || '', consAddr: c.addr || '',
       basis: 'Счёт-договор № ' + (rec.number || '') + (created ? ' от ' + fd(created) : ''),
-      loadPoint: (del && del.loadAddr) || LOAD_ADDR, unloadPoint: addr || (rec.deal && rec.deal.delivery === 'pickup' ? 'Самовывоз' : ''),
+      loadPoint: (del && del.loadAddr) || loadAddr(), unloadPoint: addr || (rec.deal && rec.deal.delivery === 'pickup' ? 'Самовывоз' : ''),
       readdr: '', items: wbItemsFromRec(rec),
-      allowed: def.allowed || '', handed: def.handed || '', seal1: '', accepted: '', proxyNo: '', proxyBy: '', received: '', seal2: '', docs: '',
+      allowed: LS().allowed || def.allowed || '', handed: LS().handed || def.handed || '', seal1: '', accepted: '', proxyNo: '', proxyBy: '', received: '', seal2: '', docs: '',
       services: '', acts: '', back: false
     };
   }
