@@ -1207,7 +1207,7 @@
     on: on,
     catalog: catalogAll, catalogMap: catalogMap, catalogSave: catalogSave, catalogSync: catalogSync,
     catalogResolve: catalogResolve, catalogFind: catalogFind, catalogPackRound: catalogPackRound,
-    nomLoad: nomLoad, nomLoadText: nomLoadText, nomIndex: nomIndex, nomPath: nomPath, nomUrl: nomUrl,
+    stockSupport: true, nomLoad: nomLoad, nomLoadText: nomLoadText, nomIndex: nomIndex, nomPath: nomPath, nomUrl: nomUrl,
     sizeM2: sizeM2,
     ROLE_DEFS: ROLE_DEFS, roleDefs: roleDefs, roleDef: roleDef, roleByLabel: roleByLabel,
     SR: { colors: SR_COLORS, designs: SR_DESIGNS },
