@@ -697,6 +697,20 @@
         var art = (el.getAttribute('Артикул') || '').trim(); if (art) node.article = art;
         var full = (el.getAttribute('ПолноеНаименование') || '').trim(); if (full) node.fullName = full;
         var w = parseFloat(String(el.getAttribute('ВесБрутто') || '').replace(',', '.')); if (isFinite(w) && w > 0) node.weight = w;
+        // остатки по складам (<Остатки><Склад Название Количество/></Остатки>)
+        for (var ci = 0; ci < el.childNodes.length; ci++) {
+          var chn = el.childNodes[ci];
+          if (chn.nodeType !== 1 || chn.nodeName !== 'Остатки') continue;
+          var stock = [], total = 0;
+          for (var si = 0; si < chn.childNodes.length; si++) {
+            var sn = chn.childNodes[si];
+            if (sn.nodeType !== 1 || sn.nodeName !== 'Склад') continue;
+            var q = parseFloat(String(sn.getAttribute('Количество') || '').replace(',', '.'));
+            if (!isFinite(q) || q === 0) continue;
+            stock.push({ w: (sn.getAttribute('Название') || '').trim(), q: q }); total += q;
+          }
+          if (stock.length) { node.stock = stock; node.stockTotal = total; }
+        }
       } else node.children = [];
       map[id] = node; parentOf[id] = el.getAttribute('РодительКод') || null; order.push(id);
     }
@@ -710,7 +724,7 @@
       nodes.sort(function (a, b) { return a.type !== b.type ? (a.type === 'folder' ? -1 : 1) : coll.compare(a.name, b.name); });
       nodes.forEach(function (n) { if (n.children) sortTree(n.children); });
     })(roots);
-    return { version: '2.0', source: '1C XML', generated: nowISO(), tree: roots };
+    return { version: '2.0', source: '1C XML', generated: nowISO(), exportedAt: (doc.documentElement.getAttribute('ДатаВыгрузки') || ''), tree: roots };
   }
 
   function buildNomIndex(data) {
@@ -748,7 +762,8 @@
           var parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.tree) && parsed.tree.length) {
             setNom(parsed);
-            if (!nomLoading) nomLoading = nomFetch().catch(function () {}).then(function (r) { nomLoading = null; return r; });
+            // если номенклатура загружена из файла 1С (с остатками), GitHub её не затирает; обновить с GitHub можно кнопкой «Обновить из 1С»
+            if (!nomLoading && !/файл/.test(String(parsed.source || ''))) nomLoading = nomFetch().catch(function () {}).then(function (r) { nomLoading = null; return r; });
             return Promise.resolve(NOM);
           }
         }
