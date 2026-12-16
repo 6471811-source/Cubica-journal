@@ -277,6 +277,30 @@ table.inv td.res-cell{vertical-align:top}
 #recModal .mbar .t-dup{background:#607d8b}
 #recModal .mbar .grp.main .btn{padding:11px 20px;font-size:13.5px}
 #recModal .mbar .btn.primary{box-shadow:0 6px 16px rgba(192,0,0,.3)}
+.cat-table td.stk{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+.cat-table td.stk .stkv{font-weight:700;color:#1b5e20}
+.ctr-table{min-width:980px}
+.ctr-table td{padding:8px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.ctr-table tbody tr{cursor:pointer}
+.ctr-table tbody tr:hover td{background:#fff8f8}
+.ctr-table td.nm{font-weight:700;max-width:320px}
+.ctr-table td.nm small{display:block;font-weight:500;color:#8a97a6;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctr-table td.ad{max-width:300px;font-size:12px;color:#44505c}
+.ctr-table td.sd{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctr-table td.sd small{display:block;font-size:10.5px;font-weight:600;color:#8a97a6}
+.ctr-table .pos{color:#c00000;font-weight:800}
+.ctr-table .neg{color:#1565c0;font-weight:800}
+.ctr-lock{background:#f3f8f3;border:1px solid #cfe5cf;color:#2e5d32;border-radius:9px;padding:9px 13px;font-size:12px;margin-bottom:12px}
+.ctr-kv{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;font-size:13px;margin:10px 0}
+.ctr-kv dt{color:#7a8a99}.ctr-kv dd{margin:0;font-weight:600;word-break:break-word}
+.ctr-box{border:1px solid #e6e6e6;border-radius:10px;padding:10px 14px;margin:10px 0}
+.ctr-sal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ctr-sal div{border:1px solid #e6e6e6;border-radius:10px;padding:10px 12px}
+.ctr-sal b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.ctr-sal span{font-size:11.5px;color:#7a8a99}
+.ctr-pick-i{padding:9px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer;font-size:13px}
+.ctr-pick-i:hover{background:#fff5f5}
+.ctr-pick-i small{display:block;color:#8a97a6;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -297,6 +321,7 @@ table.inv td.res-cell{vertical-align:top}
     <button type="button" class="tab" data-tab="suppliers">📥 Заявки поставщикам<span class="cnt" id="lgCntSup">0</span></button>
     <button type="button" class="tab" data-tab="waybills">🧾 Журнал ТН/ТТН<span class="cnt" id="lgCntWb">0</span></button>
     <button type="button" class="tab" data-tab="catalog">📚 Справочник<span class="cnt" id="catCount">…</span></button>
+    <button type="button" class="tab" data-tab="contractors">📇 Контрагенты<span class="cnt" id="ctrCount">0</span></button>
   </nav>
 
 <div id="tabJournal">
@@ -362,6 +387,40 @@ table.inv td.res-cell{vertical-align:top}
       Журнал пуст.<br>
       Нажмите «＋ Новый счёт» или «🧮 Калькулятор Кубота», чтобы создать первую запись.
     </div>
+  </section>
+</div>
+
+<div id="tabContr" hidden>
+  <div class="ctr-lock">🔒 Контрагенты, реквизиты и сальдо хранятся только в этом браузере на этом компьютере. Они не отправляются на GitHub и на сервер и не попадают в резервную копию журнала.</div>
+  <div class="toolbar">
+    <button type="button" class="btn green" id="ctrLoad" title="Выберите файл Контрагенты.xml, выгруженный из 1С">📂 Загрузить Контрагенты.xml</button>
+    <input type="file" id="ctrFile" accept=".xml,text/xml,application/xml" hidden>
+    <span class="spacer"></span>
+    <button type="button" class="btn lgdanger" id="ctrClear" title="Удалить загруженные данные контрагентов из этого браузера">🗑 Очистить</button>
+  </div>
+  <section class="filters">
+    <input type="text" id="ctrSearch" placeholder="🔍 Поиск: название, УНП, адрес, телефон…" autocomplete="off">
+    <select id="ctrFilter">
+      <option value="">Все контрагенты</option>
+      <option value="debt">Нам должны (сч. 62)</option>
+      <option value="owe">Мы должны (сч. 60)</option>
+      <option value="any">Есть любое сальдо</option>
+      <option value="noaddr">Без юридического адреса</option>
+      <option value="nounp">Без УНП</option>
+    </select>
+  </section>
+  <div class="cat-info" id="ctrInfo">Данные ещё не загружены.</div>
+  <section class="tablewrap" style="overflow-x:auto">
+    <table class="ctr-table">
+      <thead><tr>
+        <th>Контрагент</th><th style="width:100px">УНП</th><th>Юридический адрес</th><th style="width:150px">Телефон</th>
+        <th style="width:130px;text-align:right" title="Сальдо по счёту 62: расчёты с покупателями">Сч. 62 (покупатель)</th>
+        <th style="width:130px;text-align:right" title="Сальдо по счёту 60: расчёты с поставщиками">Сч. 60 (поставщик)</th>
+      </tr></thead>
+      <tbody id="ctrBody"></tbody>
+    </table>
+    <div class="empty" id="ctrEmpty" style="display:none"><b>📇</b><span id="ctrEmptyText">Ничего не найдено.</span></div>
+    <div id="ctrMore" style="display:none;text-align:center;padding:12px"><button type="button" class="btn" id="btnCtrMore">Показать ещё</button></div>
   </section>
 </div>
 
@@ -464,6 +523,7 @@ table.inv td.res-cell{vertical-align:top}
           <th>Наименование (1С)</th>
           <th style="width:96px">Код</th>
           <th style="width:58px">Ед.</th>
+          <th style="width:96px;text-align:right" title="Остаток по данным 1С на момент выгрузки; по складам — при наведении">Остаток</th>
           <th style="width:86px;text-align:right" title="Площадь одной штуки — для плит. Определяется по размеру в названии, можно задать вручную">м² в шт.</th>
           <th style="width:86px;text-align:right" title="Сколько штук в одной единице 1С: тыс.шт. — 1000, упаковка — 100 и т.п. Нужно, чтобы штуки из калькулятора пересчитывались в единицу 1С. Для «тыс.шт.» и упаковок с «(100 шт/упак)» в названии определяется само">шт в ед.</th>
           <th style="width:92px">Кратно пачке</th>
@@ -513,6 +573,8 @@ table.inv td.res-cell{vertical-align:top}
 </div>
 
 <!-- ===================== ЛОГИСТИКА: ОКНА ===================== -->
+<div class="modal" id="ctrM" style="z-index:2050"><div class="mi" style="max-width:760px"><div id="ctrMb"></div><div class="lgfoot"><button type="button" class="btn" id="ctrMCopy">📋 Копировать реквизиты</button> <button type="button" class="btn" id="ctrMClose">Закрыть</button></div></div></div>
+<div class="modal" id="ctrP" style="z-index:2100"><div class="mi" style="max-width:640px"><h3>Контрагент из 1С</h3><div class="sub">Выберите контрагента — реквизиты подставятся в карточку</div><div class="filters"><input type="text" id="ctrPSearch" placeholder="🔍 Название или УНП…" autocomplete="off"></div><div id="ctrPList" style="max-height:52vh;overflow-y:auto;border:1px solid #e6e6e6;border-radius:10px"></div><div class="lgfoot"><button type="button" class="btn" id="ctrPClose">Отмена</button></div></div></div>
 <div class="modal" id="lgM" style="z-index:2050"><div class="mi" style="max-width:980px"><div id="lgMb"></div><div class="lgfoot"><button type="button" class="btn" data-lgclose="lgM">Закрыть</button></div></div></div>
 <div class="modal" id="lgD" style="z-index:2100"><div class="mi" style="max-width:900px"><div id="lgDb"></div><div class="lgfoot"><button type="button" class="btn" data-lgclose="lgD">Закрыть</button></div></div></div>
 <div class="modal" id="lgG" style="z-index:2200"><div class="mi" style="max-width:520px"><h3 id="lgGt">Отправить</h3><p class="lgnote" id="lgGn"></p>
@@ -544,6 +606,7 @@ table.inv td.res-cell{vertical-align:top}
     </div>
 
     <div class="sect" style="--c:#1565c0">Контрагент</div>
+    <div style="margin:-4px 0 10px"><button type="button" class="btn" id="cPick" title="Подставить реквизиты контрагента из загруженной выгрузки 1С">📇 Выбрать из 1С</button> <span id="cDebt" style="font-size:12px;margin-left:8px"></span></div>
     <div class="mrow">
       <div class="fld" style="grid-column:span 2"><label for="cName">Наименование</label><input type="text" id="cName" placeholder="ООО «Пример»"></div>
       <div class="fld"><label for="cUnp">УНП</label><input type="text" id="cUnp" maxlength="9" inputmode="numeric"></div>
@@ -1875,6 +1938,21 @@ $('mStatus').addEventListener('change', function () {
     if (flt === 'price') return e.price > 0;
     return true;
   }
+  function stockFmt(q, unit) {
+    var u = String(unit || '').toLowerCase();
+    var d = /тыс/.test(u) ? 3 : (/^шт/.test(u) ? 0 : 3);
+    var t = Number(q).toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
+    if (d === 3 && !/тыс/.test(u) && t.indexOf(',') >= 0) t = t.replace(/0+$/, '').replace(/,$/, '');
+    return t;
+  }
+  function stockCell(n, unit, isF) {
+    if (isF || !n.stockTotal) return '';
+    return '<span class="stkv">' + stockFmt(n.stockTotal, unit) + '</span>';
+  }
+  function stockTitle(n) {
+    if (!n.stock || !n.stock.length) return '';
+    return ' title="' + esc(n.stock.map(function (x) { return x.w + ': ' + stockFmt(x.q, n.unit); }).join('\n')) + '"';
+  }
   function rowHtml(n, depth, opt) {
     opt = opt || {};
     var isF = n.type === 'folder' || (n.children && n.children.length);
@@ -1924,6 +2002,7 @@ $('mStatus').addEventListener('change', function () {
       '<td class="nm" title="' + esc(n.name) + '">' + nm + '</td>' +
       '<td class="code">' + esc(n.id) + '</td>' +
       '<td class="u">' + esc(unit) + '</td>' +
+      '<td class="stk"' + stockTitle(n) + '>' + stockCell(n, unit, isF) + '</td>' +
       '<td><input type="text" class="r" data-cf="m2PerPiece" value="' + fmtN(own.m2PerPiece) + '" placeholder="' + esc(m2ph) + '"></td>' +
       '<td>' + (pcsOn ? '<input type="text" class="r" data-cf="pcsPerUnit" value="' + fmtN(own.pcsPerUnit, 3) + '" placeholder="' + esc(pcsph) + '">' : '<span class="na" title="Позиция в штуках, м² или м.п. — поле не нужно">—</span>') + '</td>' +
       '<td>' + pm + '</td>' +
@@ -2490,6 +2569,7 @@ $('mStatus').addEventListener('change', function () {
   /* ---------- списки: имена для подсказок ---------- */
   function contractorNames() {
     var out = [];
+    try { if (window.CubContr) window.CubContr.names().forEach(function (n) { out.push(n); }); } catch (e) {}
     try { var p = JSON.parse(localStorage.getItem('cubica_contractors_v1') || 'null'); if (p && p.list) p.list.forEach(function (c) { if (c.name) out.push(c.name); }); } catch (e) {}
     CJ.all().forEach(function (r) { var d = recLG(r).del; if (d && d.carrier) out.push(d.carrier); recLG(r).sup.forEach(function (s) { if (s.sup) out.push(s.sup); }); });
     try { CJ.catalogAll().forEach(function (c) { if (c.supplier) out.push(c.supplier); }); } catch (e) {}
@@ -3215,6 +3295,188 @@ $('mStatus').addEventListener('change', function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+</script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(msg, err) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:5000;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:700;color:#fff;background:' + (err ? '#c00000' : '#2e7d32');
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500);
+  }
+  var DB = 'cubica_local', ST = 'kv', KEY = 'contractors';
+  function idb() {
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore(ST); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function idbGet() { return idb().then(function (db) { return new Promise(function (res, rej) { var q = db.transaction(ST).objectStore(ST).get(KEY); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { rej(q.error); }; }); }); }
+  function idbSet(v) { return idb().then(function (db) { return new Promise(function (res, rej) { var tx = db.transaction(ST, 'readwrite'); if (v == null) tx.objectStore(ST).delete(KEY); else tx.objectStore(ST).put(v, KEY); tx.oncomplete = function () { res(); }; tx.onerror = function () { rej(tx.error); }; }); }); }
+
+  var data = null, list = [], shown = 0, PAGE = 200, filtered = [];
+  function num(v) { var n = parseFloat(String(v || '0').replace(/\s/g, '').replace(',', '.')); return isNaN(n) ? 0 : n; }
+  function parseXML(text) {
+    text = String(text).replace(/^\uFEFF/, '');
+    var doc = new DOMParser().parseFromString(text, 'text/xml');
+    if (doc.getElementsByTagName('parsererror').length) throw new Error('Файл не читается как XML');
+    var root = doc.documentElement, out = [];
+    var els = root.getElementsByTagName('Элемент');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i], a = function (n) { return (e.getAttribute(n) || '').trim(); };
+      if (a('ЭтоГруппа') === 'Истина' || a('ЭтоГруппа') === 'true' || a('ЭтоГруппа') === '1') continue;
+      var banks = [], bs = e.getElementsByTagName('Счет');
+      for (var j = 0; j < bs.length; j++) banks.push({ n: (bs[j].getAttribute('Номер') || '').trim(), b: (bs[j].getAttribute('Банк') || '').trim(), bic: (bs[j].getAttribute('БИК') || '').trim() });
+      var o = { code: a('Код'), name: a('Наименование'), full: a('ПолноеНаименование'), unp: a('УНП'), kpp: a('КПП'), addr: a('ЮридическийАдрес'), phone: a('Телефон'), email: a('Email'), fio: a('ФИО'), parent: a('РодительНаименование'), d62: num(a('Сальдо62Дт')), k62: num(a('Сальдо62Кт')), d60: num(a('Сальдо60Дт')), k60: num(a('Сальдо60Кт')), banks: banks };
+      o.n62 = Math.round((o.d62 - o.k62) * 100) / 100;
+      o.n60 = Math.round((o.k60 - o.d60) * 100) / 100;
+      out.push(o);
+    }
+    if (!out.length) throw new Error('В файле нет контрагентов (элементов «Элемент»)');
+    return { items: out, exportedAt: root.getAttribute('ДатаВыгрузки') || '', loadedAt: Date.now() };
+  }
+  function money(v) { return v.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е'); }
+  function setData(d) {
+    data = d; list = d ? d.items : [];
+    list.forEach(function (o) { if (!o._s) Object.defineProperty(o, '_s', { value: norm([o.name, o.full, o.unp, o.code, o.phone, o.addr, o.email].join(' | ')), enumerable: false }); });
+    $('ctrCount').textContent = list.length;
+    render(true);
+  }
+  function salCell(net, d, k, who) {
+    if (!d && !k) return '<td class="sd">—</td>';
+    var cls = net > 0 ? 'pos' : (net < 0 ? 'neg' : '');
+    var lab = net > 0 ? who[0] : (net < 0 ? who[1] : 'закрыто');
+    return '<td class="sd"><span class="' + cls + '">' + money(Math.abs(net)) + '</span><small>' + lab + '</small></td>';
+  }
+  function apply() {
+    var q = norm($('ctrSearch').value.trim()), f = $('ctrFilter').value;
+    filtered = list.filter(function (o) {
+      if (q && o._s.indexOf(q) < 0) return false;
+      if (f === 'debt') return o.n62 > 0;
+      if (f === 'owe') return o.n60 > 0;
+      if (f === 'any') return o.n62 !== 0 || o.n60 !== 0;
+      if (f === 'noaddr') return !o.addr;
+      if (f === 'nounp') return !o.unp;
+      return true;
+    });
+  }
+  function render(reset) {
+    var info = $('ctrInfo');
+    if (!data) { info.textContent = 'Данные ещё не загружены. Нажмите «Загрузить Контрагенты.xml» и выберите файл из 1С.'; $('ctrBody').innerHTML = ''; $('ctrMore').style.display = 'none'; $('ctrEmpty').style.display = 'none'; return; }
+    apply();
+    if (reset) shown = PAGE;
+    var s62 = 0, s60 = 0;
+    filtered.forEach(function (o) { if (o.n62 > 0) s62 += o.n62; if (o.n60 > 0) s60 += o.n60; });
+    var d = new Date(data.loadedAt);
+    info.innerHTML = 'Загружено: <b>' + d.toLocaleString('ru-RU') + '</b>' + (data.exportedAt ? ' · выгрузка из 1С от <b>' + esc(data.exportedAt) + '</b>' : '') +
+      ' · контрагентов: <b>' + list.length + '</b>, показано по фильтру: <b>' + filtered.length + '</b>' +
+      '<br>Нам должны (сч. 62): <b style="color:#c00000">' + money(s62) + '</b> · Мы должны (сч. 60): <b style="color:#1565c0">' + money(s60) + '</b>';
+    var rows = filtered.slice(0, shown).map(function (o, i) {
+      return '<tr data-i="' + i + '"><td class="nm">' + esc(o.name) + (o.full && o.full !== o.name ? '<small>' + esc(o.full) + '</small>' : '') + '</td><td>' + esc(o.unp) + '</td><td class="ad">' + esc(o.addr) + '</td><td>' + esc(o.phone) + '</td>' +
+        salCell(o.n62, o.d62, o.k62, ['нам должны', 'аванс клиента']) + salCell(o.n60, o.d60, o.k60, ['мы должны', 'аванс поставщику']) + '</tr>';
+    }).join('');
+    $('ctrBody').innerHTML = rows;
+    $('ctrEmpty').style.display = filtered.length ? 'none' : 'block';
+    $('ctrMore').style.display = filtered.length > shown ? 'block' : 'none';
+  }
+  function kv(k, v) { return v ? '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>' : ''; }
+  function sal(o, c) {
+    var h = '';
+    h += '<div><span>Сч. 62 (покупатель): ' + (o.n62 > 0 ? 'нам должны' : o.n62 < 0 ? 'аванс клиента' : 'нет долга') + '</span><b style="color:' + (o.n62 > 0 ? '#c00000' : o.n62 < 0 ? '#1565c0' : '#1a1a2e') + '">' + money(Math.abs(o.n62)) + '</b><span>Дт ' + money(o.d62) + ' · Кт ' + money(o.k62) + '</span></div>';
+    h += '<div><span>Сч. 60 (поставщик): ' + (o.n60 > 0 ? 'мы должны' : o.n60 < 0 ? 'аванс поставщику' : 'нет долга') + '</span><b style="color:' + (o.n60 > 0 ? '#1565c0' : o.n60 < 0 ? '#c00000' : '#1a1a2e') + '">' + money(Math.abs(o.n60)) + '</b><span>Дт ' + money(o.d60) + ' · Кт ' + money(o.k60) + '</span></div>';
+    return h;
+  }
+  var cur = null;
+  function reqText(o) {
+    var l = [o.full || o.name];
+    if (o.unp) l.push('УНП ' + o.unp);
+    if (o.addr) l.push('Юридический адрес: ' + o.addr);
+    o.banks.forEach(function (b) { l.push('Р/с ' + b.n + (b.b ? ', ' + b.b : '') + (b.bic ? ', БИК ' + b.bic : '')); });
+    if (o.phone) l.push('Тел.: ' + o.phone);
+    if (o.email) l.push('E-mail: ' + o.email);
+    if (o.fio) l.push('Подписант: ' + o.fio);
+    return l.join('\n');
+  }
+  function openCard(o) {
+    cur = o;
+    var b = o.banks.map(function (x) { return '<div>' + esc(x.n) + (x.b ? ' · ' + esc(x.b) : '') + (x.bic ? ' · БИК ' + esc(x.bic) : '') + '</div>'; }).join('') || '<span style="color:#8a97a6">нет</span>';
+    $('ctrMb').innerHTML = '<h3 style="margin:0 0 4px">' + esc(o.name) + '</h3><div class="sub">Код в 1С: ' + esc(o.code) + (o.parent ? ' · группа: ' + esc(o.parent) : '') + '</div>' +
+      '<dl class="ctr-kv">' + kv('Полное наименование', o.full) + kv('УНП', o.unp) + kv('КПП', o.kpp) + kv('Юридический адрес', o.addr) + kv('Телефон', o.phone) + kv('E-mail', o.email) + kv('ФИО подписанта', o.fio) + '</dl>' +
+      '<div class="ctr-box"><b>Банковские счета</b><div style="margin-top:6px;font-size:13px">' + b + '</div></div><div class="ctr-sal">' + sal(o) + '</div>';
+    $('ctrM').classList.add('open');
+  }
+  function openPicker(cb) {
+    if (!data) { toast('Сначала загрузите Контрагенты.xml на вкладке «Контрагенты»', true); return; }
+    var inp = $('ctrPSearch'); inp.value = '';
+    function draw() {
+      var q = norm(inp.value.trim()), res = [];
+      for (var i = 0; i < list.length && res.length < 60; i++) if (!q || list[i]._s.indexOf(q) >= 0) res.push(list[i]);
+      $('ctrPList').innerHTML = res.map(function (o, i) { return '<div class="ctr-pick-i" data-i="' + i + '">' + esc(o.name) + '<small>' + (o.unp ? 'УНП ' + esc(o.unp) + ' · ' : '') + esc(o.addr) + '</small></div>'; }).join('') || '<div class="ctr-pick-i">Ничего не найдено</div>';
+      $('ctrPList')._res = res;
+    }
+    inp.oninput = draw;
+    $('ctrPList').onclick = function (e) { var t = e.target.closest('.ctr-pick-i'); if (!t || t.dataset.i == null) return; var o = $('ctrPList')._res[+t.dataset.i]; $('ctrP').classList.remove('open'); cb(o); };
+    draw(); $('ctrP').classList.add('open'); setTimeout(function () { inp.focus(); }, 50);
+  }
+  function setF(id, v) { var el = $(id); if (!el) return; el.value = v || ''; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+  function fillInvoice(o) {
+    var b = o.banks[0] || {};
+    setF('cName', o.name); setF('cFull', o.full || o.name); setF('cUnp', o.unp); setF('cAddr', o.addr);
+    setF('cAccount', b.n); setF('cBank', b.b); setF('cBic', b.bic); setF('cPhone', o.phone); setF('cEmail', o.email); setF('cFio', o.fio);
+    var m = $('cMore'); if (m) m.hidden = false;
+    var d = $('cDebt');
+    if (d) {
+      var t = [];
+      if (o.n62 > 0) t.push('долг покупателя ' + money(o.n62));
+      if (o.n62 < 0) t.push('аванс клиента ' + money(-o.n62));
+      if (o.n60 > 0) t.push('мы должны ему ' + money(o.n60));
+      d.textContent = t.length ? 'Сальдо 1С: ' + t.join('; ') : 'Сальдо 1С: нет долга';
+      d.style.color = o.n62 > 0 ? '#c00000' : '#2e7d32'; d.style.fontWeight = '700';
+    }
+    toast(o.n62 > 0 ? 'Подставлено. Внимание: за контрагентом долг ' + money(o.n62) : 'Реквизиты подставлены из 1С', o.n62 > 0);
+  }
+
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest && e.target.closest('.tab');
+    if (tab && tab.dataset.tab) {
+      var on = tab.dataset.tab === 'contractors';
+      $('tabContr').hidden = !on;
+      if (on) { ['tabJournal', 'tabCatalog', 'tabLogist'].forEach(function (id) { var x = $(id); if (x) x.hidden = true; }); document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('active', t === tab); }); }
+    }
+  });
+  $('ctrLoad').onclick = function () { $('ctrFile').click(); };
+  $('ctrFile').onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try { var d = parseXML(r.result); idbSet(d).then(function () { setData(d); toast('Загружено контрагентов: ' + d.items.length); }, function () { setData(d); toast('Загружено, но сохранить в браузере не удалось: после перезагрузки страницы файл придётся выбрать снова', true); }); }
+      catch (err) { toast(err.message, true); }
+    };
+    r.readAsText(f, 'utf-8'); this.value = '';
+  };
+  $('ctrClear').onclick = function () { if (!data || !confirm('Удалить данные контрагентов из этого браузера?')) return; idbSet(null).then(function () { setData(null); $('ctrCount').textContent = '0'; }); };
+  $('ctrSearch').oninput = function () { render(true); };
+  $('ctrFilter').onchange = function () { render(true); };
+  $('btnCtrMore').onclick = function () { shown += PAGE; render(false); };
+  $('ctrBody').onclick = function (e) { var tr = e.target.closest('tr'); if (tr && filtered[+tr.dataset.i]) openCard(filtered[+tr.dataset.i]); };
+  $('ctrMClose').onclick = function () { $('ctrM').classList.remove('open'); };
+  $('ctrMCopy').onclick = function () { if (!cur) return; var t = reqText(cur); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Реквизиты скопированы'); }, function () { toast('Не удалось скопировать', true); }); };
+  $('ctrPClose').onclick = function () { $('ctrP').classList.remove('open'); };
+  var cp = $('cPick'); if (cp) cp.onclick = function () { openPicker(fillInvoice); };
+
+  window.CubContr = {
+    pick: openPicker,
+    names: function () { return list.map(function (o) { return o.name; }); },
+    find: function (unp) { for (var i = 0; i < list.length; i++) if (list[i].unp === unp) return list[i]; return null; }
+  };
+  idbGet().then(function (d) { if (d && d.items) setData(d); else render(true); }, function () { render(true); });
+})();
 </script>
 </body>
 </html>
