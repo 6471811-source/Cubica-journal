@@ -3475,6 +3475,7 @@ $('mStatus').addEventListener('change', function () {
     names: function () { return list.map(function (o) { return o.name; }); },
     find: function (unp) { for (var i = 0; i < list.length; i++) if (list[i].unp === unp) return list[i]; return null; }
   };
+  setTimeout(function () { var CJ = window.CubicaJournal; if (CJ && !CJ.stockSupport) toast('Файл journal-core.js на GitHub старый: остатки не читаются. Загрузите новый journal-core.js и обновите страницу (Ctrl+F5)', true); }, 2500);
   idbGet().then(function (d) { if (d && d.items) setData(d); else render(true); }, function () { render(true); });
 })();
 </script>
