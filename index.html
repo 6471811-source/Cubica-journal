@@ -321,7 +321,7 @@ table.inv td.res-cell{vertical-align:top}
   <header class="top">
     <div class="brand">CUBICA<span>Рабочий журнал</span></div>
     <div class="mgr">Менеджер
-      <input type="text" id="mgrInput" placeholder="Имя менеджера" autocomplete="off">
+      <input type="text" id="mgrInput" placeholder="Имя менеджера" autocomplete="off" list="staffList"><datalist id="staffList"></datalist>
     </div>
     <button type="button" class="btn" id="ntfBell" title="Уведомления: клиент открыл ссылку или скачал счёт" style="margin-left:10px;position:relative">🔔<span id="ntfCnt" style="display:none;position:absolute;top:-7px;right:-7px;background:#c00000;color:#fff;border-radius:10px;font-size:11px;font-weight:800;padding:1px 6px"></span></button>
     <div class="badge" id="modeBadge">Хранилище: локально</div>
@@ -777,12 +777,13 @@ table.inv td.res-cell{vertical-align:top}
       </div>
     </div>
 
-    <div class="sect">Уведомления о действиях клиента</div>
+    <div class="sect">Сотрудники и права</div>
+    <div class="hintline" style="margin-top:0">Имя сотрудника должно совпадать с тем, что выбрано в поле «Менеджер» вверху страницы. Если имени в списке нет, ограничений нет. Права скрывают вкладки и кнопки в этом браузере; это не защита паролем.</div>
+    <div id="staffBox"></div>
+    <div style="margin:8px 0 14px"><button type="button" class="btn" id="btnStaffAdd">＋ Сотрудник</button> <button type="button" class="btn" id="btnStaffDef">↺ Права по умолчанию</button></div>
     <div class="mrow">
-      <div class="fld full"><label for="sNotifyNames">Кому показывать (имена менеджеров через запятую)</label><input type="text" id="sNotifyNames" placeholder="Вероника, Влад"></div>
-      <div class="fld"><label for="sNotifySound">Звук при новом событии</label><select id="sNotifySound"><option value="1">Да</option><option value="0">Нет</option></select></div>
+      <div class="fld"><label for="sNotifySound">Звук при уведомлении о действии клиента</label><select id="sNotifySound"><option value="1">Да</option><option value="0">Нет</option></select></div>
     </div>
-    <div class="hintline">Уведомление видит тот, чьё имя в поле «Менеджер» вверху страницы совпадает с одним из этого списка. Если список пустой, уведомления видят все.</div>
 
     <div class="sect">Формат номеров</div>
     <div class="mrow">
@@ -1700,7 +1701,6 @@ function refreshClientPayload(rec) {
     $('sManager').value = s.manager || '';
     $('sVat').value = Math.round(CJ.num(s.vatRate, 0.2) * 100);
     $('sYearReset').value = s.yearReset ? '1' : '0';
-    $('sNotifyNames').value = s.notifyNames == null ? '' : s.notifyNames;
     $('sNotifySound').value = s.notifySound === false ? '0' : '1';
     $('sMode').value = s.mode || 'local';
     $('sFmtInvoice').value = (s.numberFormat && s.numberFormat.invoice) || '';
@@ -1721,7 +1721,6 @@ function refreshClientPayload(rec) {
       manager: $('sManager').value.trim() || 'Менеджер',
       vatRate: CJ.num($('sVat').value, 20) / 100,
       yearReset: $('sYearReset').value === '1',
-      notifyNames: $('sNotifyNames').value.trim(),
       notifySound: $('sNotifySound').value === '1',
       mode: $('sMode').value,
       numberFormat: { invoice: $('sFmtInvoice').value.trim(), kp: $('sFmtKp').value.trim() },
@@ -3646,6 +3645,91 @@ $('mStatus').addEventListener('change', function () {
     });
   })();
 
+  /* ===== Сотрудники и права (скрывают вкладки и кнопки в этом браузере) ===== */
+  (function () {
+    var CJ = window.CubicaJournal; if (!CJ) return;
+    function $(id) { return document.getElementById(id); }
+    function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var PERMS = [
+      ['tab_journal', 'Журнал счетов'], ['tab_logist', 'Журнал логиста'], ['tab_sheets', 'Отгрузочные листы'],
+      ['tab_suppliers', 'Заявки поставщикам'], ['tab_waybills', 'Журнал ТН/ТТН'],
+      ['tab_catalog', 'Справочник (номенклатура)'], ['tab_contractors', 'Контрагенты'],
+      ['calc', 'Калькуляторы'], ['sums', 'Сводка сумм над счетами'], ['settings', 'Настройки CRM'],
+      ['edit', 'Менять и удалять (иначе только печать и статусы)'], ['notify', 'Уведомления о действиях клиента']
+    ];
+    function mk(allow, deny) { var o = {}; PERMS.forEach(function (p) { o[p[0]] = true; }); (deny || []).forEach(function (k) { o[k] = false; }); if (allow) { PERMS.forEach(function (p) { o[p[0]] = allow.indexOf(p[0]) >= 0; }); } return o; }
+    function defStaff() {
+      return [
+        { name: 'Влад', perms: mk(null, []) },
+        { name: 'Илья', perms: mk(null, ['tab_catalog', 'tab_contractors', 'settings', 'notify']) },
+        { name: 'Вероника', perms: mk(null, ['tab_catalog', 'tab_contractors']) },
+        { name: 'Оксана', perms: mk(null, ['tab_catalog', 'tab_contractors', 'sums', 'calc', 'notify']) },
+        { name: 'Саша', perms: mk(['tab_sheets'], []) }
+      ];
+    }
+    var work = null;
+    function staff() { var st = CJ.settings().staff; return Array.isArray(st) && st.length ? st : defStaff(); }
+    function me() {
+      var m = String(CJ.manager() || '').trim().toLowerCase(); if (!m) return null;
+      var st = staff();
+      for (var i = 0; i < st.length; i++) if (String(st[i].name).trim().toLowerCase() === m) return st[i];
+      for (var j = 0; j < st.length; j++) { var n = String(st[j].name).trim().toLowerCase(); if (n && (m.indexOf(n) === 0 || n.indexOf(m) === 0)) return st[j]; }
+      return null;
+    }
+    function can(k) { var u = me(); return !u || u.perms[k] !== false; }
+    function show(el, on) { if (el) el.style.display = on ? '' : 'none'; }
+    function apply() {
+      var u = me(), p = u ? u.perms : null;
+      function ok(k) { return !p || p[k] !== false; }
+      ['journal', 'logist', 'sheets', 'suppliers', 'waybills', 'catalog', 'contractors'].forEach(function (t) {
+        show(document.querySelector('.tab[data-tab="' + t + '"]'), ok('tab_' + t));
+      });
+      var act = document.querySelector('.tab.active');
+      if (act && act.style.display === 'none') {
+        var first = Array.prototype.filter.call(document.querySelectorAll('.tab'), function (t) { return t.style.display !== 'none'; })[0];
+        if (first) first.click();
+      }
+      ['btnNewKp', 'btnNewArmstrong', 'btnNewGrilyato', 'btnNewSrail', 'btnNewFacade'].forEach(function (id) { show($(id), ok('calc')); });
+      show($('stats'), ok('sums'));
+      show($('btnSettings'), ok('settings'));
+      show($('btnExport'), ok('settings'));
+      document.body.classList.toggle('perm-ro', !ok('edit'));
+      document.body.classList.toggle('perm-nocalc', !ok('calc'));
+      var dl = $('staffList'); if (dl) dl.innerHTML = staff().map(function (x) { return '<option value="' + esc(x.name) + '">'; }).join('');
+    }
+    var css = document.createElement('style');
+    css.textContent = '.perm-ro #btnNewInvoice,.perm-ro .acts [data-act="del"],.perm-ro .acts [data-act="dup"],.perm-nocalc .acts [data-act="calc"]{display:none!important}' +
+      '.stf{border:1px solid #e1e7ee;border-radius:10px;padding:10px 12px;margin-bottom:10px}.stf-h{display:flex;gap:8px;align-items:center;margin-bottom:8px}.stf-h input{flex:1;padding:7px 10px;border:1px solid #ccc;border-radius:8px;font:inherit;font-weight:700}' +
+      '.stf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 10px}.stf-g label{font-size:12.5px;display:flex;gap:6px;align-items:flex-start;cursor:pointer}';
+    document.head.appendChild(css);
+    function draw() {
+      $('staffBox').innerHTML = work.map(function (u, i) {
+        return '<div class="stf" data-i="' + i + '"><div class="stf-h"><input type="text" data-k="name" value="' + esc(u.name) + '" placeholder="Имя"><button type="button" class="btn" data-del="' + i + '" title="Удалить сотрудника">✕</button></div><div class="stf-g">' +
+          PERMS.map(function (p) { return '<label><input type="checkbox" data-p="' + p[0] + '"' + (u.perms[p[0]] !== false ? ' checked' : '') + '> ' + esc(p[1]) + '</label>'; }).join('') + '</div></div>';
+      }).join('');
+    }
+    function collectForm() {
+      Array.prototype.forEach.call($('staffBox').querySelectorAll('.stf'), function (box) {
+        var u = work[Number(box.getAttribute('data-i'))]; if (!u) return;
+        u.name = box.querySelector('[data-k="name"]').value.trim();
+        Array.prototype.forEach.call(box.querySelectorAll('[data-p]'), function (c) { u.perms[c.getAttribute('data-p')] = c.checked; });
+      });
+    }
+    $('btnSettings').addEventListener('click', function () { work = JSON.parse(JSON.stringify(staff())); draw(); });
+    $('btnStaffAdd').addEventListener('click', function () { collectForm(); work.push({ name: '', perms: mk(null, ['tab_catalog', 'tab_contractors', 'settings', 'notify']) }); draw(); });
+    $('btnStaffDef').addEventListener('click', function () { if (confirm('Вернуть права сотрудников по умолчанию?')) { work = defStaff(); draw(); } });
+    $('staffBox').addEventListener('click', function (e) {
+      var d = e.target.closest('[data-del]'); if (!d) return; collectForm(); work.splice(Number(d.getAttribute('data-del')), 1); draw();
+    });
+    $('btnSetSave').addEventListener('click', function () {
+      if (!work) return; collectForm();
+      CJ.saveSettings({ staff: work.filter(function (u) { return u.name; }) }); apply();
+    });
+    $('mgrInput').addEventListener('change', function () { setTimeout(apply, 60); });
+    window.CubPerm = { me: me, can: can, apply: apply };
+    apply(); setTimeout(apply, 400);
+  })();
+
   /* ===== Уведомления: клиент открыл ссылку / открыл повторно / скачал счёт ===== */
   (function () {
     var CJ = window.CubicaJournal; if (!CJ) return;
@@ -3654,9 +3738,8 @@ $('mStatus').addEventListener('change', function () {
     function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function names() { return String(CJ.settings().notifyNames || '').split(/[,;]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean); }
     function isRecipient() {
-      var ns = names(); if (!ns.length) return true;
-      var m = String(CJ.manager() || '').trim().toLowerCase(); if (!m) return false;
-      return ns.some(function (n) { return m.indexOf(n) >= 0 || n.indexOf(m) >= 0; });
+      var me = window.CubPerm && window.CubPerm.me();
+      return !!(me && me.perms && me.perms.notify);
     }
     function load() { try { return JSON.parse(localStorage.getItem(K_N) || '[]'); } catch (e) { return []; } }
     function store(a) { try { localStorage.setItem(K_N, JSON.stringify(a.slice(-100))); } catch (e) {} }
