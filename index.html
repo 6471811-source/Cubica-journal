@@ -301,6 +301,11 @@ table.inv td.res-cell{vertical-align:top}
 .ctr-pick-i{padding:9px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer;font-size:13px}
 .ctr-pick-i:hover{background:#fff5f5}
 .ctr-pick-i small{display:block;color:#8a97a6;font-size:11.5px}
+.cat-table td.shr{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cat-table .shortv{display:inline-block;padding:2px 9px;border-radius:20px;background:#fdecea;color:#c00000;font-weight:800;font-size:12.5px}
+.cat-table .okv{color:#2e7d32;font-weight:800}
+.cat-table tr.low td{background:#fff6f5}
+.cat-table tr.low td.nm{box-shadow:inset 3px 0 0 #c00000}
 </style>
 </head>
 <body>
@@ -500,6 +505,7 @@ table.inv td.res-cell{vertical-align:top}
     <span class="spacer"></span>
     <span class="cat-dirty" id="catDirty">● Есть несохранённые изменения</span>
     <button type="button" class="btn" id="btnCatReload" title="Заново прочитать выгрузку номенклатуры и настройки с сервера">⟳ Обновить из 1С</button>
+    <button type="button" class="btn" id="btnCatReq" title="Собрать заявку поставщику по позициям, у которых остаток ниже рекомендуемого">📥 Заявка по нехватке<span class="cnt" id="catLowCnt" style="margin-left:6px"></span></button>
     <button type="button" class="btn" id="btnCatFile" title="Открыть XML-выгрузку 1С с компьютера (только в этом браузере)">📂 XML-файл</button>
     <input type="file" id="catFile" accept=".xml,text/xml,application/xml" hidden>
     <button type="button" class="btn green" id="btnCatSave">💾 Сохранить справочник</button>
@@ -512,6 +518,7 @@ table.inv td.res-cell{vertical-align:top}
       <option value="unset">Не настроенные</option>
       <option value="pack">Кратно пачке</option>
       <option value="price">С рекомендованной ценой</option>
+      <option value="low">Ниже рекомендуемого остатка</option>
       <option value="orphan">Нет в 1С</option>
     </select>
   </section>
@@ -524,6 +531,8 @@ table.inv td.res-cell{vertical-align:top}
           <th style="width:96px">Код</th>
           <th style="width:58px">Ед.</th>
           <th style="width:96px;text-align:right" title="Остаток по данным 1С на момент выгрузки; по складам — при наведении">Остаток</th>
+          <th style="width:100px;text-align:right" title="Сколько должно быть на складе. Можно задать для всей папки">Реком. остаток</th>
+          <th style="width:90px;text-align:right" title="Реком. остаток минус текущий; красный — нужно заказать">Не хватает</th>
           <th style="width:86px;text-align:right" title="Площадь одной штуки — для плит. Определяется по размеру в названии, можно задать вручную">м² в шт.</th>
           <th style="width:86px;text-align:right" title="Сколько штук в одной единице 1С: тыс.шт. — 1000, упаковка — 100 и т.п. Нужно, чтобы штуки из калькулятора пересчитывались в единицу 1С. Для «тыс.шт.» и упаковок с «(100 шт/упак)» в названии определяется само">шт в ед.</th>
           <th style="width:92px">Кратно пачке</th>
@@ -887,6 +896,7 @@ table.inv td.res-cell{vertical-align:top}
     var sort = $('sortFilter').value;
 
     var list = CJ.all().filter(function (r) {
+      if (r.service) return false;
       if (st && r.status !== st) return false;
       if (ser && r.series !== ser) return false;
       if (!inPeriod(r.createdAt, period)) return false;
@@ -1889,7 +1899,7 @@ $('mStatus').addEventListener('change', function () {
   var catView = 'tree';
   var catExpanded = {};
   var catLimit = 300;
-  var CAT_F = ['packMultiple', 'packQty', 'packUnit', 'm2PerPiece', 'pcsPerUnit', 'price', 'note', 'weightKg', 'volumeM3', 'lengthMm', 'supplier'];
+  var CAT_F = ['packMultiple', 'packQty', 'packUnit', 'm2PerPiece', 'pcsPerUnit', 'price', 'note', 'weightKg', 'volumeM3', 'lengthMm', 'supplier', 'minStock'];
 
   function coreHasCatalog() { return typeof CJ.catalogResolve === 'function' && typeof CJ.nomLoad === 'function'; }
   function catSnapshot() { var keys = Object.keys(catWork).sort(); var o = {}; keys.forEach(function (k) { if (!catEmptySet(catWork[k])) o[k] = catWork[k]; }); return JSON.stringify(o); }
@@ -1930,12 +1940,30 @@ $('mStatus').addEventListener('change', function () {
   }
 
   function effOf(code) { return CJ.catalogResolve(code, catWork); }
+  var catHasStock = false;
+  function stockShort(n, e) {
+    if (!n || !e || n.type === 'folder' || (n.children && n.children.length)) return null;
+    var min = e.minStock || 0; if (!(min > 0) || !catHasStock) return null;
+    var st = n.stockTotal || 0;
+    return { min: min, st: st, short: st < min ? +(min - st).toFixed(4) : 0 };
+  }
+  function shortCell(n, e, unit, isF) {
+    var r = isF ? null : stockShort(n, e); if (!r) return '';
+    if (r.short > 0) return '<span class="shortv" title="Остаток ' + stockFmt(r.st, unit) + ', нужно ' + stockFmt(r.min, unit) + '">' + stockFmt(r.short, unit) + '</span>';
+    return '<span class="okv">✓</span>';
+  }
+  function lowCount() {
+    var idx = CJ.nomIndex(); if (!idx || !catHasStock) return 0;
+    var c = 0; idx.items.forEach(function (n) { var r = stockShort(n, effOf(n.id)); if (r && r.short > 0) c++; });
+    return c;
+  }
   function matchesFilter(n, e, flt) {
     var own = catWork[n.id];
     if (flt === 'set') return Object.keys(e.from).some(function (f) { return e.from[f] !== 'auto'; });
     if (flt === 'unset') return !Object.keys(e.from).some(function (f) { return e.from[f] !== 'auto'; });
     if (flt === 'pack') return e.packMultiple;
     if (flt === 'price') return e.price > 0;
+    if (flt === 'low') { var r = stockShort(n, e); return !!(r && r.short > 0); }
     return true;
   }
   function stockFmt(q, unit) {
@@ -1962,6 +1990,7 @@ $('mStatus').addEventListener('change', function () {
     var unit = isF ? '' : (n.unit || '');
     var cls = isF ? 'fold' + (catExpanded[n.id] ? ' open' : '') : '';
     if (!catEmptySet(own)) cls += ' set';
+    if (!isF && stockShort(n, e) && stockShort(n, e).short > 0) cls += ' low';
     var nm;
     if (isF) {
       var cnt = countItems(n);
@@ -2003,6 +2032,8 @@ $('mStatus').addEventListener('change', function () {
       '<td class="code">' + esc(n.id) + '</td>' +
       '<td class="u">' + esc(unit) + '</td>' +
       '<td class="stk"' + stockTitle(n) + '>' + stockCell(n, unit, isF) + '</td>' +
+      '<td><input type="text" class="r" data-cf="minStock" value="' + fmtN(own.minStock, 3) + '" placeholder="' + fmtN(inh('minStock'), 3) + '"></td>' +
+      '<td class="shr">' + shortCell(n, e, unit, isF) + '</td>' +
       '<td><input type="text" class="r" data-cf="m2PerPiece" value="' + fmtN(own.m2PerPiece) + '" placeholder="' + esc(m2ph) + '"></td>' +
       '<td>' + (pcsOn ? '<input type="text" class="r" data-cf="pcsPerUnit" value="' + fmtN(own.pcsPerUnit, 3) + '" placeholder="' + esc(pcsph) + '">' : '<span class="na" title="Позиция в штуках, м² или м.п. — поле не нужно">—</span>') + '</td>' +
       '<td>' + pm + '</td>' +
@@ -2026,6 +2057,8 @@ $('mStatus').addEventListener('change', function () {
     if (!catLoaded) return;
     catInfo();
     var idx = CJ.nomIndex();
+    catHasStock = !!(idx && idx.items.some(function (n) { return n.stockTotal; }));
+    var lc = $('catLowCnt'); if (lc) lc.textContent = (catHasStock && idx) ? (lowCount() || '') : '';
     var body = $('catBody');
     var q = $('catSearch').value.trim().toLowerCase();
     var flt = $('catFilter').value;
@@ -2341,6 +2374,7 @@ $('mStatus').addEventListener('change', function () {
     $('btnCatSave').addEventListener('click', catSave);
     $('btnCatReload').addEventListener('click', catReload);
     $('btnCatFile').addEventListener('click', function () { $('catFile').click(); });
+    $('btnCatReq').addEventListener('click', function () { if (catIsDirty()) { notify('Сначала сохраните справочник кнопкой «Сохранить справочник»', true); return; } if (window.CubLog && window.CubLog.stockRequest) window.CubLog.stockRequest(); else notify('Модуль логистики не загружен', true); });
     $('catFile').addEventListener('change', function () {
       var f = this.files && this.files[0]; if (!f) return;
       var rd = new FileReader();
@@ -2807,12 +2841,42 @@ $('mStatus').addEventListener('change', function () {
     dSup = { id: id, date: addDays(todayISO(), 3), comment: '', items: rowsInfo(rec).map(function (x) { var e = getEff(x.nomId); return { name: x.name, unit: x.unit, qty: x.qty, nomId: x.nomId, sup: e.supplier || '', on: true }; }) };
     ctx = { kind: 'dsup', id: id }; drawDraftSup();
   }
+  var STOCK_ID = 'stock_service';
+  function stockRec() {
+    var r = CJ.get(STOCK_ID); if (r) return r;
+    var now = new Date().toISOString();
+    r = { id: STOCK_ID, series: 'invoice', service: 'stock', type: 'cubica', number: 'Склад', status: 'draft', createdAt: now, updatedAt: now, createdBy: '',
+      contractor: { name: 'Склад (пополнение запаса)', full: '', unp: '', addr: '', account: '', bank: '', bic: '', position: '', fio: '', basis: '', phone: '', email: '' },
+      deal: { delivery: 'pickup', payment: 100, days: 3, deliveryData: {} }, rows: [], totals: { subtotal: 0, vat: 0, total: 0, currency: 'BYN' },
+      comment: '', comments: [], rooms: [], meta: null, client: { token: '', url: '', sentAt: '', openedAt: '' }, history: [], logistics: { del: null, sheets: [], sup: [], waybills: [] } };
+    return CJ.save(r, { assignNumber: false }) || r;
+  }
+  function stockLow() {
+    var idx = CJ.nomIndex(); if (!idx) return null;
+    var map = CJ.catalogMap(), out = [], has = false;
+    idx.items.forEach(function (n) {
+      if (n.stockTotal) has = true;
+      var e = CJ.catalogResolve(n.id, map); if (!(e.minStock > 0)) return;
+      var st = n.stockTotal || 0; if (st >= e.minStock) return;
+      var need = +(e.minStock - st).toFixed(4), pr = CJ.catalogPackRound(e, need);
+      out.push({ nomId: n.id, name: n.name, unit: n.unit || '', qty: pr.ship || need, stock: st, min: e.minStock, sup: e.supplier || '', on: true });
+    });
+    return has ? out : null;
+  }
+  function stockRequest() {
+    var low = stockLow();
+    if (low === null) { toast('Сначала загрузите номенклатуру с остатками (Справочник → XML-файл)', true); return; }
+    if (!low.length) { toast('Ниже рекомендуемого остатка позиций нет. Задайте «Реком. остаток» в справочнике', true); return; }
+    stockRec();
+    dSup = { id: STOCK_ID, stock: true, date: addDays(todayISO(), 3), comment: '', items: low };
+    ctx = { kind: 'dsup', id: STOCK_ID }; drawDraftSup(); openM('lgM');
+  }
   function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function drawDraftSup() {
     var rec = CJ.get(dSup.id);
-    setM('<h3>Заявки поставщикам по счёту ' + esc(rec.number) + '</h3><div class="lghint">Отметьте позиции, которые нужно заказать, при необходимости измените количество и поставщика. Поставщик по умолчанию берётся из справочника. Заявки создаются отдельно на каждого поставщика.</div>' +
-      '<table class="lgtbl"><thead><tr><th></th><th>Позиция</th><th class="r">Количество</th><th>Ед.</th><th>Поставщик</th></tr></thead><tbody>' +
-      dSup.items.map(function (it, k) { return '<tr><td><input type="checkbox" data-xi="' + k + '" data-xk="on"' + (it.on ? ' checked' : '') + '></td><td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-xi="' + k + '" data-xk="qty" value="' + n0(it.qty) + '"></td><td>' + esc(it.unit) + '</td><td><input type="text" list="lgNames" data-xi="' + k + '" data-xk="sup" value="' + esc(it.sup) + '" placeholder="не указан" style="width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:6px;font:inherit"></td></tr>'; }).join('') + '</tbody></table>' +
+    setM('<h3>' + (dSup.stock ? 'Заявки поставщикам по нехватке на складе' : 'Заявки поставщикам по счёту ' + esc(rec.number)) + '</h3><div class="lghint">Отметьте позиции, которые нужно заказать, при необходимости измените количество и поставщика. Поставщик по умолчанию берётся из справочника. Заявки создаются отдельно на каждого поставщика.</div>' +
+      '<table class="lgtbl"><thead><tr><th></th><th>Позиция</th><th class="r">Количество</th><th>Ед.</th><th>Поставщик</th>' + (dSup.stock ? '<th class="r">Остаток / норма</th>' : '') + '</tr></thead><tbody>' +
+      dSup.items.map(function (it, k) { return '<tr><td><input type="checkbox" data-xi="' + k + '" data-xk="on"' + (it.on ? ' checked' : '') + '></td><td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-xi="' + k + '" data-xk="qty" value="' + n0(it.qty) + '"></td><td>' + esc(it.unit) + '</td><td><input type="text" list="lgNames" data-xi="' + k + '" data-xk="sup" value="' + esc(it.sup) + '" placeholder="не указан" style="width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:6px;font:inherit"></td>' + (dSup.stock ? '<td class="r" style="white-space:nowrap">' + fmtQty(it.stock, it.unit) + ' / ' + fmtQty(it.min, it.unit) + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table>' +
       '<div class="mrow" style="margin-top:12px">' + fld('Ожидаемая дата поставки', inp('xf', 'date', dSup.date, { type: 'date' })) + fld('Комментарий поставщику', inp('xf', 'comment', dSup.comment), true) + '</div>' +
       '<div class="lgrow" style="margin-top:12px"><button type="button" class="btn primary" data-act="makeSup">Создать заявки</button></div>');
   }
@@ -2821,7 +2885,7 @@ $('mStatus').addEventListener('change', function () {
     ctx = { kind: 'sup', id: id, idx: idx };
     var steps = SST.map(function (n, k) { return '<span class="lgstep ' + (k < s.status ? 'done' : k === s.status ? 'cur' : '') + '">' + n + '</span>'; }).join('');
     var ed = s.status === 0;
-    setM('<h3>Заявка ' + esc(s.id) + ' · счёт ' + esc(rec.number) + ' ' + pill(SST[s.status], SCOL[s.status]) + '</h3><div class="lgsteps">' + steps + '</div>' +
+    setM('<h3>Заявка ' + esc(s.id) + (rec.service === 'stock' ? ' · пополнение склада' : ' · счёт ' + esc(rec.number)) + ' ' + pill(SST[s.status], SCOL[s.status]) + '</h3><div class="lgsteps">' + steps + '</div>' +
       '<div class="mrow">' + fld('Поставщик (в печатной форме не указывается)', inp('pf', 'sup', s.sup, { list: 'lgNames' })) + fld('Ожидаемая дата поставки', inp('pf', 'date', s.date, { type: 'date' })) + fld('Комментарий поставщику', inp('pf', 'comment', s.comment || ''), true) + '</div>' +
       '<table class="lgtbl"><thead><tr><th>Позиция</th><th class="r">Количество</th><th>Ед.</th><th></th></tr></thead><tbody>' +
       s.items.map(function (it, k) { return '<tr><td>' + esc(it.name) + '</td><td class="r"><input class="lgq" type="number" step="any" min="0" data-pi="' + k + '" data-pk="qty" value="' + n0(it.qty) + '"' + (s.status > 0 ? ' disabled' : '') + '></td><td>' + esc(it.unit) + '</td><td>' + (ed ? '<button type="button" class="lgx" data-act="pdel" data-i="' + k + '">Удалить</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table>' +
@@ -2830,7 +2894,7 @@ $('mStatus').addEventListener('change', function () {
   }
   function docSup(id, idx) {
     var rec = CJ.get(id), s = rec.logistics.sup[idx];
-    var html = '<div class="lgdoc" id="lgDocEl"><h4>ЗАЯВКА № ' + esc(s.id) + '</h4><p style="line-height:1.5"><b>Заказчик:</b> ООО «ВК ТЕРМ»<br>УНП 191202287<br>РБ, 223051, Минская обл., Минский р-н, аг. Колодищи, ул. Минская, д. 5, пом. 107-4<br>Тел. +375 (44) 752-70-73<br>Основание: счёт ' + esc(rec.number) + '<br>Желаемая дата поставки: ' + fd(s.date) + '</p>' +
+    var html = '<div class="lgdoc" id="lgDocEl"><h4>ЗАЯВКА № ' + esc(s.id) + '</h4><p style="line-height:1.5"><b>Заказчик:</b> ООО «ВК ТЕРМ»<br>УНП 191202287<br>РБ, 223051, Минская обл., Минский р-н, аг. Колодищи, ул. Минская, д. 5, пом. 107-4<br>Тел. +375 (44) 752-70-73<br>Основание: ' + (rec.service === 'stock' ? 'пополнение складского запаса' : 'счёт ' + esc(rec.number)) + '<br>Желаемая дата поставки: ' + fd(s.date) + '</p>' +
       '<table><tr><th>№</th><th>Наименование</th><th>Ед.</th><th>Кол-во</th></tr>' + s.items.map(function (r, k) { return '<tr><td>' + (k + 1) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.unit) + '</td><td style="text-align:right">' + fmtQty(r.qty, r.unit) + '</td></tr>'; }).join('') + '</table>' +
       (s.comment ? '<p><b>Комментарий:</b> ' + esc(s.comment) + '</p>' : '') + '<p style="margin-top:22px">Директор ______________ Креминский И. Ю.</p></div>';
     openDoc(html, 'Заявка-поставщику-' + s.id + '.pdf', function () {
@@ -2863,7 +2927,7 @@ $('mStatus').addEventListener('change', function () {
     $('lgCntSup').textContent = su.length;
     $('lgSupBody').innerHTML = su.length ? su.map(function (x) {
       return '<tr data-lg="sup" data-id="' + esc(x.rec.id) + '" data-i="' + x.i + '"><td class="numb">' + esc(x.s.id) + '</td><td>' + esc(x.s.sup || '—') + '</td><td>' + esc(x.rec.number) + '</td><td class="num">' + x.s.items.length + '</td><td>' + fd(x.s.date) + '</td><td>' + pill(SST[x.s.status], SCOL[x.s.status]) + '</td></tr>';
-    }).join('') : '<tr><td colspan="6" class="lgempty">Заявок поставщикам пока нет. Откройте карточку счёта и нажмите «Заявка поставщику».</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="lgempty">Заявок поставщикам пока нет. Создайте из карточки счёта или кнопкой «Заявка по нехватке» в справочнике.</td></tr>';
   }
   function renderWb() {
     var a = allWb(); $('lgCntWb').textContent = a.length;
@@ -3242,7 +3306,7 @@ $('mStatus').addEventListener('change', function () {
         dSup.items.filter(function (x) { return x.on && x.qty > 0; }).forEach(function (x) { var k = (x.sup || '').trim(); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push({ nomId: x.nomId, name: x.name, unit: x.unit, qty: x.qty }); });
         if (!order.length) { toast('Не выбрано ни одной позиции', true); return; }
         var dsu = dSup;
-        mutate(dsu.id, function (lg, r) { order.forEach(function (k) { lg.sup.push({ id: 'ЗП-' + baseNum(r) + '/' + (lg.sup.length + 1), sup: k, status: 0, date: dsu.date, comment: dsu.comment || '', items: groups[k] }); }); });
+        mutate(dsu.id, function (lg, r) { order.forEach(function (k) { lg.sup.push({ id: r.service === 'stock' ? 'ЗП-С' + dsu.date.replace(/-/g, '').slice(2) + '/' + (lg.sup.length + 1) : 'ЗП-' + baseNum(r) + '/' + (lg.sup.length + 1), sup: k, status: 0, date: dsu.date, comment: dsu.comment || '', items: groups[k] }); }); });
         closeM('lgM'); toast('Создано заявок: ' + order.length); break; }
       case 'supNext': { var ctxN = ctx; mutate(id, function (lg) { if (lg.sup[ctxN.idx].status < 4) lg.sup[ctxN.idx].status++; }); redraw(); break; }
       case 'pdel': { var ctxP = ctx; mutate(id, function (lg) { lg.sup[ctxP.idx].items.splice(i, 1); }); redraw(); break; }
@@ -3290,7 +3354,7 @@ $('mStatus').addEventListener('change', function () {
     Object.keys(map).forEach(function (k) { $(map[k]).hidden = k !== name; });
     if (map[name]) renderTabs();
   }
-  window.CubLog = {pick: pick, calcLoad: calcLoad, cellSh: cellSh, cellSup: cellSup,  onTab: onTab, cell: cell, onOpen: function (rec) { cardRender(rec.id); }, onClose: function () { cardId = null; }, refresh: refreshAll };
+  window.CubLog = {stockRequest: stockRequest, pick: pick, calcLoad: calcLoad, cellSh: cellSh, cellSup: cellSup,  onTab: onTab, cell: cell, onOpen: function (rec) { cardRender(rec.id); }, onClose: function () { cardId = null; }, refresh: refreshAll };
   function init() { bindAll(); renderTabs(); fillLists(); if (CJ.nomLoad) CJ.nomLoad().then(function () { refreshAll(); }).catch(function () {}); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
