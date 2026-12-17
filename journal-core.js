@@ -103,12 +103,62 @@
     }
   }
 
+  /* ---- вход на сервере: сессия хранится в этом браузере ---- */
+  var K_SESSION = 'cubica_session_v1';
+  function getSession() {
+    try {
+      var o = JSON.parse(localStorage.getItem(K_SESSION) || 'null');
+      if (o && o.token && (!o.exp || o.exp * 1000 > Date.now())) return o;
+    } catch (e) {}
+    return null;
+  }
+  function setSession(o) { try { localStorage.setItem(K_SESSION, JSON.stringify(o)); } catch (e) {} }
+  function clearSession() { try { localStorage.removeItem(K_SESSION); } catch (e) {} }
+  function srvBase() { return String(loadSettings().apiBase || '').replace(/\/+$/, ''); }
+  function srvLogin(login, password) {
+    return fetch(srvBase() + '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login: login, password: password }) })
+      .then(function (res) {
+        return res.text().then(function (t) {
+          var j = null; try { j = JSON.parse(t); } catch (e) {}
+          if (!res.ok) { var er = new Error((j && j.error) || ('HTTP ' + res.status)); er.status = res.status; throw er; }
+          setSession({ token: j.token, user: j.user, exp: j.exp || Math.floor(Date.now() / 1000) + 13 * 86400 });
+          saveSettings({ manager: j.user.name });
+          emit('auth-changed', { user: j.user });
+          return j.user;
+        });
+      });
+  }
+  function srvLogout() { clearSession(); emit('auth-changed', { user: null }); }
+  function srvRaw(path, opts) { // возвращает {text, at} — «сырой» ответ без разбора (для больших справочников)
+    opts = opts || {};
+    var ses = getSession(), headers = {};
+    if (ses) headers['Authorization'] = 'Bearer ' + ses.token;
+    if (opts.body != null) headers['Content-Type'] = 'application/json';
+    return fetch(srvBase() + path, { method: opts.method || 'GET', headers: headers, body: opts.body }).then(function (res) {
+      if (res.status === 401) { clearSession(); emit('auth-required', {}); }
+      return res.text().then(function (t) {
+        if (!res.ok) { var m = 'HTTP ' + res.status; try { var j = JSON.parse(t); if (j.error) m += ' — ' + j.error; } catch (e) {} var er = new Error(m); er.status = res.status; throw er; }
+        return { text: t, at: res.headers.get('X-At') || '' };
+      });
+    });
+  }
+  function srvPassword(oldPw, newPw) {
+    return apiFetch('/api/password', { method: 'POST', body: JSON.stringify({ old: oldPw, new: newPw }) }).then(function (r) {
+      var ses = getSession();
+      if (r && r.token) { setSession({ token: r.token, user: r.user || (ses && ses.user), exp: r.exp || (ses && ses.exp) }); }
+      else if (ses && ses.user) { ses.user.mustChange = false; setSession(ses); }
+      return r;
+    });
+  }
+
   function apiFetch(path, opts) {
     var s = loadSettings();
     opts = opts || {};
     var headers = {};
     if (opts.body) headers['Content-Type'] = 'application/json';
-    if (s.apiToken) headers['Authorization'] = 'Bearer ' + s.apiToken;
+    var ses = getSession();
+    if (ses && ses.token) headers['Authorization'] = 'Bearer ' + ses.token;
+    else if (s.apiToken) headers['Authorization'] = 'Bearer ' + s.apiToken;
     var url = String(s.apiBase || '').replace(/\/+$/, '') + path;
     if (!s.apiBase) return Promise.reject(new Error('не задан адрес сервиса в настройках'));
     return fetch(url, {
@@ -124,7 +174,10 @@
             if (j && j.error) msg += ' — ' + j.error;
             else if (t) msg += ' — ' + t.slice(0, 160);
           } catch (e) { if (t) msg += ' — ' + t.slice(0, 160); }
-          if (res.status === 401) msg = 'неверный токен доступа (401)';
+          if (res.status === 401) {
+            if (ses && ses.token) { clearSession(); msg = 'нужно войти заново (401)'; emit('auth-required', {}); }
+            else msg = 'неверный токен доступа (401)';
+          }
           var err = new Error(msg); err.status = res.status; throw err;
         });
       }
@@ -800,6 +853,16 @@
     try { localStorage.setItem(K_NOM_CACHE, JSON.stringify(data)); } catch (e) {}
     return setNom(data);
   }
+  function nomExportText() { // справочник как есть (для сервера и резервной копии)
+    try { var raw = localStorage.getItem(K_NOM_CACHE); if (raw) return raw; } catch (e) {}
+    return NOM ? JSON.stringify(NOM) : '';
+  }
+  function nomImportText(text) {
+    var data = JSON.parse(text);
+    if (!data || !Array.isArray(data.tree)) throw new Error('Неверный формат номенклатуры');
+    try { localStorage.setItem(K_NOM_CACHE, text); } catch (e) { emit('storage-error', {}); }
+    return setNom(data);
+  }
   function nomIndex() { return NOM_INDEX; }
   function nomPath(code) {
     var out = []; if (!NOM_INDEX) return out;
@@ -1228,7 +1291,8 @@
     on: on,
     catalog: catalogAll, catalogMap: catalogMap, catalogSave: catalogSave, catalogSync: catalogSync,
     catalogResolve: catalogResolve, catalogFind: catalogFind, catalogPackRound: catalogPackRound,
-    invoiceDate: invoiceDate, isAutoNumber: isAutoNumber, stockSupport: true, nomLoad: nomLoad, nomLoadText: nomLoadText, nomIndex: nomIndex, nomPath: nomPath, nomUrl: nomUrl,
+    invoiceDate: invoiceDate, isAutoNumber: isAutoNumber, stockSupport: true, nomLoad: nomLoad, nomLoadText: nomLoadText, nomExportText: nomExportText, nomImportText: nomImportText,
+    server: { session: getSession, login: srvLogin, logout: srvLogout, raw: srvRaw, changePassword: srvPassword, setSession: setSession }, nomIndex: nomIndex, nomPath: nomPath, nomUrl: nomUrl,
     sizeM2: sizeM2,
     ROLE_DEFS: ROLE_DEFS, roleDefs: roleDefs, roleDef: roleDef, roleByLabel: roleByLabel,
     SR: { colors: SR_COLORS, designs: SR_DESIGNS },
