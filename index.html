@@ -306,6 +306,13 @@ table.inv td.res-cell{vertical-align:top}
 .cat-table .okv{color:#2e7d32;font-weight:800}
 .cat-table tr.low td{background:#fff6f5}
 .cat-table tr.low td.nm{box-shadow:inset 3px 0 0 #c00000}
+.flt-l{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#7a8a99;font-weight:700}
+.flt-l input{padding:7px 9px;border:1px solid #ccc;border-radius:8px;font:inherit;font-size:12.5px;width:132px;color:#1a1a2e;background:#fff}
+.flt-l input[type=number]{width:96px}
+.flt-cnt{font-size:12px;font-weight:700;color:#7a8a99}
+.lnk-ok{color:#2e7d32;font-weight:900;font-size:15px}
+.lnk-op{font-size:12px}
+#filters2{margin-top:-6px}
 </style>
 </head>
 <body>
@@ -316,6 +323,7 @@ table.inv td.res-cell{vertical-align:top}
     <div class="mgr">Менеджер
       <input type="text" id="mgrInput" placeholder="Имя менеджера" autocomplete="off">
     </div>
+    <button type="button" class="btn" id="ntfBell" title="Уведомления: клиент открыл ссылку или скачал счёт" style="margin-left:10px;position:relative">🔔<span id="ntfCnt" style="display:none;position:absolute;top:-7px;right:-7px;background:#c00000;color:#fff;border-radius:10px;font-size:11px;font-weight:800;padding:1px 6px"></span></button>
     <div class="badge" id="modeBadge">Хранилище: локально</div>
   </header>
 
@@ -368,6 +376,27 @@ table.inv td.res-cell{vertical-align:top}
       <option value="number-desc">По номеру ↓</option>
     </select>
   </section>
+  <section class="filters" id="filters2">
+    <select id="managerFilter"><option value="">Все менеджеры</option></select>
+    <select id="linkFilter">
+      <option value="">Ссылка клиенту: любая</option>
+      <option value="yes">Ссылка сформирована</option>
+      <option value="no">Ссылка не сформирована</option>
+      <option value="opened">Клиент открыл ссылку</option>
+      <option value="downloaded">Клиент скачал счёт</option>
+    </select>
+    <select id="deliveryFilter">
+      <option value="">Самовывоз и доставка</option>
+      <option value="pickup">Самовывоз</option>
+      <option value="delivery">Доставка</option>
+    </select>
+    <label class="flt-l">Дата с <input type="date" id="dateFrom"></label>
+    <label class="flt-l">по <input type="date" id="dateTo"></label>
+    <label class="flt-l">Сумма от <input type="number" id="sumFrom" min="0" step="any" placeholder="0"></label>
+    <label class="flt-l">до <input type="number" id="sumTo" min="0" step="any" placeholder="∞"></label>
+    <button type="button" class="btn" id="btnFltReset">Сбросить фильтры</button>
+    <span class="flt-cnt" id="fltCnt"></span>
+  </section>
 
   <section class="tablewrap">
     <table>
@@ -378,6 +407,7 @@ table.inv td.res-cell{vertical-align:top}
           <th>Контрагент</th>
           <th style="width:150px;text-align:right">Сумма с НДС</th>
           <th style="width:140px">Статус</th>
+          <th style="width:84px;text-align:center" title="Сформирована ли ссылка для клиента">Ссылка</th>
           <th style="width:150px">Доставка</th>
           <th style="width:150px">Склад</th>
           <th style="width:150px">Снабжение</th>
@@ -608,7 +638,8 @@ table.inv td.res-cell{vertical-align:top}
     <div class="sub" id="mSub"></div>
 
     <div class="mrow">
-      <div class="fld"><label for="mNumber">Номер</label><input type="text" id="mNumber"></div>
+      <div class="fld"><label for="mNumber">Номер счёта</label><input type="text" id="mNumber" placeholder="например 0123 или б.н."><div style="font-size:10.5px;color:#8a97a6;margin-top:3px">Можно ввести любой номер: порядок автонумерации не собьётся</div></div>
+      <div class="fld"><label for="mInvDate">Дата счёта</label><input type="date" id="mInvDate"></div>
       <div class="fld"><label for="mCreated">Создано</label><input type="text" id="mCreated" readonly></div>
       <div class="fld"><label for="mUpdated">Изменено</label><input type="text" id="mUpdated" readonly></div>
       <div class="fld"><label for="mManager">Менеджер</label><input type="text" id="mManager"></div>
@@ -745,6 +776,13 @@ table.inv td.res-cell{vertical-align:top}
         <select id="sMode"><option value="local">Локально (localStorage)</option><option value="api">Сервер (Cloudflare Worker)</option></select>
       </div>
     </div>
+
+    <div class="sect">Уведомления о действиях клиента</div>
+    <div class="mrow">
+      <div class="fld full"><label for="sNotifyNames">Кому показывать (имена менеджеров через запятую)</label><input type="text" id="sNotifyNames" placeholder="Вероника, Влад"></div>
+      <div class="fld"><label for="sNotifySound">Звук при новом событии</label><select id="sNotifySound"><option value="1">Да</option><option value="0">Нет</option></select></div>
+    </div>
+    <div class="hintline">Уведомление видит тот, чьё имя в поле «Менеджер» вверху страницы совпадает с одним из этого списка. Если список пустой, уведомления видят все.</div>
 
     <div class="sect">Формат номеров</div>
     <div class="mrow">
@@ -888,6 +926,22 @@ table.inv td.res-cell{vertical-align:top}
       '<div class="stat"><div class="lb">Выставлено счетов</div><div class="vl">' + (s.byStatus.invoiced || 0) + '</div></div>';
   }
 
+  function dayOf(r) { return r.series === 'invoice' ? CJ.invoiceDate(r) : String(CJ.invoiceDate({ createdAt: r.createdAt, status: 'sent' })); }
+  function dateOf(r) { return dayOf(r) + 'T12:00:00'; }
+  function linkCell(r) {
+    var c = r.client || {};
+    if (!c.url) return '<span style="color:#c9d0d8" title="Ссылка клиенту не формировалась">—</span>';
+    var t = 'Ссылка сформирована ' + fmtDateTime(c.sentAt || r.updatedAt) + (c.openedAt ? '. Клиент открыл ' + fmtDateTime(c.openedAt) : '') +
+      (c.opens > 1 ? '. Открытий: ' + c.opens + ', последнее ' + fmtDateTime(c.lastOpenedAt) : '') + (c.downloadedAt ? '. Скачал счёт ' + fmtDateTime(c.downloadedAt) : '');
+    return '<span class="lnk-ok" title="' + esc(t) + '">✓</span>' + (c.openedAt ? '<span class="lnk-op" title="' + esc(t) + '"> 👁' + (c.opens > 1 ? '<sup>' + c.opens + '</sup>' : '') + '</span>' : '') + (c.downloadedAt ? '<span class="lnk-op" title="' + esc(t) + '"> ⬇</span>' : '');
+  }
+  function fillManagerFilter() {
+    var sel = $('managerFilter'), cur0 = sel.value, set = {};
+    CJ.all().forEach(function (r) { if (!r.service && r.createdBy) set[r.createdBy] = 1; });
+    var names = Object.keys(set).sort();
+    sel.innerHTML = '<option value="">Все менеджеры</option>' + names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+    sel.value = names.indexOf(cur0) >= 0 ? cur0 : '';
+  }
   function filteredSorted() {
     var q = $('search').value.trim().toLowerCase();
     var st = $('statusFilter').value;
@@ -895,21 +949,37 @@ table.inv td.res-cell{vertical-align:top}
     var period = $('periodFilter').value;
     var sort = $('sortFilter').value;
 
+    var mg = $('managerFilter').value, lk = $('linkFilter').value, dl = $('deliveryFilter').value;
+    var df = $('dateFrom').value, dt = $('dateTo').value, sf = $('sumFrom').value, stt = $('sumTo').value;
     var list = CJ.all().filter(function (r) {
       if (r.service) return false;
       if (st && r.status !== st) return false;
       if (ser && r.series !== ser) return false;
-      if (!inPeriod(r.createdAt, period)) return false;
+      if (!inPeriod(dateOf(r), period)) return false;
+      if (mg && (r.createdBy || '') !== mg) return false;
+      var url = !!(r.client && r.client.url);
+      if (lk === 'yes' && !url) return false;
+      if (lk === 'no' && url) return false;
+      if (lk === 'opened' && !(r.client && r.client.openedAt)) return false;
+      if (lk === 'downloaded' && !(r.client && r.client.downloadedAt)) return false;
+      if (dl && ((r.deal && r.deal.delivery) || 'pickup') !== dl) return false;
+      var day = dayOf(r);
+      if (df && day < df) return false;
+      if (dt && day > dt) return false;
+      var tot = recTotal(r);
+      if (sf !== '' && tot < Number(sf)) return false;
+      if (stt !== '' && tot > Number(stt)) return false;
       return matchesSearch(r, q);
     });
+    var fc = $('fltCnt'); if (fc) fc.textContent = 'Найдено: ' + list.length;
 
     list.sort(function (a, b) {
       switch (sort) {
-        case 'date-asc': return String(a.createdAt).localeCompare(String(b.createdAt));
+        case 'date-asc': return dayOf(a).localeCompare(dayOf(b)) || String(a.createdAt).localeCompare(String(b.createdAt));
         case 'sum-desc': return recTotal(b) - recTotal(a);
         case 'sum-asc': return recTotal(a) - recTotal(b);
         case 'number-desc': return CJ.parseSeq(b.number) - CJ.parseSeq(a.number);
-        default: return String(b.createdAt).localeCompare(String(a.createdAt));
+        default: return dayOf(b).localeCompare(dayOf(a)) || String(b.createdAt).localeCompare(String(a.createdAt));
       }
     });
     return list;
@@ -939,10 +1009,11 @@ table.inv td.res-cell{vertical-align:top}
       var typeTag = r.series === 'kp' ? ' <span style="font-size:10px;color:#9aa1ac;font-weight:800">КП</span>' : '';
       return '<tr data-id="' + esc(r.id) + '">' +
         '<td class="numb">' + esc(r.number || '—') + typeTag + '</td>' +
-        '<td class="muted">' + fmtDate(r.createdAt) + '</td>' +
+        '<td class="muted">' + fmtDate(dateOf(r)) + '</td>' +
         '<td>' + name + cmt + '</td>' +
         '<td class="num">' + money(recTotal(r)) + '</td>' +
         '<td>' + statusPill(r.status) + '</td>' +
+        '<td style="text-align:center">' + linkCell(r) + '</td>' +
         '<td>' + (window.CubLog ? window.CubLog.cell(r) : '') + '</td>' +
         '<td>' + (window.CubLog ? window.CubLog.cellSh(r) : '') + '</td>' +
         '<td>' + (window.CubLog ? window.CubLog.cellSup(r) : '') + '</td>' +
@@ -959,6 +1030,7 @@ table.inv td.res-cell{vertical-align:top}
   }
 
   function render() {
+    fillManagerFilter();
     renderStats();
     renderTable();
     updateBackupWarn();
@@ -982,6 +1054,8 @@ table.inv td.res-cell{vertical-align:top}
       (cur.rooms && cur.rooms.length ? ' · помещений: ' + cur.rooms.length : '');
     $('mStatus').value = cur.status;
     $('mNumber').value = cur.number || '';
+    $('mInvDate').value = cur.series === 'invoice' ? CJ.invoiceDate(cur) : '';
+    $('mInvDate').closest('.fld').style.display = cur.series === 'invoice' ? '' : 'none';
     $('mCreated').value = fmtDateTime(cur.createdAt);
     $('mUpdated').value = fmtDateTime(cur.updatedAt);
     $('mManager').value = cur.createdBy || '';
@@ -1280,6 +1354,9 @@ table.inv td.res-cell{vertical-align:top}
   function collect() {
     cur.status = $('mStatus').value;
     cur.number = $('mNumber').value.trim();
+    var origRec = CJ.get(cur.id);
+    if (origRec && origRec.number !== cur.number) cur.numberManual = true;
+    if (cur.series === 'invoice' && $('mInvDate').value) cur.invoiceDate = $('mInvDate').value;
     cur.createdBy = $('mManager').value.trim() || CJ.manager();
     cur.comment = $('mComment').value.trim();
 
@@ -1623,6 +1700,8 @@ function refreshClientPayload(rec) {
     $('sManager').value = s.manager || '';
     $('sVat').value = Math.round(CJ.num(s.vatRate, 0.2) * 100);
     $('sYearReset').value = s.yearReset ? '1' : '0';
+    $('sNotifyNames').value = s.notifyNames == null ? '' : s.notifyNames;
+    $('sNotifySound').value = s.notifySound === false ? '0' : '1';
     $('sMode').value = s.mode || 'local';
     $('sFmtInvoice').value = (s.numberFormat && s.numberFormat.invoice) || '';
     $('sFmtKp').value = (s.numberFormat && s.numberFormat.kp) || '';
@@ -1642,6 +1721,8 @@ function refreshClientPayload(rec) {
       manager: $('sManager').value.trim() || 'Менеджер',
       vatRate: CJ.num($('sVat').value, 20) / 100,
       yearReset: $('sYearReset').value === '1',
+      notifyNames: $('sNotifyNames').value.trim(),
+      notifySound: $('sNotifySound').value === '1',
       mode: $('sMode').value,
       numberFormat: { invoice: $('sFmtInvoice').value.trim(), kp: $('sFmtKp').value.trim() },
       urls: {
@@ -1740,11 +1821,15 @@ var armstrongUrl = 'https://6471811-source.github.io/Cubica-armstrong/';
       notify('Настройки сброшены');
     });
 
-    ['search', 'statusFilter', 'seriesFilter', 'periodFilter', 'sortFilter'].forEach(function (id) {
+    ['search', 'statusFilter', 'seriesFilter', 'periodFilter', 'sortFilter', 'managerFilter', 'linkFilter', 'deliveryFilter', 'dateFrom', 'dateTo', 'sumFrom', 'sumTo'].forEach(function (id) {
       $(id).addEventListener('input', renderTable);
       $(id).addEventListener('change', renderTable);
     });
 
+    $('btnFltReset').addEventListener('click', function () {
+      ['search', 'statusFilter', 'seriesFilter', 'periodFilter', 'managerFilter', 'linkFilter', 'deliveryFilter', 'dateFrom', 'dateTo', 'sumFrom', 'sumTo'].forEach(function (id) { $(id).value = ''; });
+      $('sortFilter').value = 'date-desc'; renderTable();
+    });
     $('recsBody').addEventListener('click', function (e) {
       var tr = e.target.closest('tr[data-id]');
       if (!tr) return;
@@ -2042,7 +2127,7 @@ $('mStatus').addEventListener('change', function () {
       '<td><input type="text" class="r" data-cf="weightKg" value="' + fmtN(own.weightKg, 4) + '" placeholder="' + fmtN(inh('weightKg'), 4) + '"></td>' +
       '<td><input type="text" class="r" data-cf="volumeM3" value="' + fmtN(own.volumeM3, 6) + '" placeholder="' + fmtN(inh('volumeM3'), 6) + '"></td>' +
       '<td><input type="text" class="r" data-cf="lengthMm" value="' + fmtN(own.lengthMm, 0) + '" placeholder="' + fmtN(inh('lengthMm'), 0) + '"></td>' +
-      '<td><input type="text" data-cf="supplier" value="' + esc(own.supplier || '') + '" placeholder="' + esc(inh('supplier') || '') + '"></td>' +
+      '<td style="white-space:nowrap"><input type="text" list="supList" data-cf="supplier" style="width:calc(100% - 30px)" value="' + esc(own.supplier || '') + '" placeholder="' + esc(inh('supplier') || '') + '"><button type="button" class="btn sup-pick" title="Выбрать поставщика из контрагентов" style="padding:4px 6px;margin-left:3px">📇</button></td>' +
       '<td><input type="text" data-cf="note" value="' + esc(own.note || '') + '" placeholder="' + esc(inh('note') || '') + '"></td>' +
       '<td>' + (!catEmptySet(own) ? '<button type="button" class="cat-clr" data-clr="1" title="Убрать собственные настройки">✕</button>' : '') + '</td>' +
     '</tr>';
@@ -3542,6 +3627,125 @@ $('mStatus').addEventListener('change', function () {
   setTimeout(function () { var CJ = window.CubicaJournal; if (CJ && !CJ.stockSupport) toast('Файл journal-core.js на GitHub старый: остатки не читаются. Загрузите новый journal-core.js и обновите страницу (Ctrl+F5)', true); }, 2500);
   idbGet().then(function (d) { if (d && d.items) setData(d); else render(true); }, function () { render(true); });
 })();
+
+  (function () {
+    var dl = document.createElement('datalist'); dl.id = 'supList'; document.body.appendChild(dl);
+    var filled = false;
+    function fillDl() {
+      if (filled || !window.CubContr) return;
+      var n = window.CubContr.names(); if (!n.length) return; filled = true;
+      dl.innerHTML = n.map(function (x) { return '<option value="' + String(x).replace(/"/g, '&quot;') + '">'; }).join('');
+    }
+    document.addEventListener('focusin', function (e) { if (e.target && e.target.matches && e.target.matches('input[data-cf="supplier"]')) fillDl(); });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.sup-pick'); if (!b || !window.CubContr) return;
+      var inp = b.parentNode.querySelector('input[data-cf="supplier"]');
+      window.CubContr.pick(function (o) {
+        if (!o) return; inp.value = o.name || ''; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
+  })();
+
+  /* ===== Уведомления: клиент открыл ссылку / открыл повторно / скачал счёт ===== */
+  (function () {
+    var CJ = window.CubicaJournal; if (!CJ) return;
+    var K_SEQ = 'cj_ev_seq', K_N = 'cj_notifs', baseTitle = document.title, busy = false;
+    function $(id) { return document.getElementById(id); }
+    function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function names() { return String(CJ.settings().notifyNames || '').split(/[,;]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean); }
+    function isRecipient() {
+      var ns = names(); if (!ns.length) return true;
+      var m = String(CJ.manager() || '').trim().toLowerCase(); if (!m) return false;
+      return ns.some(function (n) { return m.indexOf(n) >= 0 || n.indexOf(m) >= 0; });
+    }
+    function load() { try { return JSON.parse(localStorage.getItem(K_N) || '[]'); } catch (e) { return []; } }
+    function store(a) { try { localStorage.setItem(K_N, JSON.stringify(a.slice(-100))); } catch (e) {} }
+    var TXT = { open: 'открыл ссылку', reopen: 'открыл ссылку повторно', download: 'скачал счёт' };
+    var ICO = { open: '👁', reopen: '🔁', download: '⬇' };
+    function hhmm(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+    function beep() {
+      if (CJ.settings().notifySound === false) return;
+      try { var C = window.AudioContext || window.webkitAudioContext, a = new C(), o = a.createOscillator(), g = a.createGain();
+        o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.18); } catch (e) {}
+    }
+    function badge() {
+      var n = isRecipient() ? load().filter(function (x) { return !x.read; }).length : 0;
+      var c = $('ntfCnt'); c.style.display = n ? 'block' : 'none'; c.textContent = n;
+      $('ntfBell').style.display = isRecipient() ? '' : 'none';
+      document.title = (n ? '(' + n + ') ' : '') + baseTitle;
+    }
+    var panel = document.createElement('div');
+    panel.style.cssText = 'display:none;position:fixed;top:58px;right:16px;width:380px;max-width:94vw;max-height:70vh;overflow:auto;background:#fff;border:1px solid #d6dde5;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.22);z-index:4500;font-size:13px';
+    document.body.appendChild(panel);
+    var stack = document.createElement('div');
+    stack.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:4600;display:flex;flex-direction:column;gap:8px;max-width:340px';
+    document.body.appendChild(stack);
+    function drawPanel() {
+      var a = load().slice().reverse();
+      panel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eef1f4;font-weight:800">Действия клиентов<button type="button" class="btn" id="ntfAll" style="padding:4px 10px;font-size:12px">Отметить прочитанными</button></div>' +
+        (a.length ? a.map(function (x) {
+          return '<div data-n="' + x.n + '" data-rec="' + esc(x.rec) + '" style="padding:10px 14px;border-bottom:1px solid #f1f4f7;cursor:pointer;' + (x.read ? 'opacity:.55' : 'background:#fff8f0') + '">' +
+            '<div style="font-weight:700">' + ICO[x.type] + ' ' + esc(x.who) + ' ' + TXT[x.type] + '</div>' +
+            '<div style="color:#7a8a99;font-size:12px">Счёт ' + esc(x.num) + ' · ' + hhmm(x.at) + '</div></div>';
+        }).join('') : '<div style="padding:18px 14px;color:#7a8a99">Пока ничего нет</div>');
+    }
+    function openRec(id) {
+      var b = document.querySelector('#recsBody tr[data-id="' + id + '"] [data-act="open"]');
+      if (!b) { var s = $('search'); if (s) { s.value = ''; s.dispatchEvent(new Event('input')); } b = document.querySelector('#recsBody tr[data-id="' + id + '"] [data-act="open"]'); }
+      if (b) b.click();
+    }
+    $('ntfBell').addEventListener('click', function (e) { e.stopPropagation(); drawPanel(); panel.style.display = panel.style.display === 'block' ? 'none' : 'block'; });
+    document.addEventListener('click', function (e) { if (panel.style.display === 'block' && !panel.contains(e.target) && !$('ntfBell').contains(e.target)) panel.style.display = 'none'; });
+    panel.addEventListener('click', function (e) {
+      if (e.target.id === 'ntfAll') { store(load().map(function (x) { x.read = true; return x; })); drawPanel(); badge(); return; }
+      var it = e.target.closest('[data-n]'); if (!it) return;
+      var a = load(); a.forEach(function (x) { if (String(x.n) === it.getAttribute('data-n')) x.read = true; }); store(a); badge();
+      panel.style.display = 'none'; openRec(it.getAttribute('data-rec'));
+    });
+    function popup(x) {
+      var d = document.createElement('div');
+      d.style.cssText = 'background:#1a1a2e;color:#fff;border-radius:10px;padding:11px 14px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:13px;cursor:pointer;border-left:4px solid #c00000';
+      d.innerHTML = '<b>' + ICO[x.type] + ' ' + esc(x.who) + '</b> ' + TXT[x.type] + '<div style="opacity:.7;font-size:12px">Счёт ' + esc(x.num) + '</div>';
+      d.onclick = function () { d.remove(); openRec(x.rec); };
+      stack.appendChild(d); setTimeout(function () { d.remove(); }, 9000);
+    }
+    function applyEvents(evs) {
+      var fresh = [], changed = false, a = load();
+      evs.forEach(function (ev) {
+        var rec = CJ.get(ev.rec); if (!rec) return;
+        rec.client = rec.client || {};
+        if (ev.type === 'open' || ev.type === 'reopen') {
+          if (!rec.client.openedAt) rec.client.openedAt = ev.at;
+          rec.client.lastOpenedAt = ev.at; rec.client.opens = (rec.client.opens || 0) + 1;
+        } else if (ev.type === 'download') rec.client.downloadedAt = ev.at;
+        CJ.save(rec, { assignNumber: false }); changed = true;
+        var x = { n: ev.n, rec: ev.rec, type: ev.type, at: ev.at, num: rec.number || '—', who: (rec.contractor && rec.contractor.name) || 'Клиент', read: false };
+        a.push(x); fresh.push(x);
+      });
+      if (!changed) return;
+      store(a);
+      var s = $('search'); if (s) s.dispatchEvent(new Event('input'));
+      if (isRecipient() && fresh.length) { fresh.slice(-4).forEach(popup); beep(); }
+      badge();
+    }
+    function poll() {
+      var base = String(CJ.settings().apiBase || '').replace(/\/+$/, ''); if (!base || busy) return;
+      var seq = localStorage.getItem(K_SEQ), first = seq === null;
+      busy = true;
+      fetch(base + '/events?after=' + (first ? 999999999 : Number(seq)))
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          busy = false;
+          if (typeof j.seq === 'number') localStorage.setItem(K_SEQ, String(j.seq));
+          if (!first && j.events && j.events.length) applyEvents(j.events);
+        }).catch(function () { busy = false; });
+    }
+    badge(); poll();
+    setInterval(poll, 30000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+    $('mgrInput').addEventListener('change', function () { setTimeout(badge, 50); });
+    var sv = $('btnSetSave'); if (sv) sv.addEventListener('click', function () { setTimeout(badge, 50); });
+  })();
 </script>
 </body>
 </html>
