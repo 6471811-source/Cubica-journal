@@ -14,6 +14,8 @@
     apiBase: 'https://cubica-kp-15ab.6471811.workers.dev',
     apiToken: '',
     manager: '',
+    notifyNames: 'Вероника, Влад',
+    notifySound: true,
     vatRate: 0.20,
     currency: 'BYN',
     yearReset: true,
@@ -24,7 +26,7 @@
       kp:      'https://6471811-source.github.io/cubica-kp/',
       nomenclature: 'https://6471811-source.github.io/Cubica-nomenclature/nomenclature.xml'
     },
-    numberFormat: { invoice: 'СЧ-{YYYY}-{NNNN}', kp: 'КП-{YYYY}-{NNNN}' }
+    numberFormat: { invoice: '{NNNN}', kp: 'КП-{YYYY}-{NNNN}' }
   };
 
   var COMPANY = { /* ... оставляем как было ... */ };
@@ -65,6 +67,7 @@
         }
       }
     } catch (e) {}
+    if (s.numberFormat && s.numberFormat.invoice === 'СЧ-{YYYY}-{NNNN}') s.numberFormat.invoice = '{NNNN}';
     if (!s.manager) s.manager = 'Менеджер';
     return s;
   }
@@ -209,7 +212,7 @@
     return m ? parseInt(m[1], 10) : 0;
   }
   function parseYear(number) {
-    var m = String(number || '').match(/(20\d{2})/);
+    var m = String(number || '').match(/(?:^|[^\d])(20\d{2})-/);
     return m ? parseInt(m[1], 10) : null;
   }
   function formatNumber(series, seq, year) {
@@ -222,6 +225,20 @@
       .replace('{NNN}', pad(seq, 3))
       .replace('{NN}', pad(seq, 2));
   }
+  function isAutoNumber(series, number) {
+    number = String(number || '').trim();
+    if (series === 'kp') return /^КП-\d{4}-\d+$/.test(number);
+    return /^(СЧ-\d{4}-)?\d{3,5}$/.test(number);
+  }
+  function localDay(iso) {
+    var d = iso ? new Date(iso) : new Date(); if (isNaN(d.getTime())) d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2);
+  }
+  function invoiceDate(rec) { // дата выставления счёта (ГГГГ-ММ-ДД)
+    if (!rec) return localDay();
+    if (rec.invoiceDate) return rec.invoiceDate;
+    return rec.status && rec.status !== 'draft' ? localDay(rec.createdAt) : localDay();
+  }
   function nextNumber(series, opts) {
     opts = opts || {};
     var s = loadSettings();
@@ -231,7 +248,8 @@
     for (var i = 0; i < list.length; i++) {
       var r = list[i];
       if (series && r.series !== series) continue;
-      if (s.yearReset && parseYear(r.number) !== null && parseYear(r.number) !== year) continue;
+      if (r.service || r.numberManual || !isAutoNumber(r.series, r.number)) continue; // ручные номера («б.н.», «15/2») порядок не сбивают
+      if (s.yearReset && /\{YYYY\}|\{YY\}/.test((s.numberFormat && s.numberFormat[series]) || '') && parseYear(r.number) !== null && parseYear(r.number) !== year) continue;
       var q = parseSeq(r.number);
       if (q > max) max = q;
     }
@@ -290,6 +308,9 @@
     if (!rec.number && opts.assignNumber !== false) rec.number = nextNumber(rec.series);
     var idx = -1;
     for (var i = 0; i < list.length; i++) if (list[i].id === rec.id) { idx = i; break; }
+    if (rec.series === 'invoice' && !rec.invoiceDate && rec.status && rec.status !== 'draft') {
+      rec.invoiceDate = (idx >= 0 && list[idx].status && list[idx].status !== 'draft') ? localDay(rec.createdAt) : localDay();
+    }
     if (idx >= 0) list[idx] = rec; else list.push(rec);
     if (!writeRecords(list)) {
       emit('storage-error', { id: rec.id, message: STORAGE_ERROR });
@@ -463,7 +484,7 @@
       r: num(meta.rotation || first.rotation),
       rows: finalRows,
       price: totals.total, subtotal: totals.subtotal, vat: totals.vat,
-      currency: s.currency, invoiceNumber: rec.number,
+      currency: s.currency, invoiceNumber: rec.number, invoiceDate: invoiceDate(rec),
       deal: clone(rec.deal), buyer: clone(rec.contractor),
       company: COMPANY, manager: rec.createdBy || s.manager,
       phone: COMPANY.phone,
@@ -1207,7 +1228,7 @@
     on: on,
     catalog: catalogAll, catalogMap: catalogMap, catalogSave: catalogSave, catalogSync: catalogSync,
     catalogResolve: catalogResolve, catalogFind: catalogFind, catalogPackRound: catalogPackRound,
-    stockSupport: true, nomLoad: nomLoad, nomLoadText: nomLoadText, nomIndex: nomIndex, nomPath: nomPath, nomUrl: nomUrl,
+    invoiceDate: invoiceDate, isAutoNumber: isAutoNumber, stockSupport: true, nomLoad: nomLoad, nomLoadText: nomLoadText, nomIndex: nomIndex, nomPath: nomPath, nomUrl: nomUrl,
     sizeM2: sizeM2,
     ROLE_DEFS: ROLE_DEFS, roleDefs: roleDefs, roleDef: roleDef, roleByLabel: roleByLabel,
     SR: { colors: SR_COLORS, designs: SR_DESIGNS },
