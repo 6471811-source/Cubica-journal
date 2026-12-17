@@ -314,9 +314,153 @@ table.inv td.res-cell{vertical-align:top}
 .lnk-ok{color:#2e7d32;font-weight:900;font-size:15px}
 .lnk-op{font-size:12px}
 #filters2{margin-top:-6px}
+/* ============ ЗАСТАВКА ============ */
+#splash{position:fixed;inset:0;z-index:9999;background:#f8f6f2;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s ease,visibility .8s ease}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#splash .logo-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8f6f2}
+#splash .logo-wrap svg{display:block;width:100%;height:100%;transform-origin:center center;transform:translateX(8vw) scale(1.15);opacity:0}
+#splash .logo-wrap svg.play{animation:zoomOut 3s cubic-bezier(.1,.9,.35,1) forwards}
+@keyframes zoomOut{0%{transform:translateX(8vw) scale(1.15);opacity:0}15%{opacity:1}100%{transform:translateX(8vw) scale(1);opacity:1}}
+#splash .sign-anim .st0,#splash .sign-anim .st1 polygon,#splash .sign-anim .st2 polygon{transform-box:fill-box;transform-origin:center}
+@keyframes flyFromTopRight{0%{transform:translate(900px,-900px);opacity:0}5%{opacity:1}100%{transform:translate(0,0);opacity:1}}
+@keyframes flyFromBottomLeft{0%{transform:translate(-900px,900px);opacity:0}5%{opacity:1}100%{transform:translate(0,0);opacity:1}}
+#splash .logo-wrap svg.play .sign-anim .tr{animation:flyFromTopRight 3.5s cubic-bezier(.1,.9,.35,1) both}
+#splash .logo-wrap svg.play .sign-anim .bl{animation:flyFromBottomLeft 3.5s cubic-bezier(.1,.9,.35,1) both}
+#splash .logo-wrap svg.play .sign-anim .d0{animation-delay:0s}
+#splash .logo-wrap svg.play .sign-anim .d1{animation-delay:.05s}
+#splash .logo-wrap svg.play .sign-anim .d2{animation-delay:.1s}
+#splash .logo-wrap svg.play .sign-anim .d3{animation-delay:.15s}
+#splash .logo-wrap svg.play .sign-anim .d4{animation-delay:.2s}
+#splash .logo-wrap svg.play .sign-anim .d5{animation-delay:.25s}
+#splash .logo-wrap svg.play .sign-anim .d6{animation-delay:.3s}
+#splash .logo-wrap svg.play .sign-anim .d7{animation-delay:.35s}
+#splash .logo-wrap svg.play .sign-anim .d8{animation-delay:.4s}
+#splash .text-anim path{opacity:0}
+#splash .logo-wrap svg.play .text-anim .b1{animation:letterReveal 1.6s cubic-bezier(.3,0,.05,1) 3.2s forwards}
+#splash .logo-wrap svg.play .text-anim .b2{animation:letterReveal 1.6s cubic-bezier(.3,0,.05,1) 3.35s forwards}
+#splash .logo-wrap svg.play .text-anim .b3{animation:letterReveal 1.6s cubic-bezier(.3,0,.05,1) 3.5s forwards}
+#splash .logo-wrap svg.play .text-anim .b4{animation:letterReveal 1.6s cubic-bezier(.3,0,.05,1) 3.65s forwards}
+#splash .logo-wrap svg.play .text-anim .b5{animation:letterReveal 1.6s cubic-bezier(.3,0,.05,1) 3.8s forwards}
+#splash .logo-wrap svg.play .text-anim .b6{animation:letterReveal 1.6s cubic-bezier(.3,0,.05,1) 3.95s forwards}
+#splash .logo-wrap svg.play .text-anim .slogan{animation:letterReveal 1.8s cubic-bezier(.3,0,.05,1) 4.3s forwards}
+@keyframes letterReveal{0%{opacity:0;filter:blur(20px)}20%{opacity:.15;filter:blur(15px)}45%{opacity:.45;filter:blur(9px)}75%{opacity:.8;filter:blur(3px)}100%{opacity:1;filter:blur(0)}}
+
+/* ===== серверный режим: вход, шапка, копия ===== */
+#loginOv{position:fixed;inset:0;z-index:9000;background:#f3f6f9;display:none;align-items:center;justify-content:center;padding:16px}
+#loginOv.open{display:flex}
+#loginOv .lbox,#pwOv .lbox{background:#fff;border:1px solid #dde4ec;border-radius:14px;padding:26px 26px 20px;width:100%;max-width:340px;box-shadow:0 10px 40px rgba(20,40,70,.12)}
+#loginOv .lbrand{font-weight:800;font-size:22px;letter-spacing:.14em;color:#17314f;margin-bottom:16px}
+#loginOv .lbrand span{display:block;font-size:12px;letter-spacing:.04em;font-weight:600;color:#6b7a8c;margin-top:2px}
+#loginOv label,#pwOv label{display:block;font-size:12px;font-weight:700;color:#4a5a6c;margin:10px 0 4px}
+#loginOv input,#pwOv input{width:100%;padding:10px 12px;border:1px solid #c9d3de;border-radius:9px;font:inherit;font-size:15px}
+#lgErr,#pwErr{color:#c62828;font-size:13px;min-height:18px;margin-top:8px}
+#loginOv .btn,#pwOv .btn{width:100%;justify-content:center;margin-top:8px}
+#pwOv{position:fixed;inset:0;z-index:8900;background:rgba(15,30,50,.45);display:none;align-items:center;justify-content:center;padding:16px}
+#pwOv.open{display:flex}
+#pwOv h3{margin:0 0 4px;font-size:17px;color:#17314f}
+#pwOv .pwnote{font-size:13px;color:#6b7a8c}
+.srvbar{display:none;align-items:center;gap:6px;margin-left:10px}
+body.srv .srvbar.on{display:inline-flex}
+body.srv #staffBox,body.srv #staffHint,body.srv #staffBtns{display:none}
+#srvUsersBox,#srvDataBox{display:none}
+body.srv.srv-admin #srvUsersBox{display:block}
+.su{border:1px solid #e1e7ee;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.su-h{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:8px}
+.su-h input{padding:7px 10px;border:1px solid #ccc;border-radius:8px;font:inherit;min-width:0}
+.su-o{display:flex;gap:14px;font-size:12.5px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+.su-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 10px}
+.su-g label,.su-o label{font-size:12.5px;display:flex;gap:6px;align-items:flex-start;cursor:pointer}
+#srvToast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9500;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:700;color:#fff;background:#2e7d32;display:none;max-width:90vw}
+#srvToast.err{background:#c62828}
+@media(max-width:640px){.su-h{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
+<div id="splash">
+  <div class="logo-wrap">
+    <svg id="logoSvg" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 316.2 113.2335483871" preserveAspectRatio="xMidYMid meet" xml:space="preserve">
+    <style type="text/css">
+      #splash .st0{fill:#e10004;}
+      #splash .st1{opacity:0.3;}
+      #splash .st2{opacity:0.6;}
+      #splash .title{fill:#000000;}
+      #splash .slogan{fill:#5f6a69;}
+    </style>
+    <g class="sign-anim">
+      <g transform="scale(4.541935483871) translate(0, 0)">
+        <g>
+          <polygon class="st0 tr d0" points="5.1,16.3 15,6.4 13.7,5.2 2.7,16.3"/>
+          <polygon class="st0 bl d5" points="13.1,16.3 15.5,16.3 14.3,15"/>
+          <polygon class="st0 bl d4" points="12.6,13.3 9.6,16.3 12.1,16.3 13.8,14.5"/>
+          <polygon class="st0 bl d3" points="6.1,16.3 8.6,16.3 12.1,12.8 10.8,11.6"/>
+          <polygon class="st0 tr d1" points="0,16.3 1.7,16.3 13.2,4.7 12,3.5 0,15.5"/>
+          <polygon class="st0 tr d2" points="0,7.5 6.3,1.2 5.1,0 0,5.1"/>
+          <polygon class="st0 tr d0" points="0,4.1 2.8,1.2 1.6,0 0,1.6"/>
+          <polygon class="st0 tr d2" points="0,11 9.8,1.2 8.5,0 0,8.5"/>
+          <polygon class="st0 tr d1" points="0,14.5 11.5,3 10.3,1.7 0,12"/>
+          <g class="st1">
+            <polygon class="tr d0" points="5.1,16.3 15,6.4 13.7,5.2 2.7,16.3"/>
+            <polygon class="tr d1" points="0,16.3 1.7,16.3 13.2,4.7 12,3.5 0,15.5"/>
+            <polygon class="tr d2" points="0,11 9.8,1.2 8.5,0 0,8.5"/>
+            <polygon class="tr d1" points="0,14.5 11.5,3 10.3,1.7 0,12"/>
+          </g>
+          <g class="st2">
+            <polygon class="bl d5" points="13.1,16.3 15.5,16.3 14.3,15"/>
+            <polygon class="bl d4" points="12.6,13.3 9.6,16.3 12.1,16.3 13.8,14.5"/>
+            <polygon class="bl d3" points="6.1,16.3 8.6,16.3 12.1,12.8 10.8,11.6"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g class="text-anim">
+      <g transform="scale(0.04150390625) translate(2004.6305882353, 1132.8276888046)">
+        <path transform="translate(0,0) rotate(180) scale(-1, 1)" class="title b1" d="M453 213l42 0.00195312h71h40h54v-62v-70c0 -6.66699 -0.333008 -13 -1 -19s-2.33398 -11.667 -5.00098 -17c-4.66699 -10 -11.334 -18.333 -20.001 -25c-9.33301 -6.66699 -20 -11.667 -32 -15c-7.33301 -2 -15.166 -3.33301 -23.499 -4s-17.166 -1 -26.499 -1h-398h-8 h-22c-8.66699 0 -17 0.333008 -25 1s-15.667 2 -23 4c-7.33301 1.33301 -13.5 3.33301 -18.5 6s-9.83301 5.66699 -14.5 9s-8.5 7.16602 -11.5 11.499s-5.83301 8.83301 -8.5 13.5c-4.66699 12 -7 24 -7 36v16v14v504c0 12 2.33301 24 7 36 c2.66699 4.66699 5.5 9.16699 8.5 13.5s6.83301 8.16602 11.5 11.499s9.5 6.33301 14.5 9s11.167 4.66699 18.5 6c7.33301 2 15 3.33301 23 4s16.333 1 25 1h18h27h363h20c9.33301 0 18.166 -0.333008 26.499 -1s16.166 -2 23.499 -4c12 -2.66699 22.667 -7.66699 32 -15 c8.66699 -6.66699 15.334 -15 20.001 -25c2.66699 -5.33301 4.33398 -11 5.00098 -17s1 -12.333 1 -19v-16v-14v-12v-11v-34v-21v-9v-15h-44h-69h-40h-54v38v39h-231v-43v-60v-134v-188h18h171h18h24v35v43z"/>
+        <path transform="translate(740,0) rotate(180) scale(-1, 1)" class="title b2" d="M453 170l-4 526.001h211v-615c0 -6.66699 -0.333008 -13 -1 -19s-2.33398 -11.667 -5.00098 -17c-4.66699 -10 -11.334 -18.333 -20.001 -25c-9.33301 -6.66699 -20 -11.667 -32 -15c-7.33301 -2 -15.166 -3.33301 -23.499 -4s-17.166 -1 -26.499 -1h-398h-8h-22 c-8.66699 0 -17 0.333008 -25 1s-15.667 2 -23 4c-7.33301 1.33301 -13.5 3.33301 -18.5 6s-9.83301 5.66699 -14.5 9s-8.5 7.16602 -11.5 11.499s-5.83301 8.83301 -8.5 13.5c-4.66699 12 -7 24 -7 36v16v599h198l8 -561h18h171h18h24v35z"/>
+        <path transform="translate(1454,0) rotate(180) scale(-1, 1)" class="title b3" d="M19 0l-3.00195 695.999h455c18 0 34.167 -1.5 48.5 -4.5s27.5 -9.5 39.5 -19.5c10.667 -8.66699 16.667 -18.834 18 -30.501s2 -21.5 2 -29.5v-122c0 -6 0.166992 -12.833 0.5 -20.5s-0.333984 -15.167 -2.00098 -22.5s-4.66699 -14.5 -9 -21.5 s-11.166 -13.167 -20.499 -18.5l-43.5 -23.5c-11.667 -6.33301 -23.167 -12.166 -34.5 -17.499c16.667 -6.66699 32.334 -12.5 47.001 -17.5s27.334 -11.833 38.001 -20.5c6 -4 10.667 -9 14 -15s6 -12.5 8 -19.5s3.33301 -14 4 -21s1 -12.833 1 -17.5v-121v-15v-10v-27 c0 -27.333 -9 -47.666 -27 -60.999c-16 -14 -43 -21 -81 -21h-189h-266zM220.998 424.999h44h110v29v53v53h-154v-45v-90zM220.998 134.999h65h88v32c0 12 0.333008 25.333 1 40v102c-16 -0.666992 -37 -0.666992 -63 0h-44h-47v-33v-40v-101z"/>
+        <path transform="translate(2116,0) rotate(180) scale(-1, 1)" class="title b4" d="M16 0v696h230l2 -696h-98h-134z"/>
+        <path transform="translate(2417,0) rotate(180) scale(-1, 1)" class="title b5" d="M453 213l42 0.00195312h71h40h54v-62v-70c0 -6.66699 -0.333008 -13 -1 -19s-2.33398 -11.667 -5.00098 -17c-4.66699 -10 -11.334 -18.333 -20.001 -25c-9.33301 -6.66699 -20 -11.667 -32 -15c-7.33301 -2 -15.166 -3.33301 -23.499 -4s-17.166 -1 -26.499 -1h-398h-8 h-22c-8.66699 0 -17 0.333008 -25 1s-15.667 2 -23 4c-7.33301 1.33301 -13.5 3.33301 -18.5 6s-9.83301 5.66699 -14.5 9s-8.5 7.16602 -11.5 11.499s-5.83301 8.83301 -8.5 13.5c-4.66699 12 -7 24 -7 36v16v14v504c0 12 2.33301 24 7 36 c2.66699 4.66699 5.5 9.16699 8.5 13.5s6.83301 8.16602 11.5 11.499s9.5 6.33301 14.5 9s11.167 4.66699 18.5 6c7.33301 2 15 3.33301 23 4s16.333 1 25 1h18h27h363h20c9.33301 0 18.166 -0.333008 26.499 -1s16.166 -2 23.499 -4c12 -2.66699 22.667 -7.66699 32 -15 c8.66699 -6.66699 15.334 -15 20.001 -25c2.66699 -5.33301 4.33398 -11 5.00098 -17s1 -12.333 1 -19v-16v-14v-12v-11v-34v-21v-9v-15h-44h-69h-40h-54v38v39h-231v-43v-60v-134v-188h18h171h18h24v35v43z"/>
+        <path transform="translate(3157,0) rotate(180) scale(-1, 1)" class="title b6" d="M254 116l-4.00098 -20l-6.5 -33.5c-2.33301 -12.333 -4.5 -24.333 -6.5 -36s-3.66699 -20.5 -5 -26.5h-216v2l204 694h235l204 -694v-2h-216l-8 48.5c-3.33301 19.667 -7.66602 42.167 -12.999 67.5h-168zM283.999 232h106.998l-22.5 100.5l-30.5 139.5 c-3.33301 -13.333 -6.66602 -28.333 -9.99902 -45s-7.66602 -35 -12.999 -55z"/>
+      </g>
+      <g transform="scale(0.016) translate(5200, 4326.0483870968)">
+        <path transform="translate(0,0) rotate(180) scale(-1, 1)" class="slogan" d="M707 337q0 73 -23 103t-79 30q-34 0 -63 -16t-47 -42q1 -31 2 -64.5t1 -68.5v-279h-106v293q0 43 -2.5 76.5t-12 55.5t-27.5 33.5t-49 11.5q-35 0 -64 -14.5t-50 -38.5v-417h-110v416q0 27 -7.5 41t-25.5 14q-8 0 -11.5 -1t-8.5 -1q0 -1 -1 10t-3 25l-4 36q11 5 24.5 8.5 t29.5 3.5q30 0 51.5 -9.5t30.5 -39.5q32 26 73 41t80 15q43 0 82 -14t66 -52q34 29 74.5 48t90.5 19q60 0 97.5 -19.5t59.5 -49t30 -64.5t8 -66v-188q0 -28 1 -45.5t5 -28t11 -14.5t18 -4q7 0 15 1t19 3l11 -80q-20 -6 -39 -9.5t-36 -3.5q-26 0 -46.5 8.5t-34.5 28.5 t-22 52.5t-8 79.5v176v0z"/>
+        <path transform="translate(908,0) rotate(180) scale(-1, 1)" class="slogan" d="M35 320q0 77 21 124t55 72.5t76.5 34t85.5 8.5q42 0 84.5 -8.5t76 -34t55 -72.5t21.5 -123v-101q0 -75 -20 -120.5t-53 -69.5t-76 -31.5t-89 -7.5q-45 0 -88 7.5t-76 31t-53 68.5t-20 120v102zM145 231q0 -53 11.5 -83.5t29.5 -47t40.5 -21t45.5 -4.5q22 0 45 4.5 t41.5 20.5t30.5 46.5t12 83.5v84q0 52 -12.5 84t-31 48.5t-41 22t-43.5 5.5t-44 -5.5t-41.5 -22.5t-30.5 -48.5t-12 -83.5v-83z"/>
+        <path transform="translate(1453,0) rotate(180) scale(-1, 1)" class="slogan" d="M340 685v85h184v-643q0 -28 8 -39t24 -11q8 0 18 1t22 6l9 -68l-34 -12q-20 -7 -41 -7q-27 0 -45 7t-33 24q-27 -15 -66 -27t-108 -12q-39 0 -79.5 8.5t-72.5 34.5t-52.5 73.5t-20.5 125.5v58q0 83 17.5 135.5t48 82.5t71 41t85.5 11q59 0 92 -12t46 -23v161h-73z M413 439q-19 12 -50 21.5t-66 9.5q-30 0 -55 -7.5t-43 -29t-27.5 -60t-9.5 -100.5q0 -63 8.5 -102t25 -60.5t41 -28.5t56.5 -7q48 0 74.5 9.5t45.5 19.5v335z"/>
+        <path transform="translate(2077,0) rotate(180) scale(-1, 1)" class="slogan" d="M306 -11q-44 0 -89.5 11.5t-83 41t-61.5 79t-24 125.5v80q0 76 23 122t59.5 71t81 32.5t86.5 7.5q41 0 81.5 -9t72.5 -33.5t51.5 -68t19.5 -113.5q0 -24 -1.5 -49t-5.5 -42h-362q0 -47 14.5 -79t36.5 -51t47.5 -27t47.5 -8q61 0 100.5 5t72.5 12l29 -73 q-37 -17 -88.5 -25.5t-107.5 -8.5zM292 477q-25 0 -49 -4.5t-43 -21t-31 -48t-13 -84.5h254q5 7 6 15t1 22q-1 33 -12 56t-28 37.5t-39 21t-46 6.5z"/>
+        <path transform="translate(2642,0) rotate(180) scale(-1, 1)" class="slogan" d="M426 427l-77 -6l-5 41q-19 0 -42 -2.5t-43 -10t-33.5 -21t-13.5 -35.5v-393h-111v444l-66 -5l-3 78q30 11 64.5 18t71.5 12v-52q26 29 61.5 46.5t91.5 17.5q24 0 50 -2.5t55 -8.5v-121z"/>
+        <path transform="translate(3092,0) rotate(180) scale(-1, 1)" class="slogan" d="M433 337q0 73 -27.5 103t-84.5 30q-42 0 -81 -17.5t-55 -52.5v-400h-111v416q0 27 -7.5 41t-25.5 14q-8 0 -12.5 -1t-9.5 -1l-6 71q17 6 37.5 9t39.5 0t34.5 -14t22.5 -32q35 33 84 45t103 12q60 0 99.5 -19.5t63 -49t33 -64.5t9.5 -66v-188q0 -36 2 -55.5t9.5 -28t21 -8 t36.5 3.5l11 -80q-41 -12 -75 -11t-58.5 17t-38.5 48t-14 82v196v0z"/>
+        <path transform="translate(4012,0) rotate(180) scale(-1, 1)" class="slogan" d="M389 391l-3 61q-20 11 -48 14.5t-51 3.5q-21 0 -43.5 -5t-41.5 -21.5t-31.5 -48t-12.5 -83.5v-77q0 -54 12.5 -85t31 -47t40.5 -20.5t42 -4.5q59 0 100.5 8t77.5 20l26 -82q-37 -18 -92.5 -26t-112.5 -8q-45 0 -87 8t-74.5 32.5t-52.5 70t-20 121.5v102q0 75 21 121 t55 71.5t76.5 34t84.5 8.5q33 0 57.5 -1.5t45.5 -4.5t42 -7.5t47 -10.5l-13 -144h-76z"/>
+        <path transform="translate(4538,0) rotate(180) scale(-1, 1)" class="slogan" d="M306 -11q-44 0 -89.5 11.5t-83 41t-61.5 79t-24 125.5v80q0 76 23 122t59.5 71t81 32.5t86.5 7.5q41 0 81.5 -9t72.5 -33.5t51.5 -68t19.5 -113.5q0 -24 -1.5 -49t-5.5 -42h-362q0 -47 14.5 -79t36.5 -51t47.5 -27t47.5 -8q61 0 100.5 5t72.5 12l29 -73 q-37 -17 -88.5 -25.5t-107.5 -8.5zM292 477q-25 0 -49 -4.5t-43 -21t-31 -48t-13 -84.5h254q5 7 6 15t1 22q-1 33 -12 56t-28 37.5t-39 21t-46 6.5z"/>
+        <path transform="translate(5103,0) rotate(180) scale(-1, 1)" class="slogan" d="M223 551v-465h46v-86h-202v86h45v378h-73v87h184zM78 690q0 33 21 49t53 16q31 0 52.5 -15t21.5 -50t-21.5 -50.5t-52.5 -15.5q-32 0 -53 15t-21 51z"/>
+        <path transform="translate(5419,0) rotate(180) scale(-1, 1)" class="slogan" d="M9 683v87h184v-646q0 -54 7 -87t13 -41l-68 -22q-11 5 -22.5 15.5t-20.5 30t-14.5 50t-5.5 75.5v538h-73z"/>
+        <path transform="translate(5699,0) rotate(180) scale(-1, 1)" class="slogan" d="M223 551v-465h46v-86h-202v86h45v378h-73v87h184zM78 690q0 33 21 49t53 16q31 0 52.5 -15t21.5 -50t-21.5 -50.5t-52.5 -15.5q-32 0 -53 15t-21 51z"/>
+        <path transform="translate(6015,0) rotate(180) scale(-1, 1)" class="slogan" d="M433 337q0 73 -27.5 103t-84.5 30q-42 0 -81 -17.5t-55 -52.5v-400h-111v416q0 27 -7.5 41t-25.5 14q-8 0 -12.5 -1t-9.5 -1l-6 71q17 6 37.5 9t39.5 0t34.5 -14t22.5 -32q35 33 84 45t103 12q60 0 99.5 -19.5t63 -49t33 -64.5t9.5 -66v-188q0 -36 2 -55.5t9.5 -28t21 -8 t36.5 3.5l11 -80q-41 -12 -75 -11t-58.5 17t-38.5 48t-14 82v196v0z"/>
+        <path transform="translate(6650,0) rotate(180) scale(-1, 1)" class="slogan" d="M263 -122q24 0 46.5 5t40 17.5t28.5 35.5t13 59q2 5 3 10t1 10q-13 -8 -46 -17t-90 -9q-41 0 -80.5 9.5t-71 35.5t-51 72t-19.5 120v84q0 77 19.5 125.5t51 76.5t72 38t81.5 10q35 0 61.5 -4t46.5 -10t35 -14.5t28 -17.5q14 21 33 29.5t47 8.5q17 0 34.5 -5.5t40.5 -14.5 l-9 -68q-12 4 -22 5.5t-18 1.5q-16 0 -24 -12.5t-8 -41.5v-382q0 -85 -24 -134.5t-60 -75t-78 -32.5t-78 -7q-62 0 -111.5 14t-84.5 52l32 63q45 -20 82 -28.5t79 -8.5zM395 436q-20 14 -50.5 24.5t-67.5 10.5q-27 0 -51 -7t-41.5 -26.5t-28 -54.5t-10.5 -91v-42 q0 -56 11 -89t30 -51t43 -23.5t51 -5.5q44 0 70 5.5t44 14.5v335z"/>
+        <path transform="translate(7538,0) rotate(180) scale(-1, 1)" class="slogan" d="M391 401v57q-20 8 -44.5 13t-50.5 5q-58 0 -90 -17t-32 -46q0 -32 23.5 -48.5t77.5 -25.5q30 -8 71 -14t78 -21t63 -46t26 -89q0 -91 -58.5 -135.5t-165.5 -44.5q-65 0 -120.5 7t-104.5 20l10 145h85v-57q19 -8 48 -15.5t67 -7.5q45 0 70.5 11t38 25.5t15 29t2.5 21.5 q0 19 -11 32t-31.5 21.5t-50 14.5t-66.5 12q-92 16 -133 52t-41 103q0 46 16 76.5t45.5 49.5t71.5 27t95 8q38 0 81 -5.5t102 -19.5l-9 -138h-78z"/>
+        <path transform="translate(8101,0) rotate(180) scale(-1, 1)" class="slogan" d="M35 320q0 77 21 124t55 72.5t76.5 34t85.5 8.5q42 0 84.5 -8.5t76 -34t55 -72.5t21.5 -123v-101q0 -75 -20 -120.5t-53 -69.5t-76 -31.5t-89 -7.5q-45 0 -88 7.5t-76 31t-53 68.5t-20 120v102zM145 231q0 -53 11.5 -83.5t29.5 -47t40.5 -21t45.5 -4.5q22 0 45 4.5 t41.5 20.5t30.5 46.5t12 83.5v84q0 52 -12.5 84t-31 48.5t-41 22t-43.5 5.5t-44 -5.5t-41.5 -22.5t-30.5 -48.5t-12 -83.5v-83z"/>
+        <path transform="translate(8646,0) rotate(180) scale(-1, 1)" class="slogan" d="M9 683v87h184v-646q0 -54 7 -87t13 -41l-68 -22q-11 5 -22.5 15.5t-20.5 30t-14.5 50t-5.5 75.5v538h-73z"/>
+        <path transform="translate(8926,0) rotate(180) scale(-1, 1)" class="slogan" d="M545 550v-415q0 -29 9 -44.5t27 -15.5q14 0 33 10l16 -70q-17 -8 -41.5 -16t-47.5 -8q-26 0 -49 12t-27 38q-11 -16 -29.5 -26t-41 -15t-47 -7t-46.5 -2q-39 0 -77 10t-67.5 36t-48 71.5t-18.5 116.5v240h-64v86h175v-304q0 -51 6 -83t19 -50t34 -24.5t51 -6.5 q20 0 41.5 4.5t39.5 16t30 31t12 48.5v368z"/>
+        <path transform="translate(9562,0) rotate(180) scale(-1, 1)" class="slogan" d="M222 721v-168h116v-89h-117v-334q0 -52 34 -52q15 0 32 3t43 8l11 -79q-23 -5 -53.5 -11.5t-61.5 -6.5q-60 0 -87.5 47t-27.5 127v298h-89l8 89h70q9 20 15 56t6 102z"/>
+        <path transform="translate(9940,0) rotate(180) scale(-1, 1)" class="slogan" d="M223 551v-465h46v-86h-202v86h45v378h-73v87h184zM78 690q0 33 21 49t53 16q31 0 52.5 -15t21.5 -50t-21.5 -50.5t-52.5 -15.5q-32 0 -53 15t-21 51z"/>
+        <path transform="translate(10256,0) rotate(180) scale(-1, 1)" class="slogan" d="M35 320q0 77 21 124t55 72.5t76.5 34t85.5 8.5q42 0 84.5 -8.5t76 -34t55 -72.5t21.5 -123v-101q0 -75 -20 -120.5t-53 -69.5t-76 -31.5t-89 -7.5q-45 0 -88 7.5t-76 31t-53 68.5t-20 120v102zM145 231q0 -53 11.5 -83.5t29.5 -47t40.5 -21t45.5 -4.5q22 0 45 4.5 t41.5 20.5t30.5 46.5t12 83.5v84q0 52 -12.5 84t-31 48.5t-41 22t-43.5 5.5t-44 -5.5t-41.5 -22.5t-30.5 -48.5t-12 -83.5v-83z"/>
+        <path transform="translate(10801,0) rotate(180) scale(-1, 1)" class="slogan" d="M433 337q0 73 -27.5 103t-84.5 30q-42 0 -81 -17.5t-55 -52.5v-400h-111v416q0 27 -7.5 41t-25.5 14q-8 0 -12.5 -1t-9.5 -1l-6 71q17 6 37.5 9t39.5 0t34.5 -14t22.5 -32q35 33 84 45t103 12q60 0 99.5 -19.5t63 -49t33 -64.5t9.5 -66v-188q0 -36 2 -55.5t9.5 -28t21 -8 t36.5 3.5l11 -80q-41 -12 -75 -11t-58.5 17t-38.5 48t-14 82v196v0z"/>
+        <path transform="translate(11436,0) rotate(180) scale(-1, 1)" class="slogan" d="M391 401v57q-20 8 -44.5 13t-50.5 5q-58 0 -90 -17t-32 -46q0 -32 23.5 -48.5t77.5 -25.5q30 -8 71 -14t78 -21t63 -46t26 -89q0 -91 -58.5 -135.5t-165.5 -44.5q-65 0 -120.5 7t-104.5 20l10 145h85v-57q19 -8 48 -15.5t67 -7.5q45 0 70.5 11t38 25.5t15 29t2.5 21.5 q0 19 -11 32t-31.5 21.5t-50 14.5t-66.5 12q-92 16 -133 52t-41 103q0 46 16 76.5t45.5 49.5t71.5 27t95 8q38 0 81 -5.5t102 -19.5l-9 -138h-78z"/>
+      </g>
+    </g>
+    </svg>
+  </div>
+</div>
+<script>try{if(sessionStorage.getItem('cj_splash')){var __s=document.getElementById('splash');if(__s)__s.style.display='none';}}catch(e){}</script>
+<div id="loginOv"><div class="lbox"><div class="lbrand">CUBICA<span>Рабочий журнал</span></div>
+  <label for="lgLogin">Логин</label><input type="text" id="lgLogin" autocomplete="username" autocapitalize="off">
+  <label for="lgPass">Пароль</label><input type="password" id="lgPass" autocomplete="current-password">
+  <div id="lgErr"></div><button type="button" class="btn primary" id="lgGo">Войти</button></div></div>
+<div id="pwOv"><div class="lbox"><h3>Смена пароля</h3><div class="pwnote" id="pwNote"></div>
+  <label for="pwOld">Текущий пароль</label><input type="password" id="pwOld" autocomplete="current-password">
+  <label for="pwNew">Новый пароль</label><input type="password" id="pwNew" autocomplete="new-password">
+  <label for="pwNew2">Новый пароль ещё раз</label><input type="password" id="pwNew2" autocomplete="new-password">
+  <div id="pwErr"></div><button type="button" class="btn primary" id="pwGo">Сменить пароль</button><button type="button" class="btn" id="pwCancel">Отмена</button></div></div>
+<div id="srvToast"></div>
 <div class="wrap">
 
   <header class="top">
@@ -325,6 +469,8 @@ table.inv td.res-cell{vertical-align:top}
       <select id="mgrInput" title="Кто сейчас работает с журналом"></select>
     </div>
     <button type="button" class="btn" id="ntfBell" title="Уведомления: клиент открыл ссылку или скачал счёт" style="margin-left:10px;position:relative">🔔<span id="ntfCnt" style="display:none;position:absolute;top:-7px;right:-7px;background:#c00000;color:#fff;border-radius:10px;font-size:11px;font-weight:800;padding:1px 6px"></span></button>
+    <span class="srvbar" id="srvBar"><b id="srvWho"></b> <button type="button" class="btn" id="btnPw" title="Сменить пароль">Пароль</button> <button type="button" class="btn" id="btnLogout" title="Выйти">Выйти</button></span>
+    <button type="button" class="btn" id="btnBackupTop" title="Скачать резервную копию всех журналов и справочников" style="margin-left:10px">💾 Копия базы</button>
     <div class="badge" id="modeBadge">Хранилище: локально</div>
   </header>
 
@@ -779,9 +925,17 @@ table.inv td.res-cell{vertical-align:top}
     </div>
 
     <div class="sect">Сотрудники и права</div>
-    <div class="hintline" style="margin-top:0">Имя сотрудника должно совпадать с тем, что выбрано в поле «Менеджер» вверху страницы. Если имени в списке нет, ограничений нет. Права скрывают вкладки и кнопки в этом браузере; это не защита паролем.</div>
+    <div class="hintline" id="staffHint" style="margin-top:0">Имя сотрудника должно совпадать с тем, что выбрано в поле «Менеджер» вверху страницы. Если имени в списке нет, ограничений нет. Права скрывают вкладки и кнопки в этом браузере; это не защита паролем.</div>
     <div id="staffBox"></div>
-    <div style="margin:8px 0 14px"><button type="button" class="btn" id="btnStaffAdd">＋ Сотрудник</button> <button type="button" class="btn" id="btnStaffDef">↺ Права по умолчанию</button></div>
+    <div id="staffBtns" style="margin:8px 0 14px"><button type="button" class="btn" id="btnStaffAdd">＋ Сотрудник</button> <button type="button" class="btn" id="btnStaffDef">↺ Права по умолчанию</button></div>
+    <div id="srvUsersBox"><div class="hintline" style="margin-top:0">Сотрудники сервера: логин, пароль и права. Новый сотрудник получает пароль 1111111 и при первом входе должен сменить его. Изменения вступают в силу при следующем входе или обновлении страницы сотрудника.</div>
+      <div id="srvUsersList"></div>
+      <div style="margin:8px 0 14px"><button type="button" class="btn" id="btnSrvUserAdd">＋ Сотрудник</button></div></div>
+
+    <div class="sect">Резервная копия и перенос данных</div>
+    <div class="hintline" style="margin-top:0">Копия сохраняет в один файл все счета и КП, справочник товаров, номенклатуру 1С, контрагентов и настройки. Делайте её перед обновлениями и по пятницам. <span id="bkLast"></span></div>
+    <div style="margin:8px 0 6px"><button type="button" class="btn primary" id="btnBackup">💾 Резервная копия всей базы</button> <button type="button" class="btn" id="btnRestore">⤴ Восстановить из копии</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+    <div id="srvDataBox" style="margin:6px 0 14px"><button type="button" class="btn" id="btnMigrate">⬆ Перенести данные из этого браузера на сервер</button><div class="hintline">Нужно один раз: после первого входа администратором в режиме «Сервер».</div></div>
     <div class="mrow">
       <div class="fld"><label for="sNotifySound">Звук при уведомлении о действии клиента</label><select id="sNotifySound"><option value="1">Да</option><option value="0">Нет</option></select></div>
     </div>
@@ -827,8 +981,20 @@ table.inv td.res-cell{vertical-align:top}
 </div>
 
 <div class="toast" id="toast"></div>
+<script>
+(function(){
+  var svg=document.getElementById('logoSvg'),sp=document.getElementById('splash');
+  if(!svg||!sp||sp.style.display==='none')return;
+  try{sessionStorage.setItem('cj_splash','1');}catch(e){}
+  requestAnimationFrame(function(){svg.classList.add('play');});
+  setTimeout(function(){sp.classList.add('hide');setTimeout(function(){sp.style.display='none';},900);},5200);
+  sp.addEventListener('click',function(){sp.classList.add('hide');setTimeout(function(){sp.style.display='none';},500);});
+})();
+</script>
+
 
 <script src="https://6471811-source.github.io/Cubica-journal/journal-core.js"></script>
+<script>try{var __c=window.CubicaJournal;if(__c&&/[?&]server=1/.test(location.search)&&!__c.isApi())__c.saveSettings({mode:"api"});}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
@@ -2464,7 +2630,7 @@ $('mStatus').addEventListener('change', function () {
       var f = this.files && this.files[0]; if (!f) return;
       var rd = new FileReader();
       rd.onload = function () {
-        try { CJ.nomLoadText(rd.result); _cntCache = {}; renderCatalog(); fillCatDatalist(); notify('✓ Выгрузка 1С загружена из файла (в этом браузере)'); }
+        try { CJ.nomLoadText(rd.result); document.dispatchEvent(new Event('cub-nom-saved')); _cntCache = {}; renderCatalog(); fillCatDatalist(); notify('✓ Выгрузка 1С загружена из файла (в этом браузере)'); }
         catch (e) { notify('Не удалось прочитать XML: ' + e.message, true); }
       };
       rd.readAsText(f, 'utf-8');
@@ -3604,7 +3770,7 @@ $('mStatus').addEventListener('change', function () {
     var f = this.files && this.files[0]; if (!f) return;
     var r = new FileReader();
     r.onload = function () {
-      try { var d = parseXML(r.result); idbSet(d).then(function () { setData(d); toast('Загружено контрагентов: ' + d.items.length); }, function () { setData(d); toast('Загружено, но сохранить в браузере не удалось: после перезагрузки страницы файл придётся выбрать снова', true); }); }
+      try { var d = parseXML(r.result); idbSet(d).then(function () { setData(d); document.dispatchEvent(new Event('cub-ctr-saved')); toast('Загружено контрагентов: ' + d.items.length); }, function () { setData(d); toast('Загружено, но сохранить в браузере не удалось: после перезагрузки страницы файл придётся выбрать снова', true); }); }
       catch (err) { toast(err.message, true); }
     };
     r.readAsText(f, 'utf-8'); this.value = '';
@@ -3622,7 +3788,10 @@ $('mStatus').addEventListener('change', function () {
   window.CubContr = {
     pick: openPicker,
     names: function () { return list.map(function (o) { return o.name; }); },
-    find: function (unp) { for (var i = 0; i < list.length; i++) if (list[i].unp === unp) return list[i]; return null; }
+    find: function (unp) { for (var i = 0; i < list.length; i++) if (list[i].unp === unp) return list[i]; return null; },
+    count: function () { return list.length; },
+    exportText: function () { return data ? JSON.stringify(data) : ''; },
+    importText: function (t) { var d = JSON.parse(t); if (!d || !Array.isArray(d.items)) throw new Error('Неверный формат контрагентов'); return idbSet(d).then(function () { setData(d); }, function () { setData(d); }); }
   };
   setTimeout(function () { var CJ = window.CubicaJournal; if (CJ && !CJ.stockSupport) toast('Файл journal-core.js на GitHub старый: остатки не читаются. Загрузите новый journal-core.js и обновите страницу (Ctrl+F5)', true); }, 2500);
   idbGet().then(function (d) { if (d && d.items) setData(d); else render(true); }, function () { render(true); });
@@ -3671,6 +3840,7 @@ $('mStatus').addEventListener('change', function () {
     var work = null;
     function staff() { var st = CJ.settings().staff; return Array.isArray(st) && st.length ? st : defStaff(); }
     function me() {
+      if (CJ.isApi() && CJ.server) { var ss = CJ.server.session(); if (ss && ss.user) return { name: ss.user.name, perms: ss.user.admin ? mk(null, []) : ss.user.perms }; }
       var m = String(CJ.manager() || '').trim().toLowerCase(); if (!m) return null;
       var st = staff();
       for (var i = 0; i < st.length; i++) if (String(st[i].name).trim().toLowerCase() === m) return st[i];
@@ -3681,6 +3851,7 @@ $('mStatus').addEventListener('change', function () {
     function show(el, on) { if (el) el.style.display = on ? '' : 'none'; }
     function fillMgr() {
       var sel = $('mgrInput'), cur = CJ.manager(), names = staff().map(function (x) { return x.name; });
+      if (CJ.isApi() && CJ.server && CJ.server.session()) return;
       if (cur && names.indexOf(cur) < 0) names.push(cur);
       sel.innerHTML = names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
       sel.value = cur;
@@ -3810,6 +3981,7 @@ $('mStatus').addEventListener('change', function () {
         } else if (ev.type === 'download') rec.client.downloadedAt = ev.at;
         CJ.save(rec, { assignNumber: false }); changed = true;
         var x = { n: ev.n, rec: ev.rec, type: ev.type, at: ev.at, num: rec.number || '—', who: (rec.contractor && rec.contractor.name) || 'Клиент', read: false };
+        if (rec.status === 'paid' || rec.status === 'canceled') return; // по оплаченным и отменённым не уведомляем
         a.push(x); fresh.push(x);
       });
       if (!changed) return;
@@ -3835,6 +4007,342 @@ $('mStatus').addEventListener('change', function () {
     document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
     $('mgrInput').addEventListener('change', function () { setTimeout(badge, 50); });
     var sv = $('btnSetSave'); if (sv) sv.addEventListener('click', function () { setTimeout(badge, 50); });
+  })();
+
+  /* ===== Серверный режим: вход, обмен данными, пользователи, резервная копия ===== */
+  (function () {
+    var CJ = window.CubicaJournal; if (!CJ || !CJ.server) return;
+    var S = CJ.server;
+    function $(id) { return document.getElementById(id); }
+    function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var PERMS = [
+      ['tab_journal', 'Журнал счетов'], ['tab_logist', 'Журнал логиста'], ['tab_sheets', 'Отгрузочные листы'],
+      ['tab_suppliers', 'Заявки поставщикам'], ['tab_waybills', 'Журнал ТН/ТТН'],
+      ['tab_catalog', 'Справочник (номенклатура)'], ['tab_contractors', 'Контрагенты'],
+      ['calc', 'Калькуляторы'], ['sums', 'Сводка сумм над счетами'], ['settings', 'Настройки CRM'],
+      ['edit', 'Менять и удалять (иначе только печать и статусы)'], ['notify', 'Уведомления о действиях клиента']
+    ];
+    var NOSHARE = ['mode', 'apiBase', 'apiToken', 'manager', 'staff'];
+    var modeAtLoad = CJ.isApi();
+    var tt = null;
+    function toast(msg, err) {
+      var t = $('srvToast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block';
+      clearTimeout(tt); tt = setTimeout(function () { t.style.display = 'none'; }, err ? 6000 : 3500);
+    }
+    function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function user() { var s = S.session(); return s && s.user ? s.user : null; }
+    function api() { return CJ.isApi(); }
+    function canDo(k) { var u = user(); return !!(u && (u.admin || (u.perms && u.perms[k]))); }
+    function isAdmin() { var u = user(); return !!(u && u.admin); }
+    function putRaw(path, text) {
+      return S.raw(path, { method: 'PUT', body: text }).then(function (r) { var j = null; try { j = JSON.parse(r.text); } catch (e) {} return j || {}; });
+    }
+
+    /* --- шапка и режим --- */
+    function refreshHeader() {
+      var on = api() && !!user();
+      document.body.classList.toggle('srv', api());
+      document.body.classList.toggle('srv-admin', api() && isAdmin());
+      ['srvBar'].forEach(function (id) { $(id).classList.toggle('on', on); });
+      $('srvWho').textContent = on ? user().name : '';
+      var canCopy = api() ? (on && canDo('settings')) : true;
+      $('btnBackupTop').style.display = canCopy ? '' : 'none';
+      if (on) { var b = $('modeBadge'); if (b) b.textContent = 'Хранилище: сервер'; }
+      var sel = $('mgrInput'); if (sel && api() && on) { sel.disabled = true; if (sel.value !== user().name) { sel.innerHTML = '<option>' + esc(user().name) + '</option>'; sel.value = user().name; } }
+      else if (sel) sel.disabled = false;
+      var ed = $('srvDataBox'); if (ed) ed.style.display = (api() && isAdmin()) ? 'block' : 'none';
+      var lb = $('bkLast'); if (lb) { var d = ls('cj_last_backup'); lb.textContent = d ? 'Последняя копия: ' + d : 'Копия ещё не делалась'; }
+    }
+
+    /* --- вход --- */
+    function showLogin(msg) { $('lgErr').textContent = msg || ''; $('loginOv').classList.add('open'); setTimeout(function () { $('lgLogin').focus(); }, 50); }
+    function hideLogin() { $('loginOv').classList.remove('open'); }
+    function doLogin() {
+      var l = $('lgLogin').value.trim(), p = $('lgPass').value;
+      if (!l || !p) { $('lgErr').textContent = 'Введите логин и пароль'; return; }
+      $('lgGo').disabled = true; $('lgErr').textContent = '';
+      S.login(l, p).then(function (u) {
+        $('lgPass').value = ''; hideLogin(); refreshHeader();
+        sessionStorage.setItem('cj_pulled', '1');
+        return fullPull(true).then(function () { if (u.mustChange) openPw(true); });
+      }).catch(function (e) { $('lgErr').textContent = e.message || 'Ошибка входа'; })
+        .then(function () { $('lgGo').disabled = false; });
+    }
+    $('lgGo').addEventListener('click', doLogin);
+    $('lgPass').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+    $('lgLogin').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('lgPass').focus(); });
+    $('btnLogout').addEventListener('click', function () { S.logout(); location.reload(); });
+    CJ.on('auth-required', function () { if (api()) { refreshHeader(); showLogin('Сеанс закончился, войдите снова'); } });
+
+    /* --- смена пароля --- */
+    function openPw(force) {
+      $('pwNote').textContent = force ? 'Вы вошли с начальным паролем. Придумайте свой (не короче 6 символов).' : '';
+      $('pwOld').value = ''; $('pwNew').value = ''; $('pwNew2').value = ''; $('pwErr').textContent = '';
+      $('pwCancel').style.display = force ? 'none' : ''; $('pwOv').classList.add('open');
+      setTimeout(function () { $('pwOld').focus(); }, 50);
+    }
+    $('btnPw').addEventListener('click', function () { openPw(false); });
+    $('pwCancel').addEventListener('click', function () { $('pwOv').classList.remove('open'); });
+    $('pwGo').addEventListener('click', function () {
+      var o = $('pwOld').value, n = $('pwNew').value;
+      if (n.length < 6) { $('pwErr').textContent = 'Новый пароль: не короче 6 символов'; return; }
+      if (n !== $('pwNew2').value) { $('pwErr').textContent = 'Пароли не совпадают'; return; }
+      $('pwGo').disabled = true;
+      S.changePassword(o, n).then(function () { $('pwOv').classList.remove('open'); toast('Пароль изменён'); })
+        .catch(function (e) { $('pwErr').textContent = e.message; })
+        .then(function () { $('pwGo').disabled = false; });
+    });
+
+    /* --- общие настройки, номенклатура, контрагенты --- */
+    function sharedSettings() { var s = CJ.settings(), o = {}; Object.keys(s).forEach(function (k) { if (NOSHARE.indexOf(k) < 0) o[k] = s[k]; }); return o; }
+    function pushSettings() {
+      if (!api() || !canDo('settings')) return Promise.resolve();
+      return putRaw('/api/settings', JSON.stringify(sharedSettings())).then(function (r) { if (r.at) lsSet('cj_set_at', r.at); });
+    }
+    function pullBlob(path, atKey, hasLocal, apply) {
+      return CJ.apiFetch(path + '?info=1').then(function (inf) {
+        if (!inf || !inf.at) return false;
+        if (inf.at === ls(atKey) && hasLocal()) return false;
+        return S.raw(path).then(function (r) {
+          if (!r.text) return false;
+          return Promise.resolve(apply(r.text)).then(function () { lsSet(atKey, r.at || inf.at); return true; });
+        });
+      });
+    }
+    function pullAll() {
+      var changed = false;
+      function mark(c) { if (c) changed = true; }
+      return S.raw('/api/me').then(function (r) {
+        var j = JSON.parse(r.text), ses = S.session(); if (ses && j.user) { ses.user = j.user; S.setSession(ses); refreshHeader(); if (window.CubPerm) window.CubPerm.apply(); }
+      }).then(function () {
+        return pullBlob('/api/settings', 'cj_set_at', function () { return true; }, function (t) {
+          var o = JSON.parse(t); NOSHARE.forEach(function (k) { delete o[k]; }); CJ.saveSettings(o);
+        }).then(mark);
+      }).then(function () {
+        return pullBlob('/api/nom', 'cj_nom_at', function () { return !!CJ.nomExportText(); }, function (t) { CJ.nomImportText(t); }).then(mark);
+      }).then(function () {
+        return pullBlob('/api/ctr', 'cj_ctr_at', function () { return window.CubContr && window.CubContr.count() > 0; }, function (t) { window.CubContr.importText(t); }).then(mark);
+      }).then(function () { return CJ.catalogSync().catch(function () {}); })
+        .then(function () { return CJ.sync().catch(function () {}); })
+        .then(function () { return changed; });
+    }
+    var pulling = false;
+    function fullPull(reloadAfter) {
+      if (!api() || !user() || pulling) return Promise.resolve();
+      pulling = true;
+      return pullAll().then(function (changed) {
+        pulling = false;
+        if (reloadAfter || changed) {
+          if (!sessionStorage.getItem('cj_reloaded_' + (changed ? 'c' : 'n')) || reloadAfter) {
+            sessionStorage.setItem('cj_reloaded_' + (changed ? 'c' : 'n'), '1'); location.reload();
+          }
+        }
+      }).catch(function (e) { pulling = false; toast('Не удалось обновить данные с сервера: ' + e.message, true); });
+    }
+
+    /* --- сохранение справочников на сервер --- */
+    document.addEventListener('cub-nom-saved', function () {
+      if (!api() || !user()) return;
+      putRaw('/api/nom', CJ.nomExportText()).then(function (r) { if (r.at) lsSet('cj_nom_at', r.at); toast('Номенклатура сохранена на сервере'); })
+        .catch(function (e) { toast('Номенклатура не ушла на сервер: ' + e.message, true); });
+    });
+    document.addEventListener('cub-ctr-saved', function () {
+      if (!api() || !user()) return;
+      putRaw('/api/ctr', window.CubContr.exportText()).then(function (r) { if (r.at) lsSet('cj_ctr_at', r.at); toast('Контрагенты сохранены на сервере'); })
+        .catch(function (e) { toast('Контрагенты не ушли на сервер: ' + e.message, true); });
+    });
+    var sv = $('btnSetSave');
+    if (sv) sv.addEventListener('click', function () {
+      setTimeout(function () {
+        if (api() && user()) { CJ.saveSettings({ manager: user().name }); pushSettings().catch(function (e) { toast('Настройки не ушли на сервер: ' + e.message, true); }); }
+        if (CJ.isApi() !== modeAtLoad) location.reload();
+      }, 80);
+    });
+
+    /* --- пользователи (администратор) --- */
+    var users = [];
+    function drawUsers() {
+      $('srvUsersList').innerHTML = users.map(function (u, i) {
+        return '<div class="su" data-i="' + i + '"><div class="su-h">' +
+          '<input type="text" data-k="name" value="' + esc(u.name) + '" placeholder="Имя (видно в журнале)">' +
+          '<input type="text" data-k="login" value="' + esc(u.login) + '" placeholder="Логин">' +
+          '<input type="text" data-k="password" value="" placeholder="Новый пароль (пусто — не менять)" autocomplete="new-password">' +
+          '<button type="button" class="btn" data-del="' + i + '" title="Удалить">✕</button></div>' +
+          '<div class="su-o"><label><input type="checkbox" data-k="admin"' + (u.admin ? ' checked' : '') + '> Администратор (все права)</label>' +
+          '<label><input type="checkbox" data-k="active"' + (u.active !== false ? ' checked' : '') + '> Может входить</label>' +
+          '<button type="button" class="btn primary" data-save="' + i + '">Сохранить</button></div>' +
+          '<div class="su-g">' + PERMS.map(function (p) { return '<label><input type="checkbox" data-p="' + p[0] + '"' + (u.perms && u.perms[p[0]] ? ' checked' : '') + '> ' + esc(p[1]) + '</label>'; }).join('') + '</div></div>';
+      }).join('') || '<div class="hintline">Список пуст</div>';
+    }
+    function loadUsers() {
+      if (!api() || !isAdmin()) return;
+      CJ.apiFetch('/api/users').then(function (r) { users = (r.users || []).slice().sort(function (x, y) { return (y.admin ? 1 : 0) - (x.admin ? 1 : 0); }); drawUsers(); }).catch(function (e) { $('srvUsersList').innerHTML = '<div class="hintline">Не удалось загрузить: ' + esc(e.message) + '</div>'; });
+    }
+    function readCard(box) {
+      var o = { perms: {} };
+      Array.prototype.forEach.call(box.querySelectorAll('[data-k]'), function (el) { var k = el.getAttribute('data-k'); o[k] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-p]'), function (el) { o.perms[el.getAttribute('data-p')] = el.checked; });
+      if (!o.password) delete o.password;
+      return o;
+    }
+    $('srvUsersList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-save]'), d = e.target.closest('[data-del]');
+      if (b) {
+        var i = +b.getAttribute('data-save'), u = users[i], o = readCard(b.closest('.su'));
+        if (!o.login) { toast('Укажите логин', true); return; }
+        CJ.apiFetch('/api/users/' + encodeURIComponent(u.id), { method: 'PUT', body: JSON.stringify(o) })
+          .then(function () { toast('Сохранено: ' + (o.name || o.login) + (o.password ? ' (пароль изменён, при входе попросит сменить)' : '')); loadUsers(); })
+          .catch(function (er) { toast(er.message, true); });
+      } else if (d) {
+        var u2 = users[+d.getAttribute('data-del')];
+        if (!confirm('Удалить сотрудника «' + u2.name + '»?')) return;
+        CJ.apiFetch('/api/users/' + encodeURIComponent(u2.id), { method: 'DELETE' }).then(function () { toast('Удалён'); loadUsers(); }).catch(function (er) { toast(er.message, true); });
+      }
+    });
+    $('btnSrvUserAdd').addEventListener('click', function () {
+      var name = prompt('Имя нового сотрудника (например, Иван):'); if (!name) return;
+      var perms = {}; PERMS.forEach(function (p) { perms[p[0]] = ['tab_catalog', 'tab_contractors', 'settings', 'notify'].indexOf(p[0]) < 0; });
+      CJ.apiFetch('/api/users', { method: 'POST', body: JSON.stringify({ name: name.trim(), login: name.trim(), password: '1111111', perms: perms }) })
+        .then(function () { toast('Добавлен. Логин: ' + name.trim() + ', пароль: 1111111'); loadUsers(); }).catch(function (er) { toast(er.message, true); });
+    });
+    $('btnSettings').addEventListener('click', function () { setTimeout(function () { refreshHeader(); loadUsers(); }, 30); });
+
+    /* --- резервная копия --- */
+    function idbRaw() {
+      return new Promise(function (res) {
+        try {
+          var r = indexedDB.open('cubica_local', 1);
+          r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+          r.onerror = function () { res(null); };
+          r.onsuccess = function () {
+            try { var q = r.result.transaction('kv').objectStore('kv').get('contractors'); q.onsuccess = function () { res(q.result ? JSON.stringify(q.result) : null); }; q.onerror = function () { res(null); }; } catch (e) { res(null); }
+          };
+        } catch (e) { res(null); }
+      });
+    }
+    function browserDump() {
+      var o = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k === 'cubica_session_v1') continue; o[k] = localStorage.getItem(k); }
+      return o;
+    }
+    function buildBackup() {
+      var out = { format: 'cubica-backup-1', createdAt: new Date().toISOString(), mode: api() ? 'server' : 'local', by: user() ? user().name : CJ.manager(), server: null, browser: null };
+      var p = Promise.resolve();
+      if (api() && user()) {
+        var sv = {};
+        p = CJ.apiFetch('/records').then(function (r) { sv.records = r.records || r; })
+          .then(function () { return CJ.apiFetch('/catalog').then(function (r) { sv.catalog = r; }); })
+          .then(function () { return S.raw('/api/nom').then(function (r) { sv.nomText = r.text; }); })
+          .then(function () { return S.raw('/api/ctr').then(function (r) { sv.ctrText = r.text; }); })
+          .then(function () { return S.raw('/api/settings').then(function (r) { sv.settingsText = r.text; }); })
+          .then(function () { if (isAdmin()) return CJ.apiFetch('/api/users').then(function (r) { sv.users = r.users; }); })
+          .then(function () { out.server = sv; });
+      }
+      return p.then(function () { out.browser = browserDump(); return idbRaw(); }).then(function (c) { out.browserContractors = c; return out; });
+    }
+    function download(name, text) {
+      var blob = new Blob([text], { type: 'application/json' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    }
+    var busyBk = false;
+    function doBackup() {
+      if (busyBk) return; busyBk = true; toast('Собираю копию…');
+      buildBackup().then(function (b) {
+        var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        var day = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        download('cubica_backup_' + day + '.json', JSON.stringify(b));
+        lsSet('cj_last_backup', day + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes())); refreshHeader();
+        var n = b.server ? (b.server.records || []).length : (function () { try { return JSON.parse(b.browser.cubica_journal_v2 || '[]').length; } catch (e) { return 0; } })();
+        toast('Копия сохранена в файл (счетов и КП: ' + n + ')');
+      }).catch(function (e) { toast('Копию сделать не удалось: ' + e.message, true); }).then(function () { busyBk = false; });
+    }
+    $('btnBackupTop').addEventListener('click', doBackup);
+    $('btnBackup').addEventListener('click', doBackup);
+    $('btnRestore').addEventListener('click', function () { $('restoreFile').click(); });
+    function pool(items, n, fn) {
+      var i = 0, done = 0, fails = 0;
+      return new Promise(function (res) {
+        function next() {
+          if (i >= items.length) { if (done + fails >= items.length) res(fails); return; }
+          var it = items[i++];
+          fn(it).then(function () { done++; }, function () { fails++; }).then(function () { setProg(done + fails, items.length); next(); });
+        }
+        if (!items.length) return res(0);
+        for (var k = 0; k < Math.min(n, items.length); k++) next();
+      });
+    }
+    function setProg(a, b) { toast('Загрузка на сервер: ' + a + ' из ' + b); }
+    function putRecords(list) {
+      return pool(list.filter(function (r) { return r && r.id; }), 4, function (r) { return CJ.apiFetch('/records/' + encodeURIComponent(r.id) + '?force=1', { method: 'PUT', body: JSON.stringify(r) }); });
+    }
+    function putServerParts(o) { // o: {records, catalog, nomText, ctrText}
+      var fails = 0;
+      return putRecords(o.records || []).then(function (f) { fails += f; })
+        .then(function () { var items = o.catalog && (Array.isArray(o.catalog) ? o.catalog : o.catalog.items); if (items && items.length) return CJ.apiFetch('/catalog', { method: 'PUT', body: JSON.stringify({ schema: 2, items: items }) }); })
+        .then(function () { if (o.nomText) return putRaw('/api/nom', o.nomText).then(function (r) { if (r.at) lsSet('cj_nom_at', r.at); }); })
+        .then(function () { if (o.ctrText) return putRaw('/api/ctr', o.ctrText).then(function (r) { if (r.at) lsSet('cj_ctr_at', r.at); }); })
+        .then(function () { if (o.settingsText) return putRaw('/api/settings', o.settingsText).then(function (r) { if (r.at) lsSet('cj_set_at', r.at); }); })
+        .then(function () { return fails; });
+    }
+    $('restoreFile').addEventListener('change', function () {
+      var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var b; try { b = JSON.parse(rd.result); } catch (e) { toast('Это не файл копии', true); return; }
+        if (!b || b.format !== 'cubica-backup-1') { toast('Это не файл копии CUBICA', true); return; }
+        if (api()) {
+          if (!isAdmin()) { toast('Восстановление на сервер доступно только администратору', true); return; }
+          var sv = b.server || localToServer(b);
+          if (!sv) { toast('В файле нет данных для сервера', true); return; }
+          if (!confirm('Загрузить данные из копии от ' + b.createdAt.slice(0, 10) + ' на сервер?\nЗаписи с теми же номерами будут перезаписаны копией. Сотрудники и пароли не меняются.')) return;
+          putServerParts({ records: sv.records, catalog: sv.catalog, nomText: sv.nomText, ctrText: sv.ctrText, settingsText: sv.settingsText })
+            .then(function (fails) { toast(fails ? 'Готово, но не загрузилось записей: ' + fails : 'Копия загружена на сервер', !!fails); setTimeout(function () { location.reload(); }, 1500); })
+            .catch(function (e) { toast(e.message, true); });
+        } else {
+          if (!b.browser) { toast('В файле нет данных этого браузера (копия сделана на сервере). Включите режим «Сервер» и войдите администратором.', true); return; }
+          if (!confirm('Заменить данные этого браузера данными из копии от ' + b.createdAt.slice(0, 10) + '?')) return;
+          Object.keys(b.browser).forEach(function (k) { lsSet(k, b.browser[k]); });
+          var done = b.browserContractors && window.CubContr ? window.CubContr.importText(b.browserContractors) : Promise.resolve();
+          Promise.resolve(done).then(function () { toast('Копия восстановлена'); setTimeout(function () { location.reload(); }, 1200); });
+        }
+      };
+      rd.readAsText(f, 'utf-8');
+    });
+    function localToServer(b) {
+      if (!b.browser) return null;
+      var recs = [], cat = null;
+      try { recs = JSON.parse(b.browser.cubica_journal_v2 || '[]'); } catch (e) {}
+      try { cat = JSON.parse(b.browser.cubica_catalog_v2 || 'null'); } catch (e) {}
+      return { records: recs, catalog: cat, nomText: b.browser.cubica_nomenclature_v2 || '', ctrText: b.browserContractors || '', settingsText: '' };
+    }
+
+    /* --- перенос данных из этого браузера на сервер --- */
+    $('btnMigrate').addEventListener('click', function () {
+      if (!api() || !isAdmin()) { toast('Только администратор в режиме «Сервер»', true); return; }
+      var recs = [], cat = null;
+      try { recs = JSON.parse(ls('cubica_journal_v2') || '[]'); } catch (e) {}
+      try { cat = JSON.parse(ls('cubica_catalog_v2') || 'null'); } catch (e) {}
+      var nom = CJ.nomExportText(), ctr = window.CubContr && window.CubContr.count() ? window.CubContr.exportText() : '';
+      if (!confirm('Перенести на сервер из этого браузера:\n— счетов и КП: ' + recs.length + '\n— справочник товаров: ' + (cat ? (Array.isArray(cat) ? cat : cat.items || []).length : 0) + ' позиций\n— номенклатура 1С: ' + (nom ? 'есть' : 'нет') + '\n— контрагенты: ' + (ctr ? 'есть' : 'нет') + '\n— общие настройки\n\nЗаписи с теми же номерами на сервере будут перезаписаны.')) return;
+      putServerParts({ records: recs, catalog: cat, nomText: nom, ctrText: ctr, settingsText: JSON.stringify(sharedSettings()) })
+        .then(function (fails) { toast(fails ? 'Перенос завершён, не загрузилось записей: ' + fails : 'Данные перенесены на сервер', !!fails); setTimeout(function () { location.reload(); }, 1800); })
+        .catch(function (e) { toast('Ошибка переноса: ' + e.message, true); });
+    });
+
+    /* --- запуск --- */
+    var _apply = window.CubPerm && window.CubPerm.apply;
+    if (_apply) window.CubPerm.apply = function () { _apply(); refreshHeader(); };
+    refreshHeader();
+    if (api()) {
+      if (!user()) { showLogin(''); }
+      else {
+        if (user().mustChange) setTimeout(function () { openPw(true); }, 800);
+        fullPull(false);
+        setInterval(function () { if (!document.hidden && api() && user()) { CJ.sync().catch(function () {}); } }, 60000);
+      }
+    }
+    setTimeout(function () { if (window.CubPerm) window.CubPerm.apply(); refreshHeader(); }, 600);
   })();
 </script>
 </body>
