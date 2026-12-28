@@ -1670,9 +1670,11 @@ function refreshClientPayload(rec) {
 
   var data = CJ_local.b64enc(JSON.stringify(payload));
 
-  /* ★ Собираем заголовки с токеном, если он задан */
+  /* ★ Заголовки: вход сотрудника (или служебный токен) */
   var headers = { 'Content-Type': 'application/json' };
-  if (s.apiToken) headers['Authorization'] = 'Bearer ' + s.apiToken;
+  var ses = null; try { ses = JSON.parse(localStorage.getItem('cubica_session_v1') || 'null'); } catch (e) {}
+  var tok = (ses && ses.token) || s.apiToken;
+  if (tok) headers['Authorization'] = 'Bearer ' + tok;
 
   notify('Обновляю ссылку клиента…');
   fetch(apiBase + '/update/' + encodeURIComponent(token), {
@@ -1680,6 +1682,7 @@ function refreshClientPayload(rec) {
     headers: headers,
     body: JSON.stringify({ payload: data })
   }).then(function (res) {
+    if (res.status === 401) throw new Error('войдите на сервер под своим логином');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
   }).then(function () {

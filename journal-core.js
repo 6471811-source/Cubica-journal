@@ -620,6 +620,16 @@
     return withParam(s.urls.kp, 's', token);
   }
 
+  // вход сотрудника: без него сервер не даст изменить готовую ссылку клиента
+  function kpHeaders() {
+    var h = { 'Content-Type': 'application/json' };
+    try {
+      var ses = JSON.parse(localStorage.getItem('cubica_session_v1') || 'null');
+      var tok = (ses && ses.token) || loadSettings().apiToken;
+      if (tok) h['Authorization'] = 'Bearer ' + tok;
+    } catch (e) {}
+    return h;
+  }
   function sendKpToClient(rec) {
     var s = loadSettings();
     var payload = buildClientPayload(rec);
@@ -628,9 +638,10 @@
     if (rec.client && rec.client.token) {
       return fetch(s.apiBase + '/update/' + encodeURIComponent(rec.client.token), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: kpHeaders(),
         body: JSON.stringify({ payload: data })
       }).then(function (res) {
+        if (res.status === 401) throw new Error('войдите на сервер под своим логином');
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       }).then(function () {
@@ -645,7 +656,7 @@
 
     return fetch(s.apiBase + '/save', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: kpHeaders(),
       body: JSON.stringify({ payload: data, recordId: rec.id })
     }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
