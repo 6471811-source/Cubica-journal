@@ -96,7 +96,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 @keyframes tin{from{transform:translateX(-50%) translateY(-24px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
 .hintline{font-size:12px;color:#9aa1ac;margin-top:6px}
 @media(max-width:900px){.tablewrap{overflow-x:auto}table{min-width:820px}}
-.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .tab{padding:10px 20px;font-size:13.5px;font-weight:800;font-family:inherit;border-radius:9px;border:1px solid #e0e0e0;background:#fff;color:#5a6b7a;cursor:pointer}
 .tab:hover{color:#c00000;border-color:#c00000}
 .tab.active{background:#1a1a2e;border-color:#1a1a2e;color:#fff}
@@ -140,6 +140,7 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 .cat-table input::placeholder{color:#b0b6bf;font-style:italic}
 .cat-table .path{display:block;font-size:10.5px;color:#a0a8b0;font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .cat-table .hint{font-size:10.5px;color:#9aa1ac;padding-left:4px;white-space:nowrap}
+#armFilters[hidden],#grFilters[hidden],#srFilters[hidden]{display:none!important}
 .roles-table td{vertical-align:middle}
 .roles-table td.rl b{display:block;font-size:13px}
 .roles-table td.rl small{display:block;color:#a0a8b0;font-size:10.5px;margin-top:2px}
@@ -482,6 +483,8 @@ body.srv.srv-admin #srvUsersBox{display:block}
     <button type="button" class="tab" data-tab="waybills">🧾 Журнал ТН/ТТН<span class="cnt" id="lgCntWb">0</span></button>
     <button type="button" class="tab" data-tab="catalog">📚 Справочник<span class="cnt" id="catCount">…</span></button>
     <button type="button" class="tab" data-tab="contractors">📇 Контрагенты<span class="cnt" id="ctrCount">0</span></button>
+    <button type="button" class="tab" data-tab="certs">📜 Сертификаты<span class="cnt" id="certCount">…</span></button>
+    <button type="button" class="tab" data-tab="photos">📷 Фото объектов<span class="cnt" id="phCount">…</span></button>
   </nav>
 
 <div id="tabJournal">
@@ -638,6 +641,11 @@ body.srv.srv-admin #srvUsersBox{display:block}
         <select id="srfSys"><option value="">Все дизайны</option><option value="s">S 100</option><option value="s150">S 150</option><option value="a85">AN85A</option><option value="a135">AN135A</option><option value="c85">AN85AC</option><option value="c135">AN135AC</option><option value="ins">Вставки</option><option value="common">Общие</option></select>
         <select id="srfColor"><option value="">Все цвета</option><option value="9003">RAL 9003</option><option value="9006">RAL 9006</option><option value="7004">RAL 7004</option><option value="7024">RAL 7024</option><option value="9005">RAL 9005</option><option value="wood">Под дерево</option></select>
         <label style="font-size:12px"><input type="checkbox" id="srfFree"> без привязки</label>
+      </span>
+      <span id="armFilters" hidden style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <select id="armSys"><option value="">T24 и T15</option><option value="T24">Только T24</option><option value="T15">Только T15</option><option value="angle">Уголок</option></select>
+        <select id="armColor"><option value="">Все цвета</option><option value="white">Белый</option><option value="met">Металлик</option><option value="metm">Металлик матовый</option><option value="black">Чёрный</option><option value="graf">Графит</option><option value="chrome">Суперхром</option></select>
+        <label style="font-size:12px;display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="armFree"> только непривязанные</label>
       </span>
       <span id="grFilters" hidden style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center">
         <select id="grfSys"><option value="">Все системы</option><option value="gl15">GL15</option><option value="cl27">Классика 27 мм</option><option value="cl40">Классика 40 мм</option><option value="common">Общие (соединитель, уголок)</option></select>
@@ -934,7 +942,7 @@ body.srv.srv-admin #srvUsersBox{display:block}
 
     <div class="sect">Резервная копия и перенос данных</div>
     <div class="hintline" style="margin-top:0">Копия сохраняет в один файл все счета и КП, справочник товаров, номенклатуру 1С, контрагентов и настройки. Делайте её перед обновлениями и по пятницам. <span id="bkLast"></span></div>
-    <div style="margin:8px 0 6px"><button type="button" class="btn primary" id="btnBackup">💾 Резервная копия всей базы</button> <button type="button" class="btn" id="btnRestore">⤴ Восстановить из копии</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+    <div style="margin:8px 0 6px"><button type="button" class="btn primary" id="btnBackup">💾 Резервная копия всей базы</button> <button type="button" class="btn" id="btnRestore">⤴ Восстановить из копии</button><input type="file" id="restoreFile" accept=".cubica,.json,application/json" hidden></div>
     <div id="srvDataBox" style="margin:6px 0 14px"><button type="button" class="btn" id="btnMigrate">⬆ Перенести данные из этого браузера на сервер</button><div class="hintline">Нужно один раз: после первого входа администратором в режиме «Сервер».</div></div>
     <div class="mrow">
       <div class="fld"><label for="sNotifySound">Звук при уведомлении о действии клиента</label><select id="sNotifySound"><option value="1">Да</option><option value="0">Нет</option></select></div>
@@ -2439,6 +2447,15 @@ $('mStatus').addEventListener('change', function () {
       if ($('srfFree').checked) { var b2 = CJ.rolesMap()[d.key]; if (b2 && b2.code) return false; }
       return true;
     }
+    if (rolesCalc === 'armstrong') {
+      var as = $('armSys').value, ac = $('armColor').value;
+      var grp = d.grp || (/^arm\.(main3600|cross1200|cross600)$/.test(d.key) ? 'T24' : d.key === 'arm.angle' ? 'angle' : '');
+      var col = d.color || (grp ? 'white' : '');
+      if (as && grp !== as) return false;
+      if (ac && col !== ac) return false;
+      if ($('armFree').checked) { var b3 = CJ.rolesMap()[d.key]; if (b3 && b3.code) return false; }
+      return true;
+    }
     if (rolesCalc !== 'grilyato') return true;
     var fs = $('grfSys').value, fc = $('grfCell').value, fo = $('grfColor').value;
     if (fs && d.grp !== fs) return false;
@@ -2471,6 +2488,7 @@ $('mStatus').addEventListener('change', function () {
   function renderRoles() {
     if (!coreHasRoles()) { $('rolesBody').innerHTML = ''; $('rolesInfo').textContent = 'Загружена старая версия journal-core.js — обновите файл и нажмите Ctrl+F5.'; return; }
     var m = CJ.rolesMap(), idx = CJ.nomIndex(), all = CJ.roleDefs(rolesCalc);
+    $('armFilters').hidden = rolesCalc !== 'armstrong';
     $('grFilters').hidden = rolesCalc !== 'grilyato';
     $('srFilters').hidden = rolesCalc !== 'srail';
     var defs = all.filter(roleFilterOk);
@@ -2557,7 +2575,7 @@ $('mStatus').addEventListener('change', function () {
       $('rolesCalc').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
       renderRoles();
     });
-    ['grfSys', 'grfCell', 'grfColor', 'grfFree', 'srfSys', 'srfColor', 'srfFree'].forEach(function (id) { $(id).addEventListener('change', renderRoles); });
+    ['armSys', 'armColor', 'armFree', 'grfSys', 'grfCell', 'grfColor', 'grfFree', 'srfSys', 'srfColor', 'srfFree'].forEach(function (id) { $(id).addEventListener('change', renderRoles); });
     $('rolesBody').addEventListener('click', function (e) {
       var tr = e.target.closest('tr[data-role]'); if (!tr) return;
       var key = tr.getAttribute('data-role');
@@ -3863,6 +3881,7 @@ $('mStatus').addEventListener('change', function () {
       ['journal', 'logist', 'sheets', 'suppliers', 'waybills', 'catalog', 'contractors'].forEach(function (t) {
         show(document.querySelector('.tab[data-tab="' + t + '"]'), ok('tab_' + t));
       });
+      ['certs', 'photos'].forEach(function (t) { show(document.querySelector('.tab[data-tab="' + t + '"]'), ok('tab_journal') || ok('tab_catalog')); });
       var act = document.querySelector('.tab.active');
       if (act && act.style.display === 'none') {
         var first = Array.prototype.filter.call(document.querySelectorAll('.tab'), function (t) { return t.style.display !== 'none'; })[0];
@@ -4241,20 +4260,28 @@ $('mStatus').addEventListener('change', function () {
       return p.then(function () { out.browser = browserDump(); return idbRaw(); }).then(function (c) { out.browserContractors = c; return out; });
     }
     function download(name, text) {
-      var blob = new Blob([text], { type: 'application/json' }), a = document.createElement('a');
+      var blob = new Blob(text, { type: 'application/octet-stream' }), a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
     }
     var busyBk = false;
     function doBackup() {
       if (busyBk) return; busyBk = true; toast('Собираю копию…');
+      var withFiles = api() && !!user(), head, chunks = [], stat = { certs: 0, photos: 0 };
       buildBackup().then(function (b) {
+        head = b; b.format = 'cubica-backup-2'; b.withFiles = withFiles;
+        chunks.push(new Blob([JSON.stringify(b) + '\n']));
+        if (!withFiles) return;
+        return window.CubFiles.exportLines(function (o) { chunks.push(new Blob([JSON.stringify(o) + '\n'])); if (o.kind === 'cert') stat.certs++; if (o.kind === 'photo') stat.photos++; },
+          function (msg) { toast(msg); });
+      }).then(function () {
+        chunks.push(new Blob([JSON.stringify({ kind: 'end', certs: stat.certs, photos: stat.photos }) + '\n']));
         var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
         var day = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-        download('cubica_backup_' + day + '.json', JSON.stringify(b));
+        download('cubica_backup_' + day + '.cubica', chunks);
         lsSet('cj_last_backup', day + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes())); refreshHeader();
-        var n = b.server ? (b.server.records || []).length : (function () { try { return JSON.parse(b.browser.cubica_journal_v2 || '[]').length; } catch (e) { return 0; } })();
-        toast('Копия сохранена в файл (счетов и КП: ' + n + ')');
+        var n = head.server ? (head.server.records || []).length : (function () { try { return JSON.parse(head.browser.cubica_journal_v2 || '[]').length; } catch (e) { return 0; } })();
+        toast('Копия сохранена: счетов и КП ' + n + (withFiles ? ', сертификатов ' + stat.certs + ', фото ' + stat.photos : '. Сертификаты и фото есть только в режиме «Сервер»'));
       }).catch(function (e) { toast('Копию сделать не удалось: ' + e.message, true); }).then(function () { busyBk = false; });
     }
     $('btnBackupTop').addEventListener('click', doBackup);
@@ -4287,17 +4314,22 @@ $('mStatus').addEventListener('change', function () {
     }
     $('restoreFile').addEventListener('change', function () {
       var f = this.files && this.files[0]; this.value = ''; if (!f) return;
-      var rd = new FileReader();
-      rd.onload = function () {
-        var b; try { b = JSON.parse(rd.result); } catch (e) { toast('Это не файл копии', true); return; }
-        if (!b || b.format !== 'cubica-backup-1') { toast('Это не файл копии CUBICA', true); return; }
+      readHead(f).then(function (b) {
+        if (!b || (b.format !== 'cubica-backup-1' && b.format !== 'cubica-backup-2')) { toast('Это не файл копии CUBICA', true); return; }
+        var v2 = b.format === 'cubica-backup-2' && b.withFiles;
         if (api()) {
           if (!isAdmin()) { toast('Восстановление на сервер доступно только администратору', true); return; }
           var sv = b.server || localToServer(b);
           if (!sv) { toast('В файле нет данных для сервера', true); return; }
           if (!confirm('Загрузить данные из копии от ' + b.createdAt.slice(0, 10) + ' на сервер?\nЗаписи с теми же номерами будут перезаписаны копией. Сотрудники и пароли не меняются.')) return;
           putServerParts({ records: sv.records, catalog: sv.catalog, nomText: sv.nomText, ctrText: sv.ctrText, settingsText: sv.settingsText })
-            .then(function (fails) { toast(fails ? 'Готово, но не загрузилось записей: ' + fails : 'Копия загружена на сервер', !!fails); setTimeout(function () { location.reload(); }, 1500); })
+            .then(function (fails) {
+              var files = v2 ? window.CubFiles.importFile(f, eachLine, function (msg) { toast(msg); }) : Promise.resolve(null);
+              return files.then(function (st) {
+                toast((fails ? 'Готово, но не загрузилось записей: ' + fails : 'Копия загружена на сервер') + (st ? ' (сертификатов ' + st.certs + ', фото ' + st.photos + ')' : ''), !!fails);
+                setTimeout(function () { location.reload(); }, 2500);
+              });
+            })
             .catch(function (e) { toast(e.message, true); });
         } else {
           if (!b.browser) { toast('В файле нет данных этого браузера (копия сделана на сервере). Включите режим «Сервер» и войдите администратором.', true); return; }
@@ -4306,9 +4338,29 @@ $('mStatus').addEventListener('change', function () {
           var done = b.browserContractors && window.CubContr ? window.CubContr.importText(b.browserContractors) : Promise.resolve();
           Promise.resolve(done).then(function () { toast('Копия восстановлена'); setTimeout(function () { location.reload(); }, 1200); });
         }
-      };
-      rd.readAsText(f, 'utf-8');
+      }).catch(function () { toast('Это не файл копии', true); });
     });
+    /* копия читается построчно: первая строка — данные журнала, дальше по одной строке на файл */
+    function eachLine(file, fn) {
+      var reader = file.stream().pipeThrough(new TextDecoderStream()).getReader(), buf = [], n = 0, stop = {};
+      var chain = function () {
+        return reader.read().then(function (r) {
+          if (r.done) { var last = buf.join(''); return last ? Promise.resolve(fn(last, n++)) : null; }
+          var pieces = r.value.split('\n'), p = Promise.resolve();
+          pieces.forEach(function (piece, i) {
+            if (i === pieces.length - 1) { p = p.then(function () { buf.push(piece); }); return; }
+            p = p.then(function () { buf.push(piece); var line = buf.join(''); buf = []; if (!line) return; return Promise.resolve(fn(line, n++)).then(function (x) { if (x === false) throw stop; }); });
+          });
+          return p.then(chain);
+        });
+      };
+      return chain().catch(function (e) { reader.cancel(); if (e !== stop) throw e; });
+    }
+    function readHead(file) {
+      var head = null;
+      return eachLine(file, function (line) { head = JSON.parse(line); return false; }).then(function () { return head; })
+        .catch(function () { return file.text().then(JSON.parse); });
+    }
     function localToServer(b) {
       if (!b.browser) return null;
       var recs = [], cat = null;
@@ -4344,6 +4396,588 @@ $('mStatus').addEventListener('change', function () {
     }
     setTimeout(function () { if (window.CubPerm) window.CubPerm.apply(); refreshHeader(); }, 600);
   })();
+</script>
+<!-- ===================== СЕРТИФИКАТЫ ===================== -->
+<style>
+#tabCerts .ct-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+#tabCerts input[type=text],#tabCerts input[type=search],#tabCerts select,#ctOv input[type=text],#ctOv input[type=search],#ctOv input[type=date],#ctOv select{padding:10px 12px;border:1px solid #ccc;border-radius:9px;font-size:13.5px;font-family:inherit;background:#fff;width:100%}
+#tabCerts .ct-bar input{flex:1 1 260px;width:auto}#tabCerts .ct-bar select{width:auto}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ct-card,.ct-panel{background:#fff;border-radius:12px;padding:14px;border:1px solid #e8e8ec}
+.ct-card{display:flex;flex-direction:column;gap:8px}.ct-panel{margin-bottom:12px}
+.ct-top{display:flex;gap:12px}.ct-th{width:64px;height:86px;border:1px solid #e1e4e8;border-radius:6px;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:#c00000;background:#fafafa;cursor:pointer}
+.ct-mu{color:#7a828d;font-size:12px}.ct-st{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11.5px;font-weight:700;margin-top:5px}
+.ct-st.ok{background:#e5f4e8;color:#1d6b30}.ct-st.soon{background:#fff0cc;color:#8a5a00}.ct-st.bad{background:#fde3e3;color:#a30000}
+.ct-chips{display:flex;flex-wrap:wrap;gap:5px}.ct-chip{background:#eef0f4;border-radius:6px;padding:3px 8px;font-size:11.5px}.ct-chip button{border:0;background:none;padding:0 0 0 6px;cursor:pointer}
+.ct-acts{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}.ct-acts .btn{padding:7px 11px;font-size:12.5px}
+.ct-res{max-height:230px;overflow:auto;border:1px solid #e1e4e8;border-radius:8px;margin-top:6px;background:#fff}.ct-res:empty{display:none}
+.ct-res div{padding:8px 10px;border-bottom:1px solid #f0f1f3;cursor:pointer}.ct-res div:hover{background:#f7f0f0}.ct-res small{display:block;color:#8a919b}
+.ct-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0f1f3}.ct-row>div{flex:1}.ct-row input{width:18px;height:18px;margin-top:2px}
+.ct-note{background:#fff8e5;border:1px solid #f0d896;color:#8a5800;border-radius:9px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+#ctOv{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:900}
+#ctOv .box{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:620px}#ctOv label{display:block;font-weight:700;font-size:12px;color:#555;margin:10px 0 4px}
+#ctOv .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){#ctOv .two{grid-template-columns:1fr}}
+</style>
+<div id="tabCerts" hidden>
+  <div class="ct-note" id="ctNote" hidden></div>
+  <div id="ctMain">
+    <div class="ct-bar">
+      <button type="button" class="btn primary" id="ctAdd">＋ Добавить сертификат</button>
+      <input type="search" id="ctQ" placeholder="🔍 Поиск: название, номер, позиция">
+      <select id="ctKind"></select>
+      <select id="ctSt"><option value="">Все сроки</option><option value="ok">Действуют</option><option value="soon">Истекают (30 дней)</option><option value="bad">Истекли</option></select>
+      <button type="button" class="btn" id="ctReload">⟳ Обновить</button>
+    </div>
+    <div class="ct-panel">
+      <b>📤 Отправить клиенту</b>
+      <div class="ct-bar" style="margin:8px 0 0">
+        <select id="ctRec" style="max-width:100%"></select>
+        <input type="search" id="ctPq" placeholder="или начните вводить название позиции">
+      </div>
+      <div class="ct-res" id="ctPres"></div>
+      <div class="ct-chips" id="ctPicked" style="margin-top:8px"></div>
+      <div id="ctFound"></div>
+    </div>
+    <div class="ct-grid" id="ctList"></div>
+    <div class="ct-mu" id="ctUsed" style="margin-top:10px"></div>
+  </div>
+</div>
+<div id="ctOv"><div class="box">
+  <h3 id="ctTitle">Новый сертификат</h3>
+  <label>Файл (PDF или JPEG, до 10 МБ)</label><input type="file" id="ctF" accept="application/pdf,image/jpeg,image/png">
+  <div class="ct-mu" id="ctFn"></div>
+  <label>Название</label><input type="text" id="ctT" placeholder="Например: техсвидетельство на Армстронг">
+  <div class="two"><div><label>Тип</label><select id="ctK"></select></div><div><label>Номер</label><input type="text" id="ctNum"></div></div>
+  <label>Действует до (пусто — бессрочный)</label><input type="date" id="ctTill">
+  <label>К чему относится: группа 📁 или позиция</label><input type="search" id="ctBq" placeholder="Например: армстронг, грильято, 3600">
+  <div class="ct-res" id="ctBres"></div>
+  <div class="ct-chips" id="ctBsel" style="margin-top:8px"></div>
+  <div class="ct-acts" style="margin-top:16px"><button type="button" class="btn primary" id="ctSave">Сохранить</button><button type="button" class="btn" id="ctCancel">Отмена</button></div>
+</div></div>
+<script>
+(function () {
+  'use strict';
+  var CJ = window.CubicaJournal; if (!CJ) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var KINDS = ['Техническое свидетельство', 'Декларация соответствия', 'Микробиология', 'Стойкость к дез. средствам', 'Паспорт качества', 'Протокол испытаний'];
+  var PW = '0975372', CHUNK = 390000, MAX = 10 * 1024 * 1024;
+  var certs = [], limit = 0, picked = [], checks = {}, edit = null, binds = [], file = null, cache = {}, loaded = false;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var opts = KINDS.map(function (k) { return '<option>' + k + '</option>'; }).join('');
+  $('ctK').innerHTML = opts; $('ctKind').innerHTML = '<option value="">Все типы</option>' + opts;
+
+  function session() { return CJ.server && CJ.server.session(); }
+  function user() { var s = session(); return s && s.user; }
+  function canWrite() { var u = user(); return !!(u && (u.admin || (u.perms && u.perms.tab_catalog))); }
+  function raw(path, o) { return CJ.server.raw('/api/certs' + path, o); }
+  function note(t) { $('ctNote').hidden = !t; $('ctNote').textContent = t || ''; }
+
+  /* номенклатура */
+  var idx = function () { return CJ.nomIndex(); };
+  var node = function (id) { var i = idx(); return i && i.byId[id]; };
+  var isFolder = function (n) { return !!(n && (n.type === 'folder' || (n.children && n.children.length))); };
+  var npath = function (id) { return idx() ? CJ.nomPath(id).map(function (x) { return x.name; }).join(' › ') : ''; };
+  function search(q) {
+    var i = idx(), w = q.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!i || !w.length) return [];
+    var hit = function (n) { var h = (n.name + ' ' + n.id).toLowerCase(); return w.every(function (x) { return h.indexOf(x) >= 0; }); };
+    return i.folders.filter(hit).slice(0, 30).concat(i.items.filter(hit).slice(0, 60));
+  }
+  function resHtml(l) { return l.map(function (n) { return '<div data-id="' + esc(n.id) + '">' + (isFolder(n) ? '📁 ' : '') + esc(n.name) + '<small>' + esc(npath(n.id) || 'корень справочника') + '</small></div>'; }).join(''); }
+  function certsFor(id) {
+    var chain = [id].concat(idx() ? CJ.nomPath(id).map(function (x) { return x.id; }) : []);
+    return certs.filter(function (c) { return c.binds.some(function (b) { return chain.indexOf(b.id) >= 0; }); });
+  }
+
+  /* сроки и список */
+  function status(c) {
+    if (!c.till) return ['ok', 'Бессрочный'];
+    var d = Math.ceil((new Date(c.till + 'T23:59:59') - Date.now()) / 864e5), s = c.till.split('-').reverse().join('.');
+    return d <= 0 ? ['bad', 'Истёк ' + s] : d <= 30 ? ['soon', 'Истекает ' + s] : ['ok', 'Действует до ' + s];
+  }
+  function info(c) { var s = status(c); return '<div class="ct-mu">' + esc(c.kind) + (c.num ? ' · № ' + esc(c.num) : '') + '</div><span class="ct-st ' + s[0] + '">' + s[1] + '</span>'; }
+  function render() {
+    var q = $('ctQ').value.trim().toLowerCase(), f = $('ctSt').value, k = $('ctKind').value, w = canWrite();
+    var l = certs.filter(function (c) { return (!f || status(c)[0] === f) && (!k || c.kind === k) && (!q || [c.title, c.num, c.kind].concat(c.binds.map(function (b) { return b.name; })).join(' ').toLowerCase().indexOf(q) >= 0); });
+    $('ctAdd').style.display = w ? '' : 'none';
+    $('ctList').innerHTML = l.length ? l.map(function (c) {
+      var id = esc(c.id);
+      var th = c.thumb ? '<img class="ct-th" data-open="' + id + '" src="' + esc(c.thumb) + '" alt="">' : '<div class="ct-th" data-open="' + id + '">' + (c.mime === 'application/pdf' ? 'PDF' : 'JPG') + '</div>';
+      return '<div class="ct-card"><div class="ct-top">' + th + '<div><b>' + esc(c.title) + '</b>' + info(c) + '</div></div><div class="ct-chips">' +
+        (c.binds.map(function (b) { return '<span class="ct-chip">' + (b.folder ? '📁 ' : '') + esc(b.name) + '</span>'; }).join('') || '<span class="ct-mu">не привязан</span>') +
+        '</div><div class="ct-acts"><button type="button" class="btn" data-open="' + id + '">Открыть</button><button type="button" class="btn" data-send="' + id + '">Отправить</button>' +
+        (w ? '<button type="button" class="btn" data-edit="' + id + '">Изменить</button><button type="button" class="btn" data-del="' + id + '">Удалить</button>' : '') + '</div></div>';
+    }).join('') : '<div class="ct-panel ct-mu">' + (certs.length ? 'Ничего не найдено.' : 'Сертификатов пока нет. Нажмите «Добавить сертификат».') + '</div>';
+    var used = certs.reduce(function (a, c) { return a + (c.size || 0); }, 0);
+    $('ctUsed').textContent = limit ? 'Занято на сервере: ' + (used / 1048576).toFixed(1) + ' из ' + Math.round(limit / 1048576) + ' МБ' : '';
+    $('certCount').textContent = certs.length;
+    renderSend();
+  }
+  function renderSend() {
+    $('ctPicked').innerHTML = picked.map(function (id) { return '<span class="ct-chip">' + esc(node(id) ? node(id).name : id) + '<button type="button" data-unpick="' + esc(id) + '">✕</button></span>'; }).join('');
+    if (!picked.length) { $('ctFound').innerHTML = ''; return; }
+    var found = [], none = [];
+    picked.forEach(function (id) { var l = certsFor(id); if (!l.length) none.push(id); l.forEach(function (c) { if (found.indexOf(c) < 0) found.push(c); }); });
+    $('ctFound').innerHTML = found.map(function (c) {
+      var on = c.id in checks ? checks[c.id] : status(c)[0] !== 'bad';
+      return '<div class="ct-row"><input type="checkbox" data-ck="' + esc(c.id) + '"' + (on ? ' checked' : '') + '><div><b>' + esc(c.title) + '</b>' + info(c) + '</div><button type="button" class="btn" data-open="' + esc(c.id) + '">Открыть</button></div>';
+    }).join('') +
+      (none.length ? '<div class="ct-note" style="margin-top:8px">Нет сертификата для: ' + none.map(function (id) { return esc(node(id) ? node(id).name : id); }).join('; ') + '</div>' : '') +
+      (found.length ? '<div class="ct-acts" style="margin-top:12px"><button type="button" class="btn primary" data-act="send">📤 Отправить выбранные</button><button type="button" class="btn" data-act="dl">⬇ Скачать</button></div>' : '');
+  }
+  function fillRec() {
+    var rs = [];
+    try { rs = (CJ.all() || []).filter(function (r) { return (r.rows || []).some(function (x) { return x.nomId; }); }); } catch (e) {}
+    rs.sort(function (a, b) { return String(b.createdAt || b.updatedAt || '').localeCompare(String(a.createdAt || a.updatedAt || '')); });
+    var cur = $('ctRec').value;
+    $('ctRec').innerHTML = '<option value="">— позиции из счёта —</option>' + rs.slice(0, 200).map(function (r) {
+      var c = r.contractor || {};
+      return '<option value="' + esc(r.id) + '">' + esc((r.series === 'kp' ? '' : 'Счёт ') + (r.number || r.id) + (c.name ? ' · ' + c.name : '')) + '</option>';
+    }).join('');
+    $('ctRec').value = cur;
+  }
+
+  /* загрузка списка */
+  function load() {
+    var why = !CJ.isApi() ? 'Сертификаты хранятся на сервере, а журнал сейчас работает в локальном режиме. Переключите режим хранилища на «Сервер» и войдите под своим логином.' : !session() ? 'Войдите на сервер, чтобы увидеть сертификаты.' : '';
+    $('ctMain').hidden = !!why; note(why);
+    if (why) { $('certCount').textContent = '—'; return; }
+    fillRec();
+    raw('').then(function (r) {
+      var j = JSON.parse(r.text); certs = j.certs || []; limit = j.limit || 0; loaded = true; render();
+    }).catch(function (e) {
+      $('certCount').textContent = '!';
+      note(e.status === 404 ? 'Сервер ещё старой версии: обновите worker.js в Cloudflare.' : 'Не удалось загрузить сертификаты: ' + e.message);
+    });
+    if (CJ.nomLoad && !idx()) CJ.nomLoad().then(function () { if (loaded) render(); }).catch(function () {});
+  }
+
+  /* файлы */
+  function getFile(c) {
+    var key = c.id + ':' + c.ver;
+    if (cache[key]) return Promise.resolve(cache[key]);
+    var parts = [], p = Promise.resolve();
+    for (var i = 0; i < c.parts; i++) (function (i) { p = p.then(function () { return raw('/' + c.id + '/file/' + i).then(function (r) { parts.push(r.text); }); }); })(i);
+    return p.then(function () {
+      var bin = atob(parts.join('')), a = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+      var ext = c.mime === 'application/pdf' ? '.pdf' : c.mime === 'image/png' ? '.png' : '.jpg';
+      return (cache[key] = new File([a], (c.title || 'certificate').replace(/[\\/:*?"<>|]/g, '_') + ext, { type: c.mime }));
+    });
+  }
+  function download(files) {
+    files.forEach(function (f, i) { setTimeout(function () { var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 9000); }, i * 400); });
+  }
+  function fail(e) { alert('Не получилось: ' + e.message); }
+  function openCert(c) {
+    var w = window.open('', '_blank'); if (w) w.document.write('Загружаю…');
+    getFile(c).then(function (f) { var u = URL.createObjectURL(f); if (w) w.location.href = u; else download([f]); })
+      .catch(function (e) { if (w) w.close(); fail(e); });
+  }
+  function send(list) {
+    if (!list.length) return;
+    if (list.some(function (c) { return status(c)[0] === 'bad'; }) && !confirm('Среди выбранных есть просроченный документ. Всё равно отправить?')) return;
+    var names = {};
+    Promise.all(list.map(getFile)).then(function (files) {
+      files = files.map(function (f) { var n = f.name, k = 2; while (names[n]) n = f.name.replace(/(\.\w+)$/, ' (' + (k++) + ')$1'); names[n] = 1; return new File([f], n, { type: f.type }); });
+      if (navigator.canShare && navigator.canShare({ files: files })) {
+        return navigator.share({ files: files, title: 'Сертификаты CUBICA' }).catch(function (e) {
+          if (e.name === 'AbortError') return;
+          if (e.name === 'NotAllowedError') { alert('Файлы подготовлены. Нажмите «Отправить» ещё раз.'); return; }
+          download(files);
+        });
+      }
+      download(files); alert('Этот браузер не умеет отправлять файлы напрямую. Файлы скачаны — перетащите их в мессенджер.');
+    }).catch(fail);
+  }
+
+  /* форма */
+  function drawBinds() { $('ctBsel').innerHTML = binds.map(function (b, i) { return '<span class="ct-chip">' + (b.folder ? '📁 ' : '') + esc(b.name) + '<button type="button" data-unbind="' + i + '">✕</button></span>'; }).join(''); }
+  function form(c) {
+    edit = c || null; file = null; binds = c ? c.binds.slice() : [];
+    $('ctTitle').textContent = c ? 'Изменить сертификат' : 'Новый сертификат';
+    $('ctF').value = ''; $('ctFn').textContent = c ? 'Файл уже на сервере. Выберите новый, чтобы заменить.' : '';
+    $('ctT').value = c ? c.title : ''; $('ctK').value = c ? c.kind : KINDS[0]; $('ctNum').value = c ? c.num : ''; $('ctTill').value = c ? c.till : '';
+    $('ctBq').value = ''; $('ctBres').innerHTML = ''; $('ctSave').disabled = false; $('ctSave').textContent = 'Сохранить'; drawBinds(); $('ctOv').style.display = 'flex';
+  }
+  function thumbOf(f) {
+    if (f.type.indexOf('image/') !== 0) return Promise.resolve('');
+    return new Promise(function (ok) {
+      var im = new Image(), u = URL.createObjectURL(f);
+      im.onload = function () { var k = Math.min(1, 172 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .7)); };
+      im.onerror = function () { ok(''); }; im.src = u;
+    });
+  }
+  function upload(id, ver, f) {
+    return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = function () { no(new Error('не читается файл')); }; r.readAsDataURL(f); }).then(function (b) {
+      var n = Math.ceil(b.length / CHUNK), p = Promise.resolve();
+      for (var i = 0; i < n; i++) (function (i) { p = p.then(function () { $('ctSave').textContent = 'Загружаю ' + Math.round(i / n * 100) + '%'; return raw('/' + id + '/file/' + ver + '/' + i, { method: 'PUT', body: b.slice(i * CHUNK, (i + 1) * CHUNK) }); }); })(i);
+      return p.then(function () { return n; });
+    });
+  }
+  $('ctSave').onclick = function () {
+    if (!edit && !file) return alert('Выберите файл.');
+    var title = $('ctT').value.trim(); if (!title) return alert('Введите название.');
+    var id = edit ? edit.id : 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var m = { title: title, kind: $('ctK').value, num: $('ctNum').value.trim(), till: $('ctTill').value, binds: binds.slice() };
+    var isNew = !edit, old = edit, f = file;
+    $('ctSave').disabled = true;
+    var prep = f ? (function () { var ver = 'v' + Date.now().toString(36); return upload(id, ver, f).then(function (n) { return thumbOf(f).then(function (t) { m.ver = ver; m.parts = n; m.size = f.size; m.mime = f.type; m.thumb = t; }); }); })()
+      : Promise.resolve().then(function () { m.ver = old.ver; m.parts = old.parts; m.size = old.size; m.mime = old.mime; m.thumb = old.thumb; });
+    prep.then(function () { return raw('/' + id, { method: 'PUT', body: JSON.stringify(m) }); })
+      .then(function () { $('ctOv').style.display = 'none'; load(); })
+      .catch(function (e) { if (isNew) raw('/' + id, { method: 'DELETE' }).catch(function () {}); $('ctSave').disabled = false; $('ctSave').textContent = 'Сохранить'; fail(e); });
+  };
+  $('ctF').onchange = function () {
+    var x = this.files[0]; if (!x) return;
+    if (!/^(application\/pdf|image\/(jpeg|png))$/.test(x.type)) { alert('Нужен PDF или JPEG.'); this.value = ''; return; }
+    if (x.size > MAX) { alert('Файл больше 10 МБ. Сожмите его или отсканируйте с меньшим качеством.'); this.value = ''; return; }
+    file = x; $('ctFn').textContent = x.name; if (!$('ctT').value) $('ctT').value = x.name.replace(/\.\w+$/, '');
+  };
+  $('ctCancel').onclick = function () { $('ctOv').style.display = 'none'; };
+  $('ctAdd').onclick = function () { form(); };
+  $('ctReload').onclick = load;
+  $('ctQ').oninput = render; $('ctSt').onchange = render; $('ctKind').onchange = render;
+  $('ctBq').oninput = function () { $('ctBres').innerHTML = resHtml(search(this.value)); };
+  $('ctBres').onclick = function (e) { var d = e.target.closest('[data-id]'); if (!d) return; var n = node(d.getAttribute('data-id')); if (!binds.some(function (b) { return b.id === n.id; })) binds.push({ id: n.id, name: n.name, folder: isFolder(n) }); drawBinds(); };
+  $('ctPq').oninput = function () { $('ctPres').innerHTML = resHtml(search(this.value).filter(function (n) { return !isFolder(n); })); };
+  $('ctPres').onclick = function (e) { var d = e.target.closest('[data-id]'); if (!d) return; var id = d.getAttribute('data-id'); if (picked.indexOf(id) < 0) picked.push(id); $('ctPq').value = ''; $('ctPres').innerHTML = ''; renderSend(); };
+  $('ctRec').onchange = function () {
+    var id = this.value, r = id && (CJ.all() || []).filter(function (x) { return x.id === id; })[0];
+    picked = []; checks = {};
+    if (r) (r.rows || []).forEach(function (x) { if (x.nomId && picked.indexOf(x.nomId) < 0) picked.push(x.nomId); });
+    renderSend();
+  };
+  function byId(id) { return certs.filter(function (c) { return c.id === id; })[0]; }
+  function chosen() { return Array.prototype.map.call(document.querySelectorAll('#ctFound [data-ck]:checked'), function (e) { return byId(e.getAttribute('data-ck')); }).filter(Boolean); }
+  document.addEventListener('change', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-ck'); if (k) checks[k] = e.target.checked; });
+  $('ctOv').addEventListener('click', function (e) { var b = e.target.closest('[data-unbind]'); if (b) { binds.splice(+b.getAttribute('data-unbind'), 1); drawBinds(); } });
+  $('tabCerts').addEventListener('click', function (e) {
+    var t = e.target.closest('button,.ct-th'); if (!t) return;
+    var a = function (n) { return t.getAttribute(n); };
+    if (a('data-open')) openCert(byId(a('data-open')));
+    else if (a('data-send')) send([byId(a('data-send'))]);
+    else if (a('data-edit')) form(byId(a('data-edit')));
+    else if (a('data-del')) {
+      var p = prompt('Для удаления введите пароль'); if (p === null) return;
+      if (p !== PW) return alert('Пароль неверный.');
+      raw('/' + a('data-del'), { method: 'DELETE' }).then(load).catch(fail);
+    }
+    else if (a('data-unpick')) { picked = picked.filter(function (x) { return x !== a('data-unpick'); }); renderSend(); }
+    else if (a('data-act') === 'send') send(chosen());
+    else if (a('data-act') === 'dl') Promise.all(chosen().map(getFile)).then(download).catch(fail);
+  });
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest && e.target.closest('.tab'); if (!tab || !tab.getAttribute('data-tab')) return;
+    var on = tab.getAttribute('data-tab') === 'certs';
+    $('tabCerts').hidden = !on;
+    if (on) load();
+  });
+  CJ.on('auth-changed', function () { load(); });
+  setTimeout(load, 900);
+})();
+</script>
+<!-- ===================== ФОТО ОБЪЕКТОВ + ФАЙЛЫ ДЛЯ КОПИИ БАЗЫ ===================== -->
+<style>
+#tabPhotos .ph-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+#tabPhotos input[type=search],#tabPhotos select,#phOv input[type=text],#phOv input[type=search],#phOv select,#phOv textarea{padding:10px 12px;border:1px solid #ccc;border-radius:9px;font-size:13.5px;font-family:inherit;background:#fff;width:100%}
+#tabPhotos .ph-bar input{flex:1 1 260px;width:auto}#tabPhotos .ph-bar select{width:auto}
+.ph-obj{background:#fff;border:1px solid #e8e8ec;border-radius:12px;padding:14px;margin-bottom:12px}
+.ph-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.ph-head b{font-size:15px}
+.ph-mu{color:#7a828d;font-size:12px}
+.ph-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.ph-chip{background:#eef0f4;border-radius:6px;padding:3px 8px;font-size:11.5px}.ph-chip.t{background:#1a1a2e;color:#fff}.ph-chip button{border:0;background:none;padding:0 0 0 6px;cursor:pointer}
+.ph-strip{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scroll-snap-type:x proximity}
+.ph-th{position:relative;flex:none;width:210px;height:158px;border-radius:9px;background:#e9ebef;overflow:hidden;cursor:pointer;scroll-snap-align:start;border:3px solid transparent}
+.ph-th.sel{border-color:#c00000}.ph-th img{width:100%;height:100%;object-fit:cover;display:block}.ph-th input{position:absolute;top:7px;left:7px;width:22px;height:22px}
+.ph-add{display:flex;align-items:center;justify-content:center;border:2px dashed #cfd3da;background:#fff;font-weight:800;color:#7a828d;width:110px}
+.ph-cap{white-space:pre-wrap;font-size:13px;background:#f7f8fa;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.ph-acts{display:flex;gap:6px;flex-wrap:wrap}.ph-acts .btn{padding:7px 11px;font-size:12.5px}
+#phSel{position:fixed;left:0;right:0;bottom:0;background:#1a1a2e;color:#fff;padding:12px;display:none;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:800}
+#tabPhotos{padding-bottom:70px}
+#phOv{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:900}
+#phOv .box{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:640px}#phOv label{display:block;font-weight:700;font-size:12px;color:#555;margin:10px 0 4px}
+#phOv .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){#phOv .two{grid-template-columns:1fr}.ph-th{width:160px;height:120px}}
+.ph-res{max-height:200px;overflow:auto;border:1px solid #e1e4e8;border-radius:8px;margin-top:6px}.ph-res:empty{display:none}
+.ph-res div{padding:8px 10px;border-bottom:1px solid #f0f1f3;cursor:pointer}.ph-res div:hover{background:#f7f0f0}.ph-res small{display:block;color:#8a919b}
+#phBig{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:950;padding:12px}
+#phBig img{max-width:100%;max-height:80vh}#phBig .ph-acts{justify-content:center;align-items:center;color:#fff}
+</style>
+<div id="tabPhotos" hidden>
+  <div class="warn" id="phNote"></div>
+  <div id="phMain">
+    <div class="ph-bar">
+      <button type="button" class="btn primary" id="phAdd">＋ Новый объект с фото</button>
+      <input type="search" id="phQ" placeholder="🔍 Поиск: объект, клиент, счёт, позиция">
+      <select id="phFt"></select>
+      <select id="phFl"><option value="">Все привязки</option><option value="inv">Со счётом</option><option value="client">С клиентом</option><option value="pos">С номенклатурой</option><option value="none">Обезличенные</option></select>
+      <button type="button" class="btn" id="phReload">⟳ Обновить</button>
+    </div>
+    <div id="phList"></div>
+    <div class="ph-mu" id="phUsed"></div>
+  </div>
+  <div id="phSel"><b id="phSelN"></b><button type="button" class="btn primary" data-act="send">📤 Отправить</button><button type="button" class="btn" data-act="dl">⬇ Скачать</button><button type="button" class="btn" data-act="clear">Снять выбор</button></div>
+</div>
+<div id="phOv"><div class="box">
+  <h3 id="phTitle"></h3>
+  <div id="phFilesBox"><label>Фото (можно выбрать сразу несколько)</label><input type="file" id="phF" accept="image/jpeg,image/png,image/webp" multiple><div class="ph-mu" id="phFn"></div></div>
+  <label>Объект (город, помещение)</label><input type="text" id="phObj" placeholder="Например: Минск, офис на Притыцкого">
+  <div class="two">
+    <div><label>Вид потолка</label><select id="phType"></select></div>
+    <div><label>Счёт №</label><input type="text" id="phInv" list="phInvList" placeholder="можно пусто"><datalist id="phInvList"></datalist></div>
+  </div>
+  <label>Клиент</label><input type="text" id="phClient" list="phCliList" placeholder="можно пусто"><datalist id="phCliList"></datalist>
+  <label>Номенклатура: группа 📁 или позиция</label><input type="search" id="phBq" placeholder="Например: грильято, армстронг, 600х600">
+  <div class="ph-res" id="phBres"></div><div class="ph-chips" id="phBsel"></div>
+  <label>Подпись для Instagram / TikTok</label><textarea id="phCap" rows="4" placeholder="Текст и хэштеги, потом копируется одной кнопкой"></textarea>
+  <div class="ph-acts" style="margin-top:16px"><button type="button" class="btn primary" id="phSave">Сохранить</button><button type="button" class="btn" id="phCancel">Отмена</button></div>
+</div></div>
+<div id="phBig"><img alt=""><div class="ph-acts"><button type="button" class="btn" data-big="prev">‹ Назад</button><span id="phBigN"></span><button type="button" class="btn" data-big="next">Дальше ›</button><button type="button" class="btn" data-big="del">Удалить фото</button><button type="button" class="btn" data-big="close">Закрыть</button></div></div>
+<script>
+(function () {
+  'use strict';
+  var CJ = window.CubicaJournal; if (!CJ) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var TYPES = ['Армстронг', 'Грильято', 'Кубическая рейка', 'Фасадная рейка', 'S-дизайн', 'Другое'];
+  var PW = '0975372', CHUNK = 390000;
+  var objs = [], used = 0, limit = 0, sel = {}, edit = null, binds = [], picked = [], cache = {}, thumbs = {}, big = null;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  $('phType').innerHTML = '<option value="">— не указан —</option>' + TYPES.map(function (t) { return '<option>' + t + '</option>'; }).join('');
+  $('phFt').innerHTML = '<option value="">Все виды потолков</option>' + TYPES.map(function (t) { return '<option>' + t + '</option>'; }).join('');
+  function session() { return CJ.server && CJ.server.session(); }
+  function canWrite() { var s = session(), u = s && s.user; return !!(u && (u.admin || (u.perms && u.perms.tab_catalog))); }
+  function raw(path, o) { return CJ.server.raw('/api/photos' + path, o); }
+  function seq(list, fn) { return list.reduce(function (p, x, i) { return p.then(function () { return fn(x, i); }); }, Promise.resolve()); }
+  function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  var node = function (id) { var i = CJ.nomIndex(); return i && i.byId[id]; };
+  var isFolder = function (n) { return !!(n && (n.type === 'folder' || (n.children && n.children.length))); };
+  var npath = function (id) { return CJ.nomIndex() ? CJ.nomPath(id).map(function (x) { return x.name; }).join(' › ') : ''; };
+  function search(q) {
+    var i = CJ.nomIndex(), w = q.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!i || !w.length) return [];
+    var hit = function (n) { var h = (n.name + ' ' + n.id).toLowerCase(); return w.every(function (x) { return h.indexOf(x) >= 0; }); };
+    return i.folders.filter(hit).slice(0, 30).concat(i.items.filter(hit).slice(0, 60));
+  }
+
+  /* список: каждый объект — лента своих фото */
+  function linked(o, k) { return k === 'inv' ? !!o.inv : k === 'client' ? !!o.client : k === 'pos' ? o.binds.length > 0 : k === 'none' ? !o.inv && !o.client && !o.binds.length : true; }
+  function allPhotos() { var r = []; objs.forEach(function (o) { o.photos.forEach(function (p) { r.push({ o: o, p: p }); }); }); return r; }
+  function chosen() { return allPhotos().filter(function (x) { return sel[x.p.id]; }); }
+  function byId(id) { return objs.filter(function (o) { return o.id === id; })[0]; }
+  var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); loadThumb(e.target); } }); }, { rootMargin: '300px' }) : null;
+  function loadThumb(img) {
+    var id = img.getAttribute('data-thumb');
+    (thumbs[id] ? Promise.resolve(thumbs[id]) : raw('/p/' + id + '/part/999').then(function (r) { return (thumbs[id] = 'data:image/jpeg;base64,' + r.text); }))
+      .then(function (u) { img.src = u; }).catch(function () { img.alt = 'не загрузилось'; });
+  }
+  function render() {
+    var q = $('phQ').value.trim().toLowerCase(), t = $('phFt').value, l = $('phFl').value, w = canWrite();
+    var list = objs.filter(function (o) { return (!t || o.type === t) && linked(o, l) && (!q || [o.title, o.inv, o.client, o.type, o.caption].concat(o.binds.map(function (b) { return b.name; })).join(' ').toLowerCase().indexOf(q) >= 0); });
+    $('phAdd').style.display = w ? '' : 'none';
+    $('phList').innerHTML = list.length ? list.map(function (o) {
+      var id = esc(o.id);
+      return '<div class="ph-obj" data-obj="' + id + '"><div class="ph-head"><div><b>' + esc(o.title || 'Без названия') + '</b><div class="ph-mu">' + new Date(o.created || o.at).toLocaleDateString('ru-RU') + ' · фото: ' + o.photos.length + (o.sent ? ' · отправляли ' + o.sent + ' раз' : '') + '</div></div></div>' +
+        '<div class="ph-chips">' + (o.type ? '<span class="ph-chip t">' + esc(o.type) + '</span>' : '') + (o.inv ? '<span class="ph-chip">Счёт ' + esc(o.inv) + '</span>' : '') + (o.client ? '<span class="ph-chip">👤 ' + esc(o.client) + '</span>' : '') +
+        o.binds.map(function (b) { return '<span class="ph-chip">' + (b.folder ? '📁 ' : '') + esc(b.name) + '</span>'; }).join('') + (linked(o, 'none') ? '<span class="ph-chip">обезличено</span>' : '') + '</div>' +
+        '<div class="ph-strip">' + o.photos.map(function (p, i) { var pid = esc(p.id); return '<div class="ph-th' + (sel[p.id] ? ' sel' : '') + '" data-view="' + i + '"><img data-thumb="' + pid + '" alt=""><input type="checkbox" data-ck="' + pid + '"' + (sel[p.id] ? ' checked' : '') + '></div>'; }).join('') +
+        (w ? '<div class="ph-th ph-add" data-act="more">＋ фото</div>' : '') + '</div>' +
+        (o.caption ? '<div class="ph-cap">' + esc(o.caption) + '</div>' : '') +
+        '<div class="ph-acts"><button type="button" class="btn" data-act="sendObj">📤 Отправить все</button><button type="button" class="btn" data-act="dlObj">⬇ Скачать все</button>' +
+        (o.caption ? '<button type="button" class="btn" data-act="copy">📋 Скопировать подпись</button>' : '') +
+        (w ? '<button type="button" class="btn" data-act="edit">Изменить</button><button type="button" class="btn" data-act="del">Удалить объект</button>' : '') + '</div></div>';
+    }).join('') : '<div class="ph-obj ph-mu">' + (objs.length ? 'Ничего не найдено.' : 'Фото пока нет. Нажмите «Новый объект с фото».') + '</div>';
+    Array.prototype.forEach.call($('phList').querySelectorAll('img[data-thumb]'), function (img) { var id = img.getAttribute('data-thumb'); if (thumbs[id]) img.src = thumbs[id]; else if (io) io.observe(img); else loadThumb(img); });
+    var n = chosen().length; $('phSel').style.display = n ? 'flex' : 'none'; $('phSelN').textContent = 'Выбрано: ' + n;
+    $('phUsed').textContent = limit ? 'Фото и сертификаты занимают ' + (used / 1048576).toFixed(1) + ' из ' + Math.round(limit / 1048576) + ' МБ' : '';
+    $('phCount').textContent = allPhotos().length;
+  }
+  function lists() {
+    var rec = []; try { rec = CJ.all() || []; } catch (e) {}
+    var fill = function (id, arr) { var seen = {}; $(id).innerHTML = arr.filter(function (v) { if (!v || seen[v]) return false; return (seen[v] = true); }).map(function (v) { return '<option value="' + esc(v) + '">'; }).join(''); };
+    fill('phInvList', rec.map(function (r) { return r.number; }).concat(objs.map(function (o) { return o.inv; })));
+    fill('phCliList', rec.map(function (r) { return r.contractor && r.contractor.name; }).concat(objs.map(function (o) { return o.client; })));
+  }
+  function load() {
+    var why = !CJ.isApi() ? 'Фото хранятся на сервере, а журнал сейчас работает в локальном режиме. Переключите режим хранилища на «Сервер» и войдите под своим логином.' : !session() ? 'Войдите на сервер, чтобы увидеть фото.' : '';
+    $('phMain').hidden = !!why; $('phNote').textContent = why; $('phNote').classList.toggle('show', !!why);
+    if (why) { $('phCount').textContent = '—'; return Promise.resolve(); }
+    if (CJ.nomLoad && !CJ.nomIndex()) CJ.nomLoad().catch(function () {});
+    return raw('').then(function (r) { var j = JSON.parse(r.text); objs = j.objects || []; used = j.used || 0; limit = j.limit || 0; render(); })
+      .catch(function (e) { $('phCount').textContent = '!'; $('phNote').textContent = e.status === 404 ? 'Сервер ещё старой версии: обновите worker.js в Cloudflare.' : 'Не удалось загрузить фото: ' + e.message; $('phNote').classList.add('show'); });
+  }
+
+  /* файлы */
+  function getB64(p) { var parts = []; var n = []; for (var i = 0; i < p.parts; i++) n.push(i); return seq(n, function (i) { return raw('/p/' + p.id + '/part/' + i).then(function (r) { parts.push(r.text); }); }).then(function () { return parts.join(''); }); }
+  function getFile(x, i) {
+    var name = 'CUBICA_' + (x.o.type || 'объект').replace(/\s+/g, '_') + '_' + (i + 1) + '.jpg';
+    return (cache[x.p.id] ? Promise.resolve(cache[x.p.id]) : getB64(x.p).then(function (b) { var bin = atob(b), a = new Uint8Array(bin.length); for (var k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k); return (cache[x.p.id] = new Blob([a], { type: 'image/jpeg' })); }))
+      .then(function (blob) { return new File([blob], name, { type: 'image/jpeg' }); });
+  }
+  function getFiles(list) { var out = []; return seq(list, function (x, i) { return getFile(x, i).then(function (f) { out.push(f); }); }).then(function () { return out; }); }
+  function download(files) { files.forEach(function (f, i) { setTimeout(function () { var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 9000); }, i * 400); }); }
+  function fail(e) { alert('Не получилось: ' + e.message); }
+  function markSent(list) {
+    if (!canWrite()) return;
+    var seen = {}; list.forEach(function (x) { if (seen[x.o.id]) return; seen[x.o.id] = 1; x.o.sent = (x.o.sent || 0) + 1; raw('/obj/' + x.o.id, { method: 'PUT', body: JSON.stringify(x.o) }).catch(function () {}); });
+    render();
+  }
+  function send(list) {
+    if (!list.length) return;
+    getFiles(list).then(function (files) {
+      if (navigator.canShare && navigator.canShare({ files: files })) {
+        return navigator.share({ files: files }).then(function () { markSent(list); }, function (e) {
+          if (e.name === 'AbortError') return;
+          if (e.name === 'NotAllowedError') { alert('Фото подготовлены. Нажмите «Отправить» ещё раз.'); return; }
+          download(files);
+        });
+      }
+      download(files); alert('Этот браузер не умеет отправлять файлы напрямую. Фото скачаны — перетащите их в мессенджер или соцсеть.');
+    }).catch(fail);
+  }
+
+  /* загрузка */
+  function jpeg(img, max, q) { var k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q).split(',')[1]; }
+  function prepare(f) {
+    return new Promise(function (ok, no) {
+      var im = new Image(), u = URL.createObjectURL(f);
+      im.onload = function () { var r = { data: jpeg(im, 1920, .82), thumb: jpeg(im, 420, .72), name: f.name }; URL.revokeObjectURL(u); ok(r); };
+      im.onerror = function () { URL.revokeObjectURL(u); no(new Error('не открывается файл ' + f.name + ' (нужен JPEG или PNG)')); }; im.src = u;
+    });
+  }
+  function putPhoto(objId, id, data, thumb, at) {
+    var n = Math.ceil(data.length / CHUNK), idx = []; for (var i = 0; i < n; i++) idx.push(i);
+    return seq(idx, function (i) { return raw('/p/' + id + '/part/' + i, { method: 'PUT', body: data.slice(i * CHUNK, (i + 1) * CHUNK) }); })
+      .then(function () { return raw('/p/' + id + '/part/999', { method: 'PUT', body: thumb }); })
+      .then(function () { return raw('/p/' + id, { method: 'PUT', body: JSON.stringify({ obj: objId, parts: n, size: Math.round((data.length + thumb.length) * .75), at: at }) }); })
+      .catch(function (e) { return raw('/p/' + id, { method: 'DELETE' }).catch(function () {}).then(function () { throw e; }); });
+  }
+
+  /* форма объекта */
+  function drawBinds() { $('phBsel').innerHTML = binds.map(function (b, i) { return '<span class="ph-chip">' + (b.folder ? '📁 ' : '') + esc(b.name) + '<button type="button" data-unbind="' + i + '">✕</button></span>'; }).join(''); }
+  function form(o, addOnly) {
+    edit = o || null; picked = []; binds = o ? o.binds.slice() : [];
+    $('phTitle').textContent = !o ? 'Новый объект' : addOnly ? 'Добавить фото в объект' : 'Изменить объект';
+    $('phF').value = ''; $('phFn').textContent = '';
+    $('phObj').value = o ? o.title : ''; $('phType').value = o ? o.type : ''; $('phInv').value = o ? o.inv : ''; $('phClient').value = o ? o.client : ''; $('phCap').value = o ? o.caption : '';
+    $('phBq').value = ''; $('phBres').innerHTML = ''; drawBinds(); lists();
+    $('phSave').disabled = false; $('phSave').textContent = 'Сохранить'; $('phOv').style.display = 'flex';
+  }
+  $('phF').onchange = function () { picked = Array.prototype.slice.call(this.files); $('phFn').textContent = picked.length ? 'Выбрано фото: ' + picked.length + '. Они уменьшатся автоматически.' : ''; };
+  $('phSave').onclick = function () {
+    if (!edit && !picked.length) return alert('Выберите хотя бы одно фото.');
+    var o = edit, id = o ? o.id : uid('o');
+    var m = { title: $('phObj').value.trim(), type: $('phType').value, inv: $('phInv').value.trim(), client: $('phClient').value.trim(), caption: $('phCap').value.trim(), binds: binds.slice(), sent: o ? o.sent : 0, created: o ? (o.created || o.at) : new Date().toISOString() };
+    var bad = [], ok = 0, files = picked.slice(), base = Date.now();
+    $('phSave').disabled = true;
+    raw('/obj/' + id, { method: 'PUT', body: JSON.stringify(m) }).then(function () {
+      return seq(files, function (f, i) {
+        $('phSave').textContent = 'Загружаю ' + (i + 1) + ' из ' + files.length;
+        return prepare(f).then(function (r) { return putPhoto(id, uid('p'), r.data, r.thumb, new Date(base + i).toISOString()); }).then(function () { ok++; }, function (e) { bad.push(e.message); });
+      });
+    }).then(function () {
+      if (!o && !ok) return raw('/obj/' + id, { method: 'DELETE' }).then(function () { throw new Error(bad[0]); });
+      $('phOv').style.display = 'none';
+      if (bad.length) alert('Не загрузилось фото: ' + bad.length + '. ' + bad[0]);
+      return load();
+    }).catch(function (e) { $('phSave').disabled = false; $('phSave').textContent = 'Сохранить'; fail(e); });
+  };
+  $('phCancel').onclick = function () { $('phOv').style.display = 'none'; };
+  $('phAdd').onclick = function () { form(); };
+  $('phReload').onclick = load;
+  $('phQ').oninput = render; $('phFt').onchange = render; $('phFl').onchange = render;
+  $('phBq').oninput = function () { $('phBres').innerHTML = search(this.value).map(function (n) { return '<div data-id="' + esc(n.id) + '">' + (isFolder(n) ? '📁 ' : '') + esc(n.name) + '<small>' + esc(npath(n.id) || 'корень справочника') + '</small></div>'; }).join(''); };
+  $('phBres').onclick = function (e) { var d = e.target.closest('[data-id]'); if (!d) return; var n = node(d.getAttribute('data-id')); if (!binds.some(function (b) { return b.id === n.id; })) binds.push({ id: n.id, name: n.name, folder: isFolder(n) }); drawBinds(); };
+  $('phOv').addEventListener('click', function (e) { var b = e.target.closest('[data-unbind]'); if (b) { binds.splice(+b.getAttribute('data-unbind'), 1); drawBinds(); } });
+
+  /* просмотр крупно */
+  function showBig() {
+    var o = byId(big.obj), p = o && o.photos[big.i]; if (!p) { $('phBig').style.display = 'none'; big = null; return; }
+    $('phBigN').textContent = (big.i + 1) + ' из ' + o.photos.length;
+    var img = $('phBig').querySelector('img'); img.src = thumbs[p.id] || ''; $('phBig').style.display = 'flex';
+    $('phBig').querySelector('[data-big=del]').style.display = canWrite() ? '' : 'none';
+    getFile({ o: o, p: p }, big.i).then(function (f) { if (big && o.photos[big.i] === p) img.src = URL.createObjectURL(f); }).catch(fail);
+  }
+  $('phBig').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-big]'); if (!b || !big) return;
+    var a = b.getAttribute('data-big'), o = byId(big.obj), n = o.photos.length;
+    if (a === 'close') { $('phBig').style.display = 'none'; big = null; }
+    else if (a === 'prev') { big.i = (big.i + n - 1) % n; showBig(); }
+    else if (a === 'next') { big.i = (big.i + 1) % n; showBig(); }
+    else if (a === 'del') {
+      var v = prompt('Для удаления введите пароль'); if (v === null) return; if (v !== PW) return alert('Пароль неверный.');
+      var pid = o.photos[big.i].id;
+      raw('/p/' + pid, { method: 'DELETE' }).then(function () { delete sel[pid]; $('phBig').style.display = 'none'; big = null; return load(); }).catch(fail);
+    }
+  });
+
+  $('tabPhotos').addEventListener('click', function (e) {
+    var ck = e.target.closest('[data-ck]');
+    if (ck) { if (ck.checked) sel[ck.getAttribute('data-ck')] = 1; else delete sel[ck.getAttribute('data-ck')]; render(); return; }
+    var t = e.target.closest('[data-act],[data-view]'); if (!t) return;
+    var box = t.closest('[data-obj]'), o = box && byId(box.getAttribute('data-obj')), a = t.getAttribute('data-act');
+    var all = function () { return o.photos.map(function (p) { return { o: o, p: p }; }); };
+    if (t.hasAttribute('data-view')) { big = { obj: o.id, i: +t.getAttribute('data-view') }; showBig(); }
+    else if (a === 'more') { form(o, true); $('phF').click(); }
+    else if (a === 'edit') form(o);
+    else if (a === 'sendObj') send(all());
+    else if (a === 'dlObj') getFiles(all()).then(download).catch(fail);
+    else if (a === 'copy') navigator.clipboard.writeText(o.caption).then(function () { t.textContent = '✓ Подпись скопирована'; }, function () { prompt('Скопируйте подпись', o.caption); });
+    else if (a === 'del') {
+      var v = prompt('Для удаления объекта со всеми фото введите пароль'); if (v === null) return; if (v !== PW) return alert('Пароль неверный.');
+      raw('/obj/' + o.id, { method: 'DELETE' }).then(function () { o.photos.forEach(function (p) { delete sel[p.id]; }); return load(); }).catch(fail);
+    }
+    else if (a === 'send') send(chosen());
+    else if (a === 'dl') getFiles(chosen()).then(download).catch(fail);
+    else if (a === 'clear') { sel = {}; render(); }
+  });
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest && e.target.closest('.tab'); if (!tab || !tab.getAttribute('data-tab')) return;
+    var on = tab.getAttribute('data-tab') === 'photos';
+    $('tabPhotos').hidden = !on; if (on) load();
+  });
+  CJ.on('auth-changed', function () { load(); });
+  setTimeout(load, 1100);
+
+  /* ---- файлы сертификатов и фото для полной копии базы ---- */
+  function cert(path, o) { return CJ.server.raw('/api/certs' + path, o); }
+  window.CubFiles = {
+    exportLines: function (push, progress) {
+      var certs, list;
+      return cert('').then(function (r) { certs = JSON.parse(r.text).certs; return raw(''); }).then(function (r) {
+        list = JSON.parse(r.text).objects;
+        return seq(certs, function (c, i) {
+          progress('Копия: сертификат ' + (i + 1) + ' из ' + certs.length);
+          var parts = [], n = []; for (var k = 0; k < c.parts; k++) n.push(k);
+          return seq(n, function (k) { return cert('/' + c.id + '/file/' + k).then(function (x) { parts.push(x.text); }); }).then(function () { push({ kind: 'cert', meta: c, data: parts.join('') }); });
+        });
+      }).then(function () {
+        var total = list.reduce(function (a, o) { return a + o.photos.length; }, 0), done = 0;
+        return seq(list, function (o) {
+          push({ kind: 'object', meta: o });
+          return seq(o.photos, function (p) {
+            progress('Копия: фото ' + (++done) + ' из ' + total);
+            return getB64(p).then(function (data) { return raw('/p/' + p.id + '/part/999').then(function (t) { push({ kind: 'photo', id: p.id, obj: o.id, at: p.at, data: data, thumb: t.text }); }); });
+          });
+        });
+      });
+    },
+    importFile: function (file, eachLine, progress) {
+      var st = { certs: 0, photos: 0 }, ended = false;
+      return eachLine(file, function (line, i) {
+        if (i === 0) return;
+        var x = JSON.parse(line);
+        if (x.kind === 'end') { ended = true; return; }
+        if (x.kind === 'object') return raw('/obj/' + x.meta.id, { method: 'PUT', body: JSON.stringify(x.meta) });
+        if (x.kind === 'photo') { progress('Восстанавливаю фото ' + (st.photos + 1)); return putPhoto(x.obj, x.id, x.data, x.thumb, x.at).then(function () { st.photos++; }); }
+        if (x.kind === 'cert') {
+          progress('Восстанавливаю сертификат ' + (st.certs + 1));
+          var c = x.meta, ver = 'v' + Date.now().toString(36) + st.certs, n = Math.ceil(x.data.length / CHUNK), idx = []; for (var k = 0; k < n; k++) idx.push(k);
+          return seq(idx, function (k) { return cert('/' + c.id + '/file/' + ver + '/' + k, { method: 'PUT', body: x.data.slice(k * CHUNK, (k + 1) * CHUNK) }); })
+            .then(function () { var m = {}; for (var key in c) m[key] = c[key]; m.ver = ver; m.parts = n; return cert('/' + c.id, { method: 'PUT', body: JSON.stringify(m) }); })
+            .then(function () { st.certs++; });
+        }
+      }).then(function () { if (!ended) throw new Error('файл копии обрезан: восстановлено сертификатов ' + st.certs + ', фото ' + st.photos); return st; });
+    }
+  };
+})();
 </script>
 </body>
 </html>
