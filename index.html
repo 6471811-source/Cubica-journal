@@ -1199,7 +1199,7 @@ body.srv.srv-admin #srvUsersBox{display:block}
         '<td><div class="acts">' +
           '<button type="button" data-act="open" title="Открыть карточку">📂</button>' +
           '<button type="button" data-act="calc" title="Открыть в калькуляторе">🧮</button>' +
-          (isCubicRailRecord(r) ? '<button type="button" data-act="pro" title="PRO: визуал, проект и файлы для дизайнера">PRO</button>' : '') +
+          (isCubicRailRecord(r) || isClassicGrilyatoRecord(r) ? '<button type="button" data-act="pro" title="PRO: визуал, проект и файлы для дизайнера">PRO</button>' : '') +
           '<button type="button" data-act="i5" title="Открыть в счёте (i5)">📄</button>' +
           '<button type="button" data-act="dup" title="Копировать запись">📋</button>' +
           '<button type="button" data-act="del" title="Удалить">✕</button>' +
@@ -1634,13 +1634,21 @@ body.srv.srv-admin #srvUsersBox{display:block}
     var rooms = Array.isArray(rec.rooms) ? rec.rooms : [];
     return rooms.length > 0 && rooms.every(function (x) { return x && Number(x.L_in) > 0 && Number(x.W_in) > 0 && Number(x.railW) > 0 && Number(x.railH) > 0; });
   }
+  function isClassicGrilyatoRecord(rec) {
+    if (!rec || rec.type !== 'grilyato') return false;
+    var rooms = Array.isArray(rec.rooms) ? rec.rooms : [];
+    return rooms.some(function (x) {
+      var sys = x && (x.grSys || (rec.meta && rec.meta.grSys));
+      return (sys === 'cl27' || sys === 'cl40') && Number(x.L_in) > 0 && Number(x.W_in) > 0;
+    });
+  }
   function actionOpenPro(rec) {
     if (document.getElementById('proLayer')) return;
     var layer = document.createElement('div');
     layer.id = 'proLayer';
     layer.style.cssText = 'position:fixed;inset:0;z-index:100000';
     var frame = document.createElement('iframe');
-    frame.src = '/visual_pdf/index.html?jid=' + encodeURIComponent(rec.id);
+    frame.src = '/visual_pdf/' + (rec.type === 'grilyato' ? 'grilyato' : 'index') + '.html?jid=' + encodeURIComponent(rec.id);
     frame.title = 'PRO';
     frame.allow = 'web-share';
     frame.style.cssText = 'width:100%;height:100%;border:0';
@@ -4051,10 +4059,11 @@ $('mStatus').addEventListener('change', function () {
       fetch(base + '/events?after=' + (first ? 999999999 : Number(seq)))
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (j) {
-          busy = false;
-          if (typeof j.seq === 'number') localStorage.setItem(K_SEQ, String(j.seq));
-          if (!first && j.events && j.events.length) applyEvents(j.events);
-        }).catch(function () { busy = false; });
+          var done = function () { if (typeof j.seq === 'number') localStorage.setItem(K_SEQ, String(j.seq)); busy = false; };
+          if (first || !j.events || !j.events.length) { done(); return; }
+          // сначала свежие записи с сервера, потом отметка: иначе устаревшая копия затирает ссылку клиенту
+          return CJ.sync().then(function () { applyEvents(j.events); done(); });
+        }).catch(function () { busy = false; }); // не получилось: событие останется и придёт при следующей проверке
     }
     badge(); poll();
     setInterval(poll, 30000);
