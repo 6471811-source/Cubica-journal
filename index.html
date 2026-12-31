@@ -55,6 +55,8 @@ td.muted{color:#9aa1ac;font-size:12px;white-space:nowrap}
 .acts{display:flex;gap:4px;justify-content:flex-end}
 .acts button{width:30px;height:30px;border-radius:7px;border:1px solid #e6e6e6;background:#fff;cursor:pointer;font-size:13px;line-height:1;padding:0;transition:all .15s}
 .acts button:hover{border-color:#c00000;background:#fff5f5}
+.acts button[data-act="pro"]{width:auto;padding:0 8px;font-weight:700;font-size:11px;color:#fff;background:#c00000;border-color:#c00000}
+.acts button[data-act="pro"]:hover{background:#9e0000}
 .empty{padding:60px 20px;text-align:center;color:#9aa1ac;font-size:14px}
 .empty b{display:block;font-size:36px;margin-bottom:12px;opacity:.5}
 .modal{position:fixed;inset:0;background:rgba(15,15,25,.7);z-index:2000;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto}
@@ -1197,6 +1199,7 @@ body.srv.srv-admin #srvUsersBox{display:block}
         '<td><div class="acts">' +
           '<button type="button" data-act="open" title="Открыть карточку">📂</button>' +
           '<button type="button" data-act="calc" title="Открыть в калькуляторе">🧮</button>' +
+          (isCubicRailRecord(r) ? '<button type="button" data-act="pro" title="PRO: визуал, проект и файлы для дизайнера">PRO</button>' : '') +
           '<button type="button" data-act="i5" title="Открыть в счёте (i5)">📄</button>' +
           '<button type="button" data-act="dup" title="Копировать запись">📋</button>' +
           '<button type="button" data-act="del" title="Удалить">✕</button>' +
@@ -1623,6 +1626,34 @@ body.srv.srv-admin #srvUsersBox{display:block}
     window.open(url, '_blank');
     notify('Открываю калькулятор по записи ' + (rec.number || rec.id));
   }
+  // PRO доступна только записям с расчётом кубической рейки
+  function isCubicRailRecord(rec) {
+    if (!rec || rec.type === 'grilyato' || rec.type === 'armstrong') return false;
+    if (CJ.isFacadeRecord && CJ.isFacadeRecord(rec)) return false;
+    if (CJ.isSrailRecord && CJ.isSrailRecord(rec)) return false;
+    var rooms = Array.isArray(rec.rooms) ? rec.rooms : [];
+    return rooms.length > 0 && rooms.every(function (x) { return x && Number(x.L_in) > 0 && Number(x.W_in) > 0 && Number(x.railW) > 0 && Number(x.railH) > 0; });
+  }
+  function actionOpenPro(rec) {
+    if (document.getElementById('proLayer')) return;
+    var layer = document.createElement('div');
+    layer.id = 'proLayer';
+    layer.style.cssText = 'position:fixed;inset:0;z-index:100000';
+    var frame = document.createElement('iframe');
+    frame.src = '/visual_pdf/index.html?jid=' + encodeURIComponent(rec.id);
+    frame.title = 'PRO';
+    frame.allow = 'web-share';
+    frame.style.cssText = 'width:100%;height:100%;border:0';
+    layer.appendChild(frame);
+    document.body.appendChild(layer);
+    document.body.style.overflow = 'hidden';
+  }
+  window.addEventListener('message', function (e) {
+    var layer = document.getElementById('proLayer');
+    if (!layer || e.origin !== location.origin || e.data !== 'cubica-pro-close') return;
+    layer.remove();
+    document.body.style.overflow = '';
+  });
   function actionOpenI5(rec) {
     var url = CJ.i5UrlForRecord(rec);
     window.open(url, '_blank');
@@ -2017,6 +2048,7 @@ var armstrongUrl = 'https://6471811-source.github.io/Cubica-armstrong/';
       var act = btn.getAttribute('data-act');
       if (act === 'open') openRecord(rec.id);
       else if (act === 'calc') actionOpenCalc(rec);
+      else if (act === 'pro') actionOpenPro(rec);
       else if (act === 'i5') actionOpenI5(rec);
       else if (act === 'dup') actionDuplicate(rec);
       else if (act === 'del') actionDelete(rec);
@@ -3898,7 +3930,7 @@ $('mStatus').addEventListener('change', function () {
       document.body.classList.toggle('perm-nocalc', !ok('calc'));
     }
     var css = document.createElement('style');
-    css.textContent = '.perm-ro #btnNewInvoice,.perm-ro .acts [data-act="del"],.perm-ro .acts [data-act="dup"],.perm-nocalc .acts [data-act="calc"]{display:none!important}' +
+    css.textContent = '.perm-ro #btnNewInvoice,.perm-ro .acts [data-act="del"],.perm-ro .acts [data-act="dup"],.perm-nocalc .acts [data-act="calc"],.perm-nocalc .acts [data-act="pro"]{display:none!important}' +
       '.stf{border:1px solid #e1e7ee;border-radius:10px;padding:10px 12px;margin-bottom:10px}.stf-h{display:flex;gap:8px;align-items:center;margin-bottom:8px}.stf-h input{flex:1;padding:7px 10px;border:1px solid #ccc;border-radius:8px;font:inherit;font-weight:700}' +
       '.stf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 10px}.stf-g label{font-size:12.5px;display:flex;gap:6px;align-items:flex-start;cursor:pointer}';
     document.head.appendChild(css);
